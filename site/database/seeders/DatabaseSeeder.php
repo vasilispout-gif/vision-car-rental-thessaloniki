@@ -2,22 +2,42 @@
 
 namespace Database\Seeders;
 
+use App\Models\Setting;
 use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $this->call(FleetSeeder::class);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        $settings = [
+            'business_name' => 'Vision Car Rentals · ATVs · Transfers',
+            'phone' => '+30 698 297 2504',
+            'whatsapp' => '306982972504',
+            'email' => 'visionmykonos@gmail.com',
+            'address' => 'Ορνός, Μύκονος',
+            'instagram' => 'https://www.instagram.com/vision_car_rental/',
+            'facebook' => 'https://web.facebook.com/visionrentacars/',
+            'booking_prefix' => 'VSN',
+        ];
+        foreach ($settings as $key => $value) {
+            Setting::put($key, $value);
+        }
+
+        // First admin. The password comes from SEED_ADMIN_PASSWORD, or a random one is printed once.
+        if (! User::where('email', env('SEED_ADMIN_EMAIL', 'admin@vision.local'))->exists()) {
+            $password = env('SEED_ADMIN_PASSWORD') ?: bin2hex(random_bytes(6));
+            User::create([
+                'name' => 'Vision Admin',
+                'email' => env('SEED_ADMIN_EMAIL', 'admin@vision.local'),
+                'password' => Hash::make($password),
+                'role' => 'admin',
+                'is_active' => true,
+            ]);
+            $this->command?->info("Admin: ".env('SEED_ADMIN_EMAIL', 'admin@vision.local')." / {$password}");
+        }
     }
 }

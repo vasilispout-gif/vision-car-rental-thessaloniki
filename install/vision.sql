@@ -1,0 +1,929 @@
+-- MariaDB dump 10.19  Distrib 10.11.14-MariaDB, for debian-linux-gnu (x86_64)
+--
+-- Host: localhost    Database: vision
+-- ------------------------------------------------------
+-- Server version	10.11.14-MariaDB-0ubuntu0.24.04.1
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Table structure for table `booking_events`
+--
+
+DROP TABLE IF EXISTS `booking_events`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `booking_events` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `booking_id` bigint(20) unsigned NOT NULL,
+  `user_id` bigint(20) unsigned DEFAULT NULL,
+  `type` varchar(30) NOT NULL,
+  `message` varchar(255) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `booking_events_booking_id_foreign` (`booking_id`),
+  KEY `booking_events_user_id_foreign` (`user_id`),
+  CONSTRAINT `booking_events_booking_id_foreign` FOREIGN KEY (`booking_id`) REFERENCES `bookings` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `booking_events_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `booking_events`
+--
+
+LOCK TABLES `booking_events` WRITE;
+/*!40000 ALTER TABLE `booking_events` DISABLE KEYS */;
+/*!40000 ALTER TABLE `booking_events` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `booking_extras`
+--
+
+DROP TABLE IF EXISTS `booking_extras`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `booking_extras` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `booking_id` bigint(20) unsigned NOT NULL,
+  `extra_id` bigint(20) unsigned NOT NULL,
+  `quantity` tinyint(3) unsigned NOT NULL DEFAULT 1,
+  `line_total` decimal(10,2) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `booking_extras_booking_id_foreign` (`booking_id`),
+  KEY `booking_extras_extra_id_foreign` (`extra_id`),
+  CONSTRAINT `booking_extras_booking_id_foreign` FOREIGN KEY (`booking_id`) REFERENCES `bookings` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `booking_extras_extra_id_foreign` FOREIGN KEY (`extra_id`) REFERENCES `extras` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `booking_extras`
+--
+
+LOCK TABLES `booking_extras` WRITE;
+/*!40000 ALTER TABLE `booking_extras` DISABLE KEYS */;
+/*!40000 ALTER TABLE `booking_extras` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `bookings`
+--
+
+DROP TABLE IF EXISTS `bookings`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `bookings` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `reference` varchar(20) NOT NULL,
+  `customer_id` bigint(20) unsigned NOT NULL,
+  `vehicle_id` bigint(20) unsigned NOT NULL,
+  `pickup_location_id` bigint(20) unsigned NOT NULL,
+  `pickup_address` varchar(255) DEFAULT NULL,
+  `pickup_place_id` varchar(255) DEFAULT NULL,
+  `pickup_lat` decimal(10,7) DEFAULT NULL,
+  `pickup_lng` decimal(10,7) DEFAULT NULL,
+  `return_location_id` bigint(20) unsigned NOT NULL,
+  `return_address` varchar(255) DEFAULT NULL,
+  `return_place_id` varchar(255) DEFAULT NULL,
+  `return_lat` decimal(10,7) DEFAULT NULL,
+  `return_lng` decimal(10,7) DEFAULT NULL,
+  `pickup_at` datetime NOT NULL,
+  `return_at` datetime NOT NULL,
+  `days` smallint(5) unsigned NOT NULL,
+  `travel_ref` varchar(60) DEFAULT NULL,
+  `customer_notes` text DEFAULT NULL,
+  `status` varchar(20) NOT NULL DEFAULT 'new',
+  `estimated_total` decimal(10,2) DEFAULT NULL,
+  `amount` decimal(10,2) DEFAULT NULL,
+  `currency` char(3) NOT NULL DEFAULT 'EUR',
+  `locale` varchar(5) NOT NULL DEFAULT 'el',
+  `source` varchar(20) NOT NULL DEFAULT 'website',
+  `confirmed_at` timestamp NULL DEFAULT NULL,
+  `cancelled_at` timestamp NULL DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `bookings_reference_unique` (`reference`),
+  KEY `bookings_customer_id_foreign` (`customer_id`),
+  KEY `bookings_pickup_location_id_foreign` (`pickup_location_id`),
+  KEY `bookings_return_location_id_foreign` (`return_location_id`),
+  KEY `bookings_vehicle_id_pickup_at_return_at_index` (`vehicle_id`,`pickup_at`,`return_at`),
+  KEY `bookings_status_pickup_at_index` (`status`,`pickup_at`),
+  CONSTRAINT `bookings_customer_id_foreign` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`id`),
+  CONSTRAINT `bookings_pickup_location_id_foreign` FOREIGN KEY (`pickup_location_id`) REFERENCES `locations` (`id`),
+  CONSTRAINT `bookings_return_location_id_foreign` FOREIGN KEY (`return_location_id`) REFERENCES `locations` (`id`),
+  CONSTRAINT `bookings_vehicle_id_foreign` FOREIGN KEY (`vehicle_id`) REFERENCES `vehicles` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `bookings`
+--
+
+LOCK TABLES `bookings` WRITE;
+/*!40000 ALTER TABLE `bookings` DISABLE KEYS */;
+/*!40000 ALTER TABLE `bookings` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `cache`
+--
+
+DROP TABLE IF EXISTS `cache`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `cache` (
+  `key` varchar(255) NOT NULL,
+  `value` mediumtext NOT NULL,
+  `expiration` int(11) NOT NULL,
+  PRIMARY KEY (`key`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `cache`
+--
+
+LOCK TABLES `cache` WRITE;
+/*!40000 ALTER TABLE `cache` DISABLE KEYS */;
+/*!40000 ALTER TABLE `cache` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `cache_locks`
+--
+
+DROP TABLE IF EXISTS `cache_locks`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `cache_locks` (
+  `key` varchar(255) NOT NULL,
+  `owner` varchar(255) NOT NULL,
+  `expiration` int(11) NOT NULL,
+  PRIMARY KEY (`key`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `cache_locks`
+--
+
+LOCK TABLES `cache_locks` WRITE;
+/*!40000 ALTER TABLE `cache_locks` DISABLE KEYS */;
+/*!40000 ALTER TABLE `cache_locks` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `categories`
+--
+
+DROP TABLE IF EXISTS `categories`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `categories` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `slug` varchar(40) NOT NULL,
+  `name_el` varchar(80) NOT NULL,
+  `name_en` varchar(80) NOT NULL,
+  `sort_order` smallint(5) unsigned NOT NULL DEFAULT 0,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `categories_slug_unique` (`slug`)
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `categories`
+--
+
+LOCK TABLES `categories` WRITE;
+/*!40000 ALTER TABLE `categories` DISABLE KEYS */;
+INSERT INTO `categories` VALUES
+(1,'car','Αυτοκίνητα','Cars',0,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(2,'atv','ATV & Buggy','ATV & Buggy',1,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(3,'moto','Scooter','Scooters',2,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(4,'suv','SUV & 4x4','SUV & 4x4',3,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(5,'cabrio','Cabrio','Convertibles',4,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(6,'small','Μικρά','Small cars',5,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(7,'van','VIP 7θέσια','VIP vans',6,'2026-11-25 01:11:32','2026-11-25 01:11:32');
+/*!40000 ALTER TABLE `categories` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `category_vehicle`
+--
+
+DROP TABLE IF EXISTS `category_vehicle`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `category_vehicle` (
+  `category_id` bigint(20) unsigned NOT NULL,
+  `vehicle_id` bigint(20) unsigned NOT NULL,
+  PRIMARY KEY (`category_id`,`vehicle_id`),
+  KEY `category_vehicle_vehicle_id_foreign` (`vehicle_id`),
+  CONSTRAINT `category_vehicle_category_id_foreign` FOREIGN KEY (`category_id`) REFERENCES `categories` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `category_vehicle_vehicle_id_foreign` FOREIGN KEY (`vehicle_id`) REFERENCES `vehicles` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `category_vehicle`
+--
+
+LOCK TABLES `category_vehicle` WRITE;
+/*!40000 ALTER TABLE `category_vehicle` DISABLE KEYS */;
+INSERT INTO `category_vehicle` VALUES
+(1,1),
+(1,2),
+(1,3),
+(1,4),
+(1,5),
+(1,6),
+(1,7),
+(1,8),
+(1,9),
+(1,10),
+(1,11),
+(1,12),
+(1,13),
+(1,14),
+(1,15),
+(1,16),
+(2,18),
+(2,19),
+(3,17),
+(4,11),
+(4,12),
+(4,13),
+(4,14),
+(5,4),
+(5,5),
+(6,1),
+(6,2),
+(6,3),
+(6,4),
+(6,6),
+(6,7),
+(6,8),
+(7,15),
+(7,16);
+/*!40000 ALTER TABLE `category_vehicle` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `customers`
+--
+
+DROP TABLE IF EXISTS `customers`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `customers` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `first_name` varchar(80) NOT NULL,
+  `last_name` varchar(80) NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `phone_prefix` varchar(8) DEFAULT NULL,
+  `phone` varchar(30) DEFAULT NULL,
+  `country` varchar(80) DEFAULT NULL,
+  `locale` varchar(5) NOT NULL DEFAULT 'el',
+  `marketing_consent` tinyint(1) NOT NULL DEFAULT 0,
+  `marketing_consent_at` timestamp NULL DEFAULT NULL,
+  `notes` text DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `customers_email_unique` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `customers`
+--
+
+LOCK TABLES `customers` WRITE;
+/*!40000 ALTER TABLE `customers` DISABLE KEYS */;
+/*!40000 ALTER TABLE `customers` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `extras`
+--
+
+DROP TABLE IF EXISTS `extras`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `extras` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `slug` varchar(40) NOT NULL,
+  `name_el` varchar(100) NOT NULL,
+  `name_en` varchar(100) NOT NULL,
+  `description_el` varchar(255) DEFAULT NULL,
+  `description_en` varchar(255) DEFAULT NULL,
+  `pricing` varchar(12) NOT NULL DEFAULT 'per_day',
+  `price` decimal(8,2) DEFAULT NULL,
+  `max_total` decimal(8,2) DEFAULT NULL,
+  `max_quantity` tinyint(3) unsigned NOT NULL DEFAULT 1,
+  `vehicle_types` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`vehicle_types`)),
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `sort_order` smallint(5) unsigned NOT NULL DEFAULT 0,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `extras_slug_unique` (`slug`)
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `extras`
+--
+
+LOCK TABLES `extras` WRITE;
+/*!40000 ALTER TABLE `extras` DISABLE KEYS */;
+INSERT INTO `extras` VALUES
+(1,'helmet','Κράνος συνοδηγού','Passenger helmet','Δεύτερο κράνος στο σωστό μέγεθος',NULL,'free',NULL,NULL,1,'[\"atv\",\"moto\"]',1,0,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(2,'chauffeur','Οδηγός (σοφέρ)','Chauffeur','Επαγγελματίας οδηγός για transfer ή για όλη την ενοικίαση',NULL,'on_request',NULL,NULL,1,'[\"car\"]',1,1,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(3,'driver','Επιπλέον οδηγός','Additional driver','Δεύτερος ασφαλισμένος οδηγός',NULL,'per_day',10.00,100.00,2,'[\"car\",\"atv\"]',1,2,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(4,'seat','Παιδικό κάθισμα','Child seat','Για παιδιά 0–4 ετών',NULL,'per_day',8.00,60.00,3,'[\"car\"]',1,3,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(5,'booster','Κάθισμα booster','Booster seat','Για παιδιά 4–12 ετών',NULL,'per_day',6.00,45.00,3,'[\"car\"]',1,4,'2026-11-25 01:11:32','2026-11-25 01:11:32');
+/*!40000 ALTER TABLE `extras` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `failed_jobs`
+--
+
+DROP TABLE IF EXISTS `failed_jobs`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `failed_jobs` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `uuid` varchar(255) NOT NULL,
+  `connection` text NOT NULL,
+  `queue` text NOT NULL,
+  `payload` longtext NOT NULL,
+  `exception` longtext NOT NULL,
+  `failed_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `failed_jobs_uuid_unique` (`uuid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `failed_jobs`
+--
+
+LOCK TABLES `failed_jobs` WRITE;
+/*!40000 ALTER TABLE `failed_jobs` DISABLE KEYS */;
+/*!40000 ALTER TABLE `failed_jobs` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `job_batches`
+--
+
+DROP TABLE IF EXISTS `job_batches`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `job_batches` (
+  `id` varchar(255) NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `total_jobs` int(11) NOT NULL,
+  `pending_jobs` int(11) NOT NULL,
+  `failed_jobs` int(11) NOT NULL,
+  `failed_job_ids` longtext NOT NULL,
+  `options` mediumtext DEFAULT NULL,
+  `cancelled_at` int(11) DEFAULT NULL,
+  `created_at` int(11) NOT NULL,
+  `finished_at` int(11) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `job_batches`
+--
+
+LOCK TABLES `job_batches` WRITE;
+/*!40000 ALTER TABLE `job_batches` DISABLE KEYS */;
+/*!40000 ALTER TABLE `job_batches` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `jobs`
+--
+
+DROP TABLE IF EXISTS `jobs`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `jobs` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `queue` varchar(255) NOT NULL,
+  `payload` longtext NOT NULL,
+  `attempts` tinyint(3) unsigned NOT NULL,
+  `reserved_at` int(10) unsigned DEFAULT NULL,
+  `available_at` int(10) unsigned NOT NULL,
+  `created_at` int(10) unsigned NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `jobs_queue_index` (`queue`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `jobs`
+--
+
+LOCK TABLES `jobs` WRITE;
+/*!40000 ALTER TABLE `jobs` DISABLE KEYS */;
+/*!40000 ALTER TABLE `jobs` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `locations`
+--
+
+DROP TABLE IF EXISTS `locations`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `locations` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `slug` varchar(40) NOT NULL,
+  `name_el` varchar(100) NOT NULL,
+  `name_en` varchar(100) NOT NULL,
+  `short_el` varchar(60) DEFAULT NULL,
+  `short_en` varchar(60) DEFAULT NULL,
+  `note_el` varchar(255) DEFAULT NULL,
+  `note_en` varchar(255) DEFAULT NULL,
+  `is_custom` tinyint(1) NOT NULL DEFAULT 0,
+  `fee` decimal(8,2) NOT NULL DEFAULT 0.00,
+  `lat` decimal(10,7) DEFAULT NULL,
+  `lng` decimal(10,7) DEFAULT NULL,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `sort_order` smallint(5) unsigned NOT NULL DEFAULT 0,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `locations_slug_unique` (`slug`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `locations`
+--
+
+LOCK TABLES `locations` WRITE;
+/*!40000 ALTER TABLE `locations` DISABLE KEYS */;
+INSERT INTO `locations` VALUES
+(1,'office','Κατάστημα Vision Ορνός','Vision store, Ornos','Ορνός','Vision store, Ornos','Παραλαβή από το κατάστημά μας στον Ορνό.',NULL,0,0.00,37.4251000,25.3189000,1,0,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(2,'airport','Αεροδρόμιο Μυκόνου','Mykonos Airport','Αεροδρόμιο','Mykonos Airport','Σας περιμένουμε στις αφίξεις. Μας δίνετε τον αριθμό πτήσης.',NULL,0,0.00,37.4351000,25.3481000,1,1,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(3,'newport','Νέο λιμάνι Μυκόνου','Mykonos New Port','Νέο λιμάνι','Mykonos New Port','Παράδοση στην έξοδο του πλοίου ή του κρουαζιερόπλοιου.',NULL,0,0.00,37.4614000,25.3279000,1,2,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(4,'custom','Η τοποθεσία σας','Your location','Η τοποθεσία σας','Your location','Ξενοδοχείο, βίλα, παραλία ή οποιαδήποτε διεύθυνση στη Μύκονο.',NULL,1,0.00,NULL,NULL,1,3,'2026-11-25 01:11:32','2026-11-25 01:11:32');
+/*!40000 ALTER TABLE `locations` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `migrations`
+--
+
+DROP TABLE IF EXISTS `migrations`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `migrations` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `migration` varchar(255) NOT NULL,
+  `batch` int(11) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `migrations`
+--
+
+LOCK TABLES `migrations` WRITE;
+/*!40000 ALTER TABLE `migrations` DISABLE KEYS */;
+INSERT INTO `migrations` VALUES
+(1,'0001_01_01_000000_create_users_table',1),
+(2,'0001_01_01_000001_create_cache_table',1),
+(3,'0001_01_01_000002_create_jobs_table',1),
+(4,'2026_11_25_000001_add_role_to_users_table',1),
+(5,'2026_11_25_000002_create_fleet_tables',1),
+(6,'2026_11_25_000003_create_booking_tables',1);
+/*!40000 ALTER TABLE `migrations` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `password_reset_tokens`
+--
+
+DROP TABLE IF EXISTS `password_reset_tokens`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `password_reset_tokens` (
+  `email` varchar(255) NOT NULL,
+  `token` varchar(255) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `password_reset_tokens`
+--
+
+LOCK TABLES `password_reset_tokens` WRITE;
+/*!40000 ALTER TABLE `password_reset_tokens` DISABLE KEYS */;
+/*!40000 ALTER TABLE `password_reset_tokens` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `payments`
+--
+
+DROP TABLE IF EXISTS `payments`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `payments` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `booking_id` bigint(20) unsigned NOT NULL,
+  `provider` varchar(20) NOT NULL DEFAULT 'viva',
+  `order_code` varchar(40) DEFAULT NULL,
+  `transaction_id` varchar(60) DEFAULT NULL,
+  `amount` decimal(10,2) NOT NULL,
+  `currency` char(3) NOT NULL DEFAULT 'EUR',
+  `status` varchar(20) NOT NULL DEFAULT 'pending',
+  `checkout_url` varchar(255) DEFAULT NULL,
+  `sent_at` timestamp NULL DEFAULT NULL,
+  `paid_at` timestamp NULL DEFAULT NULL,
+  `payload` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`payload`)),
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `payments_order_code_unique` (`order_code`),
+  KEY `payments_booking_id_foreign` (`booking_id`),
+  CONSTRAINT `payments_booking_id_foreign` FOREIGN KEY (`booking_id`) REFERENCES `bookings` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `payments`
+--
+
+LOCK TABLES `payments` WRITE;
+/*!40000 ALTER TABLE `payments` DISABLE KEYS */;
+/*!40000 ALTER TABLE `payments` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `seasonal_rates`
+--
+
+DROP TABLE IF EXISTS `seasonal_rates`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `seasonal_rates` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `vehicle_id` bigint(20) unsigned NOT NULL,
+  `name` varchar(60) DEFAULT NULL,
+  `starts_on` date NOT NULL,
+  `ends_on` date NOT NULL,
+  `daily_rate` decimal(8,2) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `seasonal_rates_vehicle_id_starts_on_ends_on_index` (`vehicle_id`,`starts_on`,`ends_on`),
+  CONSTRAINT `seasonal_rates_vehicle_id_foreign` FOREIGN KEY (`vehicle_id`) REFERENCES `vehicles` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `seasonal_rates`
+--
+
+LOCK TABLES `seasonal_rates` WRITE;
+/*!40000 ALTER TABLE `seasonal_rates` DISABLE KEYS */;
+/*!40000 ALTER TABLE `seasonal_rates` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `sessions`
+--
+
+DROP TABLE IF EXISTS `sessions`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `sessions` (
+  `id` varchar(255) NOT NULL,
+  `user_id` bigint(20) unsigned DEFAULT NULL,
+  `ip_address` varchar(45) DEFAULT NULL,
+  `user_agent` text DEFAULT NULL,
+  `payload` longtext NOT NULL,
+  `last_activity` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `sessions_user_id_index` (`user_id`),
+  KEY `sessions_last_activity_index` (`last_activity`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `sessions`
+--
+
+LOCK TABLES `sessions` WRITE;
+/*!40000 ALTER TABLE `sessions` DISABLE KEYS */;
+/*!40000 ALTER TABLE `sessions` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `settings`
+--
+
+DROP TABLE IF EXISTS `settings`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `settings` (
+  `key` varchar(60) NOT NULL,
+  `value` text DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`key`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `settings`
+--
+
+LOCK TABLES `settings` WRITE;
+/*!40000 ALTER TABLE `settings` DISABLE KEYS */;
+INSERT INTO `settings` VALUES
+('address','Ορνός, Μύκονος','2026-11-25 01:11:32','2026-11-25 01:11:32'),
+('booking_prefix','VSN','2026-11-25 01:11:32','2026-11-25 01:11:32'),
+('business_name','Vision Car Rentals · ATVs · Transfers','2026-11-25 01:11:32','2026-11-25 01:11:32'),
+('email','visionmykonos@gmail.com','2026-11-25 01:11:32','2026-11-25 01:11:32'),
+('facebook','https://web.facebook.com/visionrentacars/','2026-11-25 01:11:32','2026-11-25 01:11:32'),
+('instagram','https://www.instagram.com/vision_car_rental/','2026-11-25 01:11:32','2026-11-25 01:11:32'),
+('phone','+30 698 297 2504','2026-11-25 01:11:32','2026-11-25 01:11:32'),
+('whatsapp','306982972504','2026-11-25 01:11:32','2026-11-25 01:11:32');
+/*!40000 ALTER TABLE `settings` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `users`
+--
+
+DROP TABLE IF EXISTS `users`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `users` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `email_verified_at` timestamp NULL DEFAULT NULL,
+  `password` varchar(255) NOT NULL,
+  `role` varchar(20) NOT NULL DEFAULT 'staff',
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `last_login_at` timestamp NULL DEFAULT NULL,
+  `remember_token` varchar(100) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `users_email_unique` (`email`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `users`
+--
+
+LOCK TABLES `users` WRITE;
+/*!40000 ALTER TABLE `users` DISABLE KEYS */;
+INSERT INTO `users` VALUES
+(1,'Vision Admin','admin@vision.local',NULL,'$2y$12$CCNUKLOfhtjqHKnp54dBF.DMpYmpucvHfcigrqO.zW.d7dMm5dF0W','admin',1,NULL,NULL,'2026-11-25 01:11:32','2026-11-25 01:11:32');
+/*!40000 ALTER TABLE `users` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `vehicle_blocks`
+--
+
+DROP TABLE IF EXISTS `vehicle_blocks`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `vehicle_blocks` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `vehicle_id` bigint(20) unsigned NOT NULL,
+  `starts_at` datetime NOT NULL,
+  `ends_at` datetime NOT NULL,
+  `reason` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `vehicle_blocks_vehicle_id_foreign` (`vehicle_id`),
+  CONSTRAINT `vehicle_blocks_vehicle_id_foreign` FOREIGN KEY (`vehicle_id`) REFERENCES `vehicles` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `vehicle_blocks`
+--
+
+LOCK TABLES `vehicle_blocks` WRITE;
+/*!40000 ALTER TABLE `vehicle_blocks` DISABLE KEYS */;
+/*!40000 ALTER TABLE `vehicle_blocks` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `vehicle_photos`
+--
+
+DROP TABLE IF EXISTS `vehicle_photos`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `vehicle_photos` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `vehicle_id` bigint(20) unsigned NOT NULL,
+  `path` varchar(255) NOT NULL,
+  `alt` varchar(255) DEFAULT NULL,
+  `sort_order` smallint(5) unsigned NOT NULL DEFAULT 0,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `vehicle_photos_vehicle_id_foreign` (`vehicle_id`),
+  CONSTRAINT `vehicle_photos_vehicle_id_foreign` FOREIGN KEY (`vehicle_id`) REFERENCES `vehicles` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=78 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `vehicle_photos`
+--
+
+LOCK TABLES `vehicle_photos` WRITE;
+/*!40000 ALTER TABLE `vehicle_photos` DISABLE KEYS */;
+INSERT INTO `vehicle_photos` VALUES
+(1,1,'images/fleet/panda-1.jpg','Fiat Panda',0,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(2,1,'images/fleet/panda-2.jpg','Fiat Panda',1,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(3,1,'images/fleet/panda-3.jpg','Fiat Panda',2,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(4,2,'images/fleet/picanto-1.jpg','Kia Picanto',0,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(5,2,'images/fleet/picanto-2.jpg','Kia Picanto',1,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(6,2,'images/fleet/picanto-3.jpg','Kia Picanto',2,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(7,3,'images/fleet/aygo-1.jpg','Toyota Aygo',0,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(8,3,'images/fleet/aygo-2.jpg','Toyota Aygo',1,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(9,3,'images/fleet/aygo-3.jpg','Toyota Aygo',2,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(10,3,'images/fleet/aygo-4.jpg','Toyota Aygo',3,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(11,4,'images/fleet/fiat500-1.jpg','Fiat 500 Cabrio',0,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(12,4,'images/fleet/fiat500-2.jpg','Fiat 500 Cabrio',1,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(13,4,'images/fleet/fiat500-3.jpg','Fiat 500 Cabrio',2,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(14,4,'images/fleet/fiat500-4.jpg','Fiat 500 Cabrio',3,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(15,5,'images/fleet/mini-1.jpg','Mini Cooper Cabrio',0,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(16,5,'images/fleet/mini-2.jpg','Mini Cooper Cabrio',1,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(17,5,'images/fleet/mini-3.jpg','Mini Cooper Cabrio',2,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(18,5,'images/fleet/mini-4.jpg','Mini Cooper Cabrio',3,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(19,5,'images/fleet/mini-5.jpg','Mini Cooper Cabrio',4,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(20,6,'images/fleet/c3-1.jpg','Citroën C3',0,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(21,6,'images/fleet/c3-2.jpg','Citroën C3',1,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(22,6,'images/fleet/c3-3.jpg','Citroën C3',2,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(23,7,'images/fleet/corsa-1.jpg','Opel Corsa',0,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(24,7,'images/fleet/corsa-2.jpg','Opel Corsa',1,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(25,7,'images/fleet/corsa-3.jpg','Opel Corsa',2,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(26,8,'images/fleet/clio-1.jpg','Renault Clio',0,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(27,8,'images/fleet/clio-2.jpg','Renault Clio',1,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(28,8,'images/fleet/clio-3.jpg','Renault Clio',2,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(29,8,'images/fleet/clio-4.jpg','Renault Clio',3,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(30,9,'images/fleet/tipo-1.jpg','Fiat Tipo',0,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(31,9,'images/fleet/tipo-2.jpg','Fiat Tipo',1,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(32,9,'images/fleet/tipo-3.jpg','Fiat Tipo',2,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(33,9,'images/fleet/tipo-4.jpg','Fiat Tipo',3,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(34,10,'images/fleet/p308-1.jpg','Peugeot 308',0,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(35,10,'images/fleet/p308-2.jpg','Peugeot 308',1,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(36,10,'images/fleet/p308-3.jpg','Peugeot 308',2,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(37,10,'images/fleet/p308-4.jpg','Peugeot 308',3,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(38,11,'images/fleet/stonic-1.jpg','Kia Stonic',0,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(39,11,'images/fleet/stonic-2.jpg','Kia Stonic',1,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(40,11,'images/fleet/stonic-3.jpg','Kia Stonic',2,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(41,11,'images/fleet/stonic-4.jpg','Kia Stonic',3,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(42,12,'images/fleet/p2008-1.jpg','Peugeot 2008',0,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(43,12,'images/fleet/p2008-2.jpg','Peugeot 2008',1,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(44,12,'images/fleet/p2008-3.jpg','Peugeot 2008',2,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(45,12,'images/fleet/p2008-4.jpg','Peugeot 2008',3,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(46,13,'images/fleet/wrangler-1.jpg','Jeep Wrangler Unlimited',0,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(47,13,'images/fleet/wrangler-2.jpg','Jeep Wrangler Unlimited',1,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(48,13,'images/fleet/wrangler-3.jpg','Jeep Wrangler Unlimited',2,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(49,13,'images/fleet/wrangler-4.jpg','Jeep Wrangler Unlimited',3,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(50,13,'images/fleet/wrangler-5.jpg','Jeep Wrangler Unlimited',4,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(51,13,'images/fleet/wrangler-6.jpg','Jeep Wrangler Unlimited',5,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(52,13,'images/fleet/wrangler-7.jpg','Jeep Wrangler Unlimited',6,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(53,13,'images/fleet/wrangler-8.jpg','Jeep Wrangler Unlimited',7,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(54,13,'images/fleet/wrangler-9.jpg','Jeep Wrangler Unlimited',8,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(55,13,'images/fleet/wrangler-10.jpg','Jeep Wrangler Unlimited',9,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(56,14,'images/fleet/rrsport-1.jpg','Range Rover Sport',0,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(57,14,'images/fleet/rrsport-2.jpg','Range Rover Sport',1,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(58,14,'images/fleet/rrsport-3.jpg','Range Rover Sport',2,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(59,14,'images/fleet/rrsport-4.jpg','Range Rover Sport',3,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(60,14,'images/fleet/rrsport-5.jpg','Range Rover Sport',4,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(61,14,'images/fleet/rrsport-6.jpg','Range Rover Sport',5,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(62,14,'images/fleet/rrsport-7.jpg','Range Rover Sport',6,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(63,14,'images/fleet/rrsport-8.jpg','Range Rover Sport',7,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(64,14,'images/fleet/rrsport-9.jpg','Range Rover Sport',8,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(65,15,'images/fleet/vito-1.jpg','Mercedes Vito',0,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(66,15,'images/fleet/vito-2.jpg','Mercedes Vito',1,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(67,15,'images/fleet/vito-3.jpg','Mercedes Vito',2,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(68,15,'images/fleet/vito-4.jpg','Mercedes Vito',3,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(69,15,'images/fleet/vito-5.jpg','Mercedes Vito',4,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(70,15,'images/fleet/vito-6.jpg','Mercedes Vito',5,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(71,16,'images/fleet/vclass-1.jpg','Mercedes V-Class',0,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(72,16,'images/fleet/vclass-2.jpg','Mercedes V-Class',1,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(73,16,'images/fleet/vclass-3.jpg','Mercedes V-Class',2,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(74,16,'images/fleet/vclass-4.jpg','Mercedes V-Class',3,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(75,17,'images/fleet/scooter-1.jpg','Scooter 125cc',0,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(76,18,'images/fleet/atv-1.jpg','CFMOTO CForce 450',0,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(77,19,'images/fleet/rzr-1.jpg','Polaris RZR',0,'2026-11-25 01:11:32','2026-11-25 01:11:32');
+/*!40000 ALTER TABLE `vehicle_photos` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `vehicles`
+--
+
+DROP TABLE IF EXISTS `vehicles`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `vehicles` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `slug` varchar(60) NOT NULL,
+  `type` varchar(10) NOT NULL,
+  `name` varchar(120) NOT NULL,
+  `label_el` varchar(80) DEFAULT NULL,
+  `label_en` varchar(80) DEFAULT NULL,
+  `seats` tinyint(3) unsigned NOT NULL DEFAULT 4,
+  `doors` tinyint(3) unsigned DEFAULT NULL,
+  `bags` tinyint(3) unsigned DEFAULT NULL,
+  `transmission` char(1) DEFAULT NULL,
+  `fuel` varchar(30) DEFAULT NULL,
+  `licence` varchar(10) DEFAULT NULL,
+  `description_el` text DEFAULT NULL,
+  `description_en` text DEFAULT NULL,
+  `daily_rate` decimal(8,2) DEFAULT NULL,
+  `units` smallint(5) unsigned NOT NULL DEFAULT 1,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `sort_order` smallint(5) unsigned NOT NULL DEFAULT 0,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `vehicles_slug_unique` (`slug`),
+  KEY `vehicles_is_active_sort_order_index` (`is_active`,`sort_order`)
+) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `vehicles`
+--
+
+LOCK TABLES `vehicles` WRITE;
+/*!40000 ALTER TABLE `vehicles` DISABLE KEYS */;
+INSERT INTO `vehicles` VALUES
+(1,'panda','car','Fiat Panda','Μικρό','Small',4,5,1,'M',NULL,'B',NULL,NULL,NULL,1,1,10,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(2,'picanto','car','Kia Picanto','Μικρό','Small',4,5,1,'M',NULL,'B',NULL,NULL,NULL,1,1,20,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(3,'aygo','car','Toyota Aygo','Μικρό','Small',4,5,1,'M',NULL,'B',NULL,NULL,NULL,1,1,30,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(4,'fiat500','car','Fiat 500 Cabrio','Cabrio','Convertible',4,2,1,'A',NULL,'B','Ανοιγόμενη οροφή, για άνετη οδήγηση στα στενά της Χώρας και βόλτες προς τις παραλίες.',NULL,NULL,1,1,40,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(5,'mini','car','Mini Cooper Cabrio','Cabrio','Convertible',4,2,1,'A',NULL,'B','Κατεβάστε την οροφή και ανεβείτε προς την Άνω Μερά με θέα το Αιγαίο.',NULL,NULL,1,1,50,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(6,'c3','car','Citroën C3','Μικρό','Small',5,5,2,'M',NULL,'B',NULL,NULL,NULL,1,1,60,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(7,'corsa','car','Opel Corsa','Μικρό','Small',5,5,2,'A',NULL,'B',NULL,NULL,NULL,1,1,70,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(8,'clio','car','Renault Clio','Μικρό','Small',5,5,2,'M',NULL,'B',NULL,NULL,NULL,1,1,80,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(9,'tipo','car','Fiat Tipo','Οικογενειακό','Family',5,5,3,'M',NULL,'B',NULL,NULL,NULL,1,1,90,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(10,'p308','car','Peugeot 308','Οικογενειακό','Family',5,5,3,'A',NULL,'B',NULL,NULL,NULL,1,1,100,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(11,'stonic','car','Kia Stonic','Compact SUV','Compact SUV',5,5,3,'M',NULL,'B',NULL,NULL,NULL,1,1,110,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(12,'p2008','car','Peugeot 2008','Compact SUV','Compact SUV',5,5,3,'A',NULL,'B',NULL,NULL,NULL,1,1,120,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(13,'wrangler','car','Jeep Wrangler Unlimited','4x4 · ανοιχτή οροφή','4x4 · open top',5,5,3,'A',NULL,'B','Ανοιχτή οροφή, ψηλή θέση οδήγησης και 4x4 για τους χωματόδρομους προς τις πιο απομονωμένες παραλίες.',NULL,NULL,1,1,130,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(14,'rrsport','car','Range Rover Sport','Πολυτελές SUV','Luxury SUV',5,5,4,'A',NULL,'B','Το μαύρο Range Rover Sport για βραδινές εξόδους, ηλιοβασιλέματα στον Αρμενιστή και transfers με στυλ.',NULL,NULL,1,1,140,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(15,'vito','car','Mercedes Vito','VIP 9θέσιο','VIP 9-seater',9,5,6,'A',NULL,'B','Μαύρο Mercedes Vito με premium μάσκα και ηλιοπροστασία στα πίσω τζάμια. Ιδανικό για μεγάλες παρέες και VIP transfers, με ή χωρίς οδηγό.',NULL,NULL,1,1,150,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(16,'vclass','car','Mercedes V-Class','VIP 7θέσιο','VIP 7-seater',7,5,6,'A',NULL,'B','Για παρέες, οικογένειες και VIP transfers από το αεροδρόμιο και τα λιμάνια, με ή χωρίς οδηγό.',NULL,NULL,1,1,160,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(17,'scooter','moto','Scooter 125cc','Scooter','Scooter',2,NULL,NULL,NULL,NULL,'A1','Εύκολο παρκάρισμα στη Χώρα και γρήγορες μετακινήσεις ανάμεσα στις παραλίες.',NULL,NULL,1,1,170,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(18,'atv','atv','CFMOTO CForce 450','ATV (γουρούνα)','ATV (quad)',2,NULL,NULL,NULL,NULL,'B','Η πιο διασκεδαστική επιλογή για τη Μύκονο. Για δύο άτομα, με μπαγκαζιέρα και κράνη.',NULL,NULL,1,1,180,'2026-11-25 01:11:32','2026-11-25 01:11:32'),
+(19,'rzr','atv','Polaris RZR','Buggy','Buggy',2,NULL,NULL,NULL,NULL,'B','Buggy με προστατευτικό κλωβό και αναρτήσεις για τους πιο δύσβατους δρόμους του νησιού.',NULL,NULL,1,1,190,'2026-11-25 01:11:32','2026-11-25 01:11:32');
+/*!40000 ALTER TABLE `vehicles` ENABLE KEYS */;
+UNLOCK TABLES;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Dump completed

@@ -1,7 +1,76 @@
 <?php
 
+use App\Http\Controllers\Admin\AccountController;
+use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\BookingController;
+use App\Http\Controllers\Admin\CustomerController;
+use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\VehicleController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 });
+
+/*
+|--------------------------------------------------------------------------
+| Admin panel
+|--------------------------------------------------------------------------
+*/
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::middleware('guest')->group(function () {
+        Route::get('login', [AuthController::class, 'show'])->name('login');
+        Route::post('login', [AuthController::class, 'login'])->middleware('throttle:admin-login')->name('login.attempt');
+    });
+
+    Route::middleware(['auth', 'active'])->group(function () {
+        Route::post('logout', [AuthController::class, 'logout'])->name('logout');
+
+        // Bookings (admin + staff)
+        Route::get('/', [BookingController::class, 'index'])->name('bookings.index');
+        Route::get('bookings/{booking}', [BookingController::class, 'show'])->name('bookings.show');
+        Route::patch('bookings/{booking}/amount', [BookingController::class, 'amount'])->name('bookings.amount');
+        Route::post('bookings/{booking}/status', [BookingController::class, 'status'])->name('bookings.status');
+        Route::post('bookings/{booking}/note', [BookingController::class, 'note'])->name('bookings.note');
+
+        // Customers (admin + staff)
+        Route::get('customers', [CustomerController::class, 'index'])->name('customers.index');
+        Route::get('customers/export', [CustomerController::class, 'export'])->name('customers.export');
+        Route::get('customers/{customer}', [CustomerController::class, 'show'])->name('customers.show');
+        Route::patch('customers/{customer}', [CustomerController::class, 'update'])->name('customers.update');
+
+        // Own account
+        Route::get('account', [AccountController::class, 'edit'])->name('account.edit');
+        Route::put('account', [AccountController::class, 'update'])->name('account.update');
+
+        // Admin only
+        Route::middleware('can:admin')->group(function () {
+            Route::get('fleet', [VehicleController::class, 'index'])->name('fleet.index');
+            Route::post('fleet/quick', [VehicleController::class, 'quick'])->name('fleet.quick');
+            Route::get('fleet/create', [VehicleController::class, 'create'])->name('fleet.create');
+            Route::post('fleet', [VehicleController::class, 'store'])->name('fleet.store');
+            Route::get('fleet/{vehicle}/edit', [VehicleController::class, 'edit'])->name('fleet.edit');
+            Route::put('fleet/{vehicle}', [VehicleController::class, 'update'])->name('fleet.update');
+            Route::post('fleet/{vehicle}/photos', [VehicleController::class, 'addPhotos'])->name('fleet.photos.store');
+            Route::post('fleet/{vehicle}/photos/{photo}/main', [VehicleController::class, 'mainPhoto'])->name('fleet.photos.main');
+            Route::delete('fleet/{vehicle}/photos/{photo}', [VehicleController::class, 'deletePhoto'])->name('fleet.photos.destroy');
+            Route::post('fleet/{vehicle}/rates', [VehicleController::class, 'addRate'])->name('fleet.rates.store');
+            Route::delete('fleet/{vehicle}/rates/{rate}', [VehicleController::class, 'deleteRate'])->name('fleet.rates.destroy');
+            Route::post('fleet/{vehicle}/blocks', [VehicleController::class, 'addBlock'])->name('fleet.blocks.store');
+            Route::delete('fleet/{vehicle}/blocks/{block}', [VehicleController::class, 'deleteBlock'])->name('fleet.blocks.destroy');
+
+            Route::get('settings', [SettingsController::class, 'index'])->name('settings.index');
+            Route::put('settings', [SettingsController::class, 'update'])->name('settings.update');
+            Route::put('settings/extras/{extra}', [SettingsController::class, 'updateExtra'])->name('settings.extras.update');
+            Route::put('settings/locations/{location}', [SettingsController::class, 'updateLocation'])->name('settings.locations.update');
+
+            Route::get('users', [UserController::class, 'index'])->name('users.index');
+            Route::post('users', [UserController::class, 'store'])->name('users.store');
+            Route::put('users/{user}', [UserController::class, 'update'])->name('users.update');
+        });
+    });
+});
+
+// Laravel's auth middleware redirects guests to a route named "login".
+Route::redirect('/login', '/admin/login')->name('login');

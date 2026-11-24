@@ -83,4 +83,24 @@ class Booking extends Model
 
         return 'VSN-'.$n;
     }
+
+    public function placeLabel(string $which): string
+    {
+        $loc = $which === 'pickup' ? $this->pickupLocation : $this->returnLocation;
+        $addr = $which === 'pickup' ? $this->pickup_address : $this->return_address;
+
+        return $loc?->is_custom && $addr ? $addr : ($loc?->name_el ?? '—');
+    }
+
+    public function mapsUrl(string $which): ?string
+    {
+        $addr = $which === 'pickup' ? $this->pickup_address : $this->return_address;
+        $lat = $which === 'pickup' ? $this->pickup_lat : $this->return_lat;
+        $lng = $which === 'pickup' ? $this->pickup_lng : $this->return_lng;
+        if ($lat && $lng) {
+            return "https://www.google.com/maps/search/?api=1&query={$lat},{$lng}";
+        }
+
+        return $addr ? 'https://www.google.com/maps/search/?api=1&query='.rawurlencode($addr.', Mykonos, Greece') : null;
+    }
 }

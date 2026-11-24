@@ -1,0 +1,72 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Extra;
+use App\Models\Location;
+use App\Models\Setting;
+use Illuminate\Http\Request;
+
+class SettingsController extends Controller
+{
+    public const FIELDS = [
+        'business_name' => 'Επωνυμία',
+        'phone' => 'Τηλέφωνο',
+        'whatsapp' => 'WhatsApp (αριθμός χωρίς +)',
+        'email' => 'Email επικοινωνίας',
+        'address' => 'Διεύθυνση',
+        'instagram' => 'Instagram (link)',
+        'facebook' => 'Facebook (link)',
+    ];
+
+    public function index()
+    {
+        return view('admin.settings', [
+            'values' => Setting::whereIn('key', array_keys(self::FIELDS))->pluck('value', 'key'),
+            'extras' => Extra::orderBy('sort_order')->get(),
+            'locations' => Location::orderBy('sort_order')->get(),
+        ]);
+    }
+
+    public function update(Request $request)
+    {
+        $rules = array_fill_keys(array_keys(self::FIELDS), ['nullable', 'string', 'max:190']);
+        $rules['email'] = ['nullable', 'email', 'max:190'];
+        foreach ($request->validate($rules) as $key => $value) {
+            Setting::put($key, $value);
+        }
+
+        return back()->with('status', 'Οι ρυθμίσεις αποθηκεύτηκαν.');
+    }
+
+    public function updateExtra(Request $request, Extra $extra)
+    {
+        $data = $request->validate([
+            'name_el' => ['required', 'string', 'max:100'],
+            'name_en' => ['required', 'string', 'max:100'],
+            'pricing' => ['required', 'in:per_day,flat,free,on_request'],
+            'price' => ['nullable', 'numeric', 'min:0', 'max:5000'],
+            'max_total' => ['nullable', 'numeric', 'min:0', 'max:50000'],
+            'max_quantity' => ['required', 'integer', 'min:1', 'max:10'],
+        ]);
+        $data['is_active'] = $request->boolean('is_active');
+        $extra->update($data);
+
+        return back()->with('status', "Το πρόσθετο «{$extra->name_el}» αποθηκεύτηκε.");
+    }
+
+    public function updateLocation(Request $request, Location $location)
+    {
+        $data = $request->validate([
+            'name_el' => ['required', 'string', 'max:100'],
+            'name_en' => ['required', 'string', 'max:100'],
+            'note_el' => ['nullable', 'string', 'max:190'],
+            'fee' => ['required', 'numeric', 'min:0', 'max:1000'],
+        ]);
+        $data['is_active'] = $request->boolean('is_active');
+        $location->update($data);
+
+        return back()->with('status', "Το σημείο «{$location->name_el}» αποθηκεύτηκε.");
+    }
+}

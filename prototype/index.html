@@ -1,0 +1,1568 @@
+<title>Vision Car Rental</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&display=swap">
+<style>
+/* Layout: an all-black "Mykonos night" page where the photography carries the summer light —
+   full-bleed photo/video slider, photo-led cards, yellow road-marking accents; admin = dense two-pane tool. */
+:root{
+  --paper:#0A0A0B; --surface:#131416; --sunk:#1C1D20; --ink:#F1F1ED; --muted:#A0A4A8; --line:#26282C;
+  --yellow:#FBC601; --on-yellow:#161200; --yellow-soft:#2E2706; --accent-text:#FBC601;
+  --night:#050506; --night-2:#141517; --night-line:#26282C; --on-night:#F3F3EF; --on-night-muted:#A9ADB1;
+  --ok:#62C98E; --ok-bg:#15301F; --warn:#F0B04A; --warn-bg:#3A2A0C; --bad:#EF8A7F; --bad-bg:#3B1B18; --info:#86B6F0; --info-bg:#15263B;
+  --stage:#101113; --wa:#1FA855;
+  --f-display:"Roboto Flex","Arial Black",system-ui,sans-serif;
+  --f-body:"Commissioner",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r-sm:6px; --r-md:10px; --r-lg:16px;
+  --gutter-l:max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r:max(16px, env(safe-area-inset-right, 0px));
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--night)}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.disp{font-family:var(--f-display);font-weight:900;font-stretch:140%;text-transform:uppercase;line-height:.98;letter-spacing:-.005em}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text)}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mark{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:.12em;text-underline-offset:.16em;text-decoration-skip-ink:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:0;border-radius:var(--r-sm);padding:.8rem 1.25rem;font-weight:700;cursor:pointer;text-decoration:none;line-height:1.2;transition:transform .12s ease, background-color .15s ease, box-shadow .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--yellow);color:var(--on-yellow);box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.btn-primary:hover{background:#FFD22E}
+.btn-light{background:var(--ink);color:var(--paper)}
+.btn-light:hover{background:#fff}
+.btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--muted)}
+.btn-line{background:transparent;color:var(--on-night);box-shadow:inset 0 0 0 1.5px currentColor}
+.btn-line:hover{background:rgba(255,255,255,.1)}
+.btn-sm{padding:.5rem .8rem;font-size:.88rem}
+.icon{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.round{width:40px;height:40px;border-radius:50%;border:1px solid var(--night-line);background:rgba(20,21,23,.85);color:var(--on-night);display:grid;place-items:center;cursor:pointer;padding:0;backdrop-filter:blur(6px)}
+.round:hover{border-color:var(--on-night-muted)}
+
+/* Prototype banner */
+.proto{background:var(--yellow);color:var(--on-yellow);font-size:.84rem}
+.proto .wrap{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;justify-content:space-between;padding-block:.45rem}
+.proto nav{display:flex;gap:.3rem}
+.proto nav a{text-decoration:none;font-weight:700;padding:.2rem .65rem;border-radius:99px;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.35)}
+.proto nav a[aria-current="true"]{background:var(--on-yellow);color:var(--yellow);box-shadow:none}
+
+/* Header */
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(5,5,6,.88);backdrop-filter:blur(10px);color:var(--on-night);border-bottom:1px solid var(--night-line)}
+.site-header .wrap{display:flex;align-items:center;gap:1.25rem;height:68px}
+.logo{display:block;height:40px;width:auto}
+.logo-link{display:flex;align-items:center;flex:none}
+.main-nav{display:flex;gap:.15rem;margin-left:auto}
+.main-nav a{text-decoration:none;color:var(--on-night-muted);font-weight:500;font-size:.94rem;padding:.4rem .65rem;border-radius:var(--r-sm)}
+.main-nav a:hover{color:var(--on-night);background:var(--night-2)}
+.hdr-phone{display:flex;flex-direction:column;line-height:1.2;font-size:.78rem;color:var(--on-night-muted);text-decoration:none;flex:none}
+.hdr-phone b{color:var(--on-night);font-size:.95rem;font-variant-numeric:tabular-nums}
+.lang{display:flex;border:1px solid var(--night-line);border-radius:99px;padding:2px;font-size:.8rem;font-weight:700;flex:none}
+.lang button{background:none;border:0;color:var(--on-night-muted);padding:.2rem .6rem;border-radius:99px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--on-night);color:var(--night)}
+.header-cta{flex:none}
+@media (max-width:1100px){.hdr-phone{display:none}}
+@media (max-width:920px){.main-nav{display:none}.lang{margin-left:auto}}
+@media (max-width:480px){.header-cta{display:none}.logo{height:34px}}
+
+/* Hero slider */
+.hero{background:var(--night);color:var(--on-night);position:relative}
+.slider{position:relative;touch-action:pan-y;overflow:hidden}
+.slides{display:grid}
+.slide{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 1s;position:relative;overflow:hidden;background:var(--night);min-height:clamp(540px,78vh,780px);display:flex;align-items:center}
+.slide.is-active{opacity:1;visibility:visible;z-index:1}
+.slide picture,.slide .slide-video{position:absolute;inset:0}
+.slide-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.slide.is-active .slide-img{animation:kb 10s ease-out both}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+.slide::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,5,6,.9) 0%,rgba(5,5,6,.62) 36%,rgba(5,5,6,.1) 68%,rgba(5,5,6,0) 100%),linear-gradient(0deg,rgba(5,5,6,.92) 0%,transparent 34%)}
+.slide-inner{position:relative;z-index:2;width:100%;padding-block:3.5rem 5rem;display:flex;align-items:center;justify-content:space-between;gap:2rem}
+.slide-copy{max-width:40rem}
+.slide .eyebrow{color:var(--yellow)}
+.slide-title{font-size:clamp(1.7rem,1rem + 2.6vw,3.1rem);margin-top:.7rem}
+.slide-text{margin-top:1rem;max-width:33rem;color:#DADCDE;font-size:1rem}
+.slide-cta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
+.phone{flex:none;width:min(250px,22vw);aspect-ratio:9/16;border-radius:34px;padding:7px;background:#0d0d0e;box-shadow:0 0 0 1px #2a2b2e,0 40px 80px -20px rgba(0,0,0,.8);position:relative}
+.phone video,.phone img{width:100%;height:100%;object-fit:cover;border-radius:27px;display:block;background:#000}
+.phone .ig{position:absolute;left:18px;bottom:18px;right:18px;display:flex;align-items:center;gap:.4rem;font-size:.75rem;font-weight:700;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.slide.is-active .slide-copy>*{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.slide.is-active .slide-copy>*:nth-child(2){animation-delay:.08s}
+.slide.is-active .slide-copy>*:nth-child(3){animation-delay:.16s}
+.slide.is-active .slide-copy>*:nth-child(4){animation-delay:.24s}
+.slide.is-active .phone{animation:rise 1s .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(16px);opacity:.2}to{transform:none;opacity:1}}
+.slider-ui{position:absolute;left:0;right:0;bottom:0;z-index:3}
+.slider-ui .wrap{display:flex;gap:1rem;align-items:center;justify-content:space-between;padding-block:0 1.2rem}
+.slide-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.6rem;flex:1;min-width:0;max-width:760px}
+.slide-tab{background:none;border:0;color:var(--on-night-muted);text-align:left;padding:.4rem 0 0;cursor:pointer;font-size:.82rem;font-weight:600;min-width:0}
+.slide-tab:hover{color:var(--on-night)}
+.slide-tab .bar{display:block;height:3px;background:rgba(255,255,255,.22);border-radius:2px;overflow:hidden;margin-bottom:.45rem}
+.slide-tab .bar i{display:block;height:100%;width:0;background:var(--yellow)}
+.slide-tab[aria-selected="true"]{color:var(--on-night)}
+.slide-tab[aria-selected="true"] .bar i{animation:fill 7.5s linear forwards}
+.slider.paused .slide-tab .bar i{animation-play-state:paused}
+@keyframes fill{from{width:0}to{width:100%}}
+.slide-tab .t{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slide-ctrl{display:flex;gap:.4rem;flex:none}
+.mob-only{display:none}
+@media (max-width:860px){
+  .slide{min-height:max(600px,86vh);align-items:flex-end}
+  .slide::after{background:linear-gradient(0deg,rgba(5,5,6,.96) 0%,rgba(5,5,6,.7) 42%,rgba(5,5,6,.05) 75%)}
+  .slide-inner{padding-block:7rem 5.2rem}
+  .phone{display:none}
+  .mob-only{display:block}
+  .desk-only{display:none}
+}
+@media (max-width:600px){.slide-tab .t{display:none}.slide-text{font-size:1rem}}
+@media (prefers-reduced-motion:reduce){.slide,.slide *{animation:none!important;transition:none!important}.slide-tab .bar i{animation:none!important}.slide-tab[aria-selected="true"] .bar i{width:100%}}
+
+/* Search */
+.search-band{background:var(--night);padding-bottom:1.5rem;position:relative;z-index:5}
+.search{position:relative;z-index:3;margin-top:-.25rem;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-lg);padding:1rem;display:grid;grid-template-columns:repeat(2,minmax(0,1.15fr)) repeat(2,minmax(0,1.25fr)) auto;gap:.75rem;align-items:end;box-shadow:0 24px 60px -20px rgba(0,0,0,.8)}
+.field{display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.field>label,.field>.lbl{font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.control{width:100%;min-width:0;background:var(--sunk);border:1.5px solid var(--line);border-radius:var(--r-sm);padding:.7rem .75rem;font-size:.97rem}
+.control:focus{border-color:var(--muted);outline:none}
+.control:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
+textarea.control{resize:vertical;min-height:84px}
+.dt{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:.4rem}
+.search .btn{height:48px;padding-inline:1.4rem;white-space:nowrap}
+.search-err{grid-column:1/-1;color:var(--bad);font-size:.9rem;font-weight:600}
+@media (max-width:1060px){.search{grid-template-columns:repeat(2,minmax(0,1fr))}.search .btn{grid-column:1/-1}}
+@media (max-width:560px){.search{grid-template-columns:1fr}}
+.addr-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.ac{position:relative}
+.ac-list{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;list-style:none;margin:0;padding:.3rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);max-height:280px;overflow:auto;box-shadow:0 18px 40px -16px rgba(0,0,0,.8)}
+.ac-list li{display:flex;gap:.55rem;align-items:flex-start;padding:.55rem .6rem;border-radius:4px;cursor:pointer;font-size:.93rem}
+.ac-list li .icon{width:16px;height:16px;margin-top:3px;color:var(--yellow)}
+.ac-list li small{display:block;color:var(--muted);font-size:.8rem}
+.ac-list li[aria-selected="true"],.ac-list li:hover{background:var(--sunk)}
+.ac-list .gm{font-size:.72rem;color:var(--muted);padding:.4rem .6rem 0;cursor:default}
+.ac-list .gm:hover{background:none}
+.map-link{font-size:.82rem;font-weight:600;color:var(--accent-text);text-decoration:none;margin-top:.15rem}
+@media (max-width:560px){.addr-row{grid-template-columns:1fr}}
+.road{height:6px;background:repeating-linear-gradient(90deg,var(--yellow) 0 46px,transparent 46px 86px);opacity:.9;animation:road 1.6s linear infinite;margin-top:1.5rem}
+@keyframes road{to{background-position:-86px 0}}
+@media (prefers-reduced-motion:reduce){.road{animation:none}}
+
+/* Sections */
+.section{padding-block:5rem}
+.section-head{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:end;justify-content:space-between;margin-bottom:2rem}
+.section-title{font-size:clamp(1.8rem,1.1rem + 2.4vw,2.9rem);margin-top:.5rem}
+.section-lead{max-width:36rem;color:var(--muted)}
+.band{background:var(--surface);border-block:1px solid var(--line)}
+.trust{border-bottom:1px solid var(--line);padding-block:1.75rem}
+.trust ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem}
+.trust li{display:flex;gap:.8rem;align-items:flex-start;min-width:0}
+.trust .icon{width:26px;height:26px;color:var(--yellow);margin-top:2px}
+.trust b{display:block;font-size:.98rem}
+.trust span{font-size:.88rem;color:var(--muted)}
+@media (max-width:900px){.trust ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.trust ul{grid-template-columns:1fr}}
+
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{background:var(--surface);border:1.5px solid var(--line);border-radius:99px;padding:.42rem .9rem;font-weight:600;font-size:.9rem;cursor:pointer;color:var(--ink)}
+.chip:hover{border-color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--yellow);color:var(--on-yellow);border-color:var(--yellow)}
+
+.ph{position:relative;background:var(--stage);overflow:hidden}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;max-width:none;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.soon{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:.95rem;color:#fff;letter-spacing:.04em;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.tag-cat{position:absolute;top:.65rem;left:.65rem;z-index:1;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(5,5,6,.72);color:var(--on-night);border-radius:4px;padding:.15rem .5rem;backdrop-filter:blur(4px)}
+
+/* Type picker */
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.type{position:relative;border:0;padding:0;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/5;cursor:pointer;text-align:left;color:var(--on-night);background:var(--stage)}
+.type img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.type::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,5,6,.92) 0%,rgba(5,5,6,.2) 50%,transparent 75%)}
+.type:hover img{transform:scale(1.05)}
+.type-body{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:1.4rem;display:flex;align-items:end;justify-content:space-between;gap:1rem}
+.type-body h3{font-family:var(--f-display);font-weight:900;font-stretch:130%;text-transform:uppercase;font-size:clamp(1.4rem,1rem + 1.4vw,2rem);line-height:1}
+.type-body p{color:#D2D4D6;font-size:.9rem;margin-top:.4rem}
+.type-body .arrow{width:44px;height:44px;border-radius:50%;background:var(--yellow);color:var(--on-yellow);display:grid;place-items:center;flex:none;transition:transform .3s}
+.type:hover .arrow{transform:translateX(4px)}
+@media (max-width:760px){.types{grid-template-columns:1fr}.type{aspect-ratio:16/10}}
+
+/* Fleet tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:border-color .2s, transform .25s}
+.tile:hover{border-color:#3a3c40;transform:translateY(-3px)}
+.tile .ph{aspect-ratio:4/3}
+.tile:hover .ph img{transform:scale(1.05)}
+.tile-body{padding:1rem 1.1rem 1.1rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.tile-name{font-weight:700;font-size:1.1rem}
+.tile-foot{margin-top:auto;display:flex;align-items:end;justify-content:space-between;gap:.5rem;padding-top:.7rem;border-top:1px dashed var(--line)}
+.from{font-size:.8rem;color:var(--muted);line-height:1.2}
+.from b{display:block;font-family:var(--f-display);font-stretch:115%;font-size:1.45rem;font-weight:800;color:var(--ink)}
+.from b.req{font-family:var(--f-body);font-stretch:100%;font-size:.98rem;font-weight:700;padding-top:.35rem}
+.specs{display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-size:.86rem;color:var(--muted)}
+.specs span{display:inline-flex;align-items:center;gap:.3rem}
+.specs .icon{width:16px;height:16px}
+@media (prefers-reduced-motion:reduce){.tile:hover .ph img,.type:hover img{transform:none}.tile:hover{transform:none}}
+
+/* Reels */
+.reels{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.5rem;scrollbar-width:thin}
+.reel{position:relative;aspect-ratio:9/16;border-radius:var(--r-lg);overflow:hidden;background:var(--stage);border:0;padding:0;cursor:pointer;scroll-snap-align:start;color:#fff}
+.reel img,.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.reel video{opacity:0;transition:opacity .3s}
+.reel.playing video{opacity:1}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.7) 0%,transparent 40%)}
+.reel .play{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:rgba(5,5,6,.55);backdrop-filter:blur(6px);display:grid;place-items:center;transition:opacity .3s}
+.reel.playing .play{opacity:0}
+.reel .cap{position:absolute;z-index:1;left:.9rem;right:.9rem;bottom:.9rem;font-size:.86rem;font-weight:600;text-align:left}
+@media (max-width:760px){.reels{grid-auto-columns:62%}}
+
+/* Services */
+.svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.svc{position:relative;border-radius:var(--r-lg);overflow:hidden;min-height:460px;display:flex;align-items:flex-end;background:var(--stage)}
+.svc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.svc::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,5,6,.95) 0%,rgba(5,5,6,.5) 45%,rgba(5,5,6,0) 75%)}
+.svc:hover img{transform:scale(1.05)}
+.svc-body{position:relative;z-index:1;padding:1.4rem}
+.svc-body h3{font-size:1.25rem;margin-bottom:.45rem}
+.svc-body p{color:#CFD2D5;font-size:.94rem}
+.svc-body .btn{margin-top:1rem}
+@media (max-width:900px){.svc-grid{grid-template-columns:1fr}.svc{min-height:360px}}
+
+/* How */
+.steps-how{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;counter-reset:s}
+.steps-how li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:1.4rem;counter-increment:s;min-width:0}
+.steps-how li::before{content:counter(s);font-family:var(--f-display);font-weight:900;font-stretch:150%;font-size:2.6rem;line-height:1;color:var(--yellow);display:block;margin-bottom:1rem}
+.steps-how h3{font-size:1.12rem;margin-bottom:.4rem}
+.steps-how p{color:var(--muted);font-size:.95rem}
+.viva-tag{display:inline-flex;gap:.35rem;align-items:center;margin-top:.8rem;font-size:.8rem;font-weight:600;background:var(--sunk);border-radius:99px;padding:.2rem .65rem}
+@media (max-width:820px){.steps-how{grid-template-columns:1fr}}
+
+/* Locations */
+.locs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.loc{border-top:3px solid var(--yellow);padding-top:1rem;min-width:0}
+.loc .icon{width:28px;height:28px}
+.loc h3{font-size:1.02rem;margin:.7rem 0 .3rem}
+.loc p{font-size:.9rem;color:var(--muted)}
+@media (max-width:1000px){.locs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.locs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Gallery */
+.masonry{columns:4 240px;column-gap:1rem}
+.masonry button{display:block;width:100%;margin:0 0 1rem;padding:0;border:0;border-radius:var(--r-md);overflow:hidden;cursor:zoom-in;break-inside:avoid;background:var(--stage)}
+.masonry img{display:block;width:100%;height:auto;transition:transform .9s cubic-bezier(.2,.8,.2,1),filter .4s}
+.masonry button:hover img{transform:scale(1.04)}
+
+/* Shop */
+.shop{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:3rem;align-items:center}
+.shop .ph{border-radius:var(--r-lg);aspect-ratio:3/2}
+.shop p{color:var(--muted);margin-top:1rem}
+.shop .actions{margin-top:1.4rem}
+@media (max-width:860px){.shop{grid-template-columns:1fr;gap:1.5rem}}
+
+/* FAQ */
+.faq{max-width:52rem}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;padding:1.1rem 0;font-weight:600;font-size:1.04rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--f-display);font-weight:800;font-size:1.4rem;line-height:1;color:var(--yellow)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding-bottom:1.2rem;color:var(--muted);max-width:44rem}
+
+.cta-band{position:relative;overflow:hidden;color:#fff;background:var(--night)}
+.cta-band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;opacity:.55}
+.cta-band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,6,.85),rgba(5,5,6,.3))}
+.cta-band .wrap{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;justify-content:space-between;padding-block:5rem}
+.cta-band h2{font-size:clamp(1.8rem,1rem + 2.8vw,3rem);max-width:16ch}
+
+/* Footer */
+.site-footer{background:var(--night);color:var(--on-night-muted);font-size:.92rem;border-top:1px solid var(--line)}
+.site-footer .cols{display:grid;grid-template-columns:1.3fr repeat(3,minmax(0,1fr));gap:2rem;padding-block:3rem}
+.site-footer h4{color:var(--on-night);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.8rem}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.site-footer li{overflow-wrap:anywhere}
+.site-footer a{text-decoration:none}
+.site-footer a:hover{color:var(--on-night)}
+.foot-bottom{border-top:1px solid var(--night-line)}
+.foot-bottom .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;padding-block:1.1rem;font-size:.82rem}
+@media (max-width:820px){.site-footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.site-footer .cols{grid-template-columns:1fr}}
+
+.wa{position:fixed;right:calc(1rem + env(safe-area-inset-right,0px));bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:45;display:flex;align-items:center;gap:.5rem;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;border-radius:99px;padding:.7rem 1rem .7rem .8rem;box-shadow:0 14px 30px -10px rgba(0,0,0,.6)}
+.wa svg{width:22px;height:22px;fill:#fff}
+@media (max-width:960px){body.in-flow .wa{display:none}}
+
+/* Booking flow */
+.flow{padding-block:1.75rem 6rem}
+.trip-bar{background:var(--night);color:var(--on-night);border-bottom:1px solid var(--line)}
+.trip-bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.6rem;padding-block:.9rem;font-size:.93rem}
+.trip-bar .seg{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+.trip-bar .seg small{color:var(--on-night-muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.trip-bar .arrow{color:var(--yellow);font-weight:900}
+.trip-bar .days{background:var(--yellow);color:var(--on-yellow);font-weight:800;padding:.25rem .7rem;border-radius:99px;font-size:.88rem}
+.trip-bar .btn{margin-left:auto}
+.stepper{list-style:none;margin:0 0 1.75rem;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+.stepper li{border-top:4px solid var(--line);padding-top:.55rem;font-size:.86rem;font-weight:600;color:var(--muted);min-width:0}
+.stepper li span{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.stepper li.done{border-color:var(--ink);color:var(--ink)}
+.stepper li.now{border-color:var(--yellow);color:var(--ink)}
+.book-grid{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:1.75rem;align-items:start}
+@media (max-width:960px){.book-grid{grid-template-columns:1fr}}
+.flow-title{font-size:clamp(1.5rem,1.1rem + 1.6vw,2.1rem);margin-bottom:.4rem}
+.flow-head{display:flex;flex-wrap:wrap;gap:1rem;align-items:end;justify-content:space-between;margin-bottom:1.25rem}
+.car-row{display:grid;grid-template-columns:280px minmax(0,1fr) 210px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;margin-bottom:.9rem}
+.car-row .ph{min-height:190px;cursor:pointer}
+.car-row:hover .ph img{transform:scale(1.04)}
+.car-main{padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:.55rem;min-width:0}
+.car-main h3{font-size:1.18rem}
+.linkish{background:none;border:0;padding:0;color:var(--ink);font-weight:700;font-size:.88rem;text-decoration:underline;text-decoration-color:var(--yellow);text-underline-offset:3px;cursor:pointer;align-self:flex-start}
+.perks{display:flex;flex-wrap:wrap;gap:.35rem}
+.perk{font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:4px;background:var(--ok-bg);color:var(--ok)}
+.car-price{padding:1.1rem 1.2rem;border-left:1px dashed var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:.75rem}
+.car-price .per{font-size:.85rem;color:var(--muted)}
+.car-price .total{font-family:var(--f-display);font-stretch:115%;font-weight:800;font-size:1.85rem;line-height:1}
+.car-price .total small{display:block;font-family:var(--f-body);font-weight:500;font-size:.78rem;color:var(--muted);margin-top:.35rem;font-stretch:100%}
+.car-price .req{font-weight:700;font-size:1.05rem;line-height:1.3}
+.car-price .req small{display:block;font-weight:500;font-size:.8rem;color:var(--muted);margin-top:.25rem}
+@media (max-width:760px){.car-row{grid-template-columns:1fr}.car-row .ph{aspect-ratio:3/2;min-height:0}.car-price{border-left:0;border-top:1px dashed var(--line);flex-direction:row;align-items:center}}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--r-lg);padding:2rem;text-align:center;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:1.3rem;margin-bottom:1rem}
+.panel-title{font-size:1.1rem;margin-bottom:.25rem}
+.extra{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:center;padding:.85rem 0;border-top:1px solid var(--line)}
+.extra:first-of-type{border-top:0}
+.extra b{display:block}
+.extra small{color:var(--muted);font-size:.86rem}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:var(--r-sm);overflow:hidden}
+.qty button{width:38px;height:38px;border:0;background:var(--sunk);cursor:pointer;font-size:1.15rem;font-weight:700}
+.qty button[disabled]{opacity:.35;cursor:not-allowed}
+.qty output{min-width:34px;text-align:center;font-weight:700}
+.switch{position:relative;display:inline-block;width:46px;height:26px;flex:none}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.switch span{position:absolute;inset:0;background:var(--line);border-radius:99px;cursor:pointer;transition:background .15s}
+.switch span::before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:var(--ink);border-radius:50%;transition:transform .15s}
+.switch input:checked+span{background:var(--yellow)}
+.switch input:checked+span::before{transform:translateX(20px);background:var(--on-yellow)}
+.switch input:focus-visible+span{outline:3px solid var(--yellow);outline-offset:2px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+.form-grid .full{grid-column:1/-1}
+@media (max-width:600px){.form-grid{grid-template-columns:1fr}}
+.phone-in{display:grid;grid-template-columns:110px minmax(0,1fr);gap:.4rem}
+.check{display:flex;gap:.65rem;align-items:flex-start;font-size:.93rem}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--yellow);flex:none}
+.hint{font-size:.82rem;color:var(--muted)}
+.control[aria-invalid="true"]{border-color:var(--bad)}
+.form-msg{background:var(--bad-bg);color:var(--bad);border-radius:var(--r-sm);padding:.7rem .9rem;font-weight:600;font-size:.92rem;margin-bottom:1rem}
+.summary{position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.summary .ph{aspect-ratio:16/10}
+.sum-body{padding:1.1rem 1.2rem}
+.sum-body h3{font-size:1.05rem}
+.sum-lines{list-style:none;margin:.9rem 0 0;padding:.9rem 0 0;border-top:1px solid var(--line);display:grid;gap:.45rem;font-size:.9rem}
+.sum-lines li{display:flex;justify-content:space-between;gap:1rem}
+.sum-lines li span:first-child{color:var(--muted);min-width:0}
+.sum-total{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:.9rem;padding-top:.9rem;border-top:2px solid var(--ink)}
+.sum-total b{font-family:var(--f-display);font-stretch:115%;font-weight:800;font-size:1.7rem}
+.sum-total b.req{font-family:var(--f-body);font-stretch:100%;font-size:1rem;text-align:right}
+.sum-note{margin-top:.8rem;font-size:.82rem;color:var(--muted);display:flex;gap:.45rem}
+.sum-note .icon{width:16px;height:16px;margin-top:2px;color:var(--ok)}
+.sum-actions{margin-top:1rem;display:grid;gap:.5rem}
+.sum-actions .btn{width:100%}
+.mobile-bar{display:none}
+@media (max-width:960px){
+  .summary{position:static}
+  .sum-actions{display:none}
+  .mobile-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);border-top:1px solid var(--line);padding:.7rem var(--gutter-r) calc(.7rem + env(safe-area-inset-bottom,0px)) var(--gutter-l);align-items:center;justify-content:space-between;gap:1rem}
+  .mobile-bar b{font-family:var(--f-display);font-stretch:115%;font-weight:800;font-size:1.2rem;display:block;line-height:1.1}
+  .mobile-bar small{color:var(--muted);font-size:.78rem}
+}
+.done-hero{position:relative;overflow:hidden;border-radius:var(--r-lg);padding:2rem;color:#fff;background:var(--night)}
+.done-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;opacity:.45}
+.done-hero>div{position:relative}
+.done-hero .eyebrow{color:var(--yellow)}
+.done-hero h1{font-size:clamp(1.7rem,1.1rem + 2.4vw,2.8rem);margin:.6rem 0 .8rem}
+.done-hero p{color:#DADCDE;max-width:38rem}
+.ref{display:inline-flex;gap:.6rem;align-items:center;margin-top:1.2rem;background:var(--yellow);color:var(--on-yellow);border-radius:var(--r-sm);padding:.5rem .9rem;font-weight:800;letter-spacing:.06em}
+.timeline{list-style:none;margin:1.5rem 0 0;padding:0;display:grid}
+.timeline li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:.9rem;padding-bottom:1.2rem;position:relative}
+.timeline li::before{content:"";position:absolute;left:16px;top:30px;bottom:0;width:2px;background:var(--line)}
+.timeline li:last-child::before{display:none}
+.timeline .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--sunk);font-weight:800;font-size:.9rem;color:var(--muted)}
+.timeline li.ok .dot{background:var(--ok);color:#06210F}
+.timeline li.next .dot{background:var(--yellow);color:var(--on-yellow)}
+.timeline b{display:block;margin-top:.3rem}
+.timeline p{font-size:.92rem;color:var(--muted)}
+
+/* Modals */
+.modal-back{position:fixed;inset:0;z-index:75;background:rgba(0,0,0,.78);display:grid;place-items:center;padding:1rem;backdrop-filter:blur(4px)}
+.qv{position:relative;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-lg);width:min(1060px,100%);max-height:calc(100vh - 2rem);overflow:auto;animation:qvIn .35s cubic-bezier(.2,.8,.2,1)}
+.qv-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.gallery{background:var(--stage);display:flex;flex-direction:column}
+.gallery .ph{aspect-ratio:4/3;flex:1}
+.gallery .ph img{transition:opacity .25s}
+.thumbs{display:flex;gap:.4rem;padding:.5rem;overflow-x:auto}
+.thumbs button{flex:none;width:72px;height:52px;border-radius:6px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:none;opacity:.55}
+.thumbs button[aria-current="true"]{border-color:var(--yellow);opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.g-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2}
+.g-prev{left:.6rem}.g-next{right:.6rem}
+.m-close{position:absolute;top:.75rem;right:.75rem;z-index:3;font-size:1.3rem;line-height:1}
+.qv-info{padding:1.6rem 1.5rem 1.5rem;display:grid;gap:.9rem;align-content:start}
+.qv-info h2{font-size:1.5rem;padding-right:2.5rem}
+.qv-desc{font-size:.94rem;color:var(--muted)}
+.calc{background:var(--sunk);border-radius:var(--r-md);padding:1rem;display:grid;gap:.55rem}
+.calc-row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-size:.92rem}
+.calc-days{font-family:var(--f-display);font-stretch:115%;font-weight:800;font-size:1.3rem}
+.calc-total{font-family:var(--f-display);font-stretch:115%;font-weight:800;font-size:2.1rem;line-height:1}
+.calc-req{font-weight:700;text-align:right}
+input[type=range]{width:100%;accent-color:var(--yellow);margin:0}
+.flabel{font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.qv-feats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem .8rem;font-size:.86rem}
+.qv-feats li{display:flex;gap:.4rem;align-items:flex-start}
+.qv-feats .icon{width:15px;height:15px;color:var(--ok);margin-top:4px}
+@keyframes qvIn{from{transform:translateY(18px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:760px){.qv-back{place-items:end center;padding:0}.qv{border-radius:var(--r-lg) var(--r-lg) 0 0;max-height:94vh;padding-bottom:env(safe-area-inset-bottom,0px)}.qv-grid{grid-template-columns:1fr}.gallery .ph{aspect-ratio:4/3}}
+.lb{position:relative;width:min(1200px,100%);height:calc(100vh - 2rem);display:grid;place-items:center}
+.lb img,.lb video{max-width:100%;max-height:100%;object-fit:contain;border-radius:var(--r-md);background:#000}
+.lb video{height:100%;aspect-ratio:9/16;max-height:calc(100vh - 2rem)}
+.lb .g-nav{position:absolute}
+.lb-cap{position:absolute;left:0;right:0;bottom:.5rem;text-align:center;font-size:.85rem;color:var(--on-night-muted)}
+.lb-cap a{color:var(--yellow);font-weight:700}
+
+/* Finder */
+.finder-grid{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:1.5rem;align-items:start}
+.finder .panel{background:var(--sunk);margin:0}
+fieldset{border:0;padding:0;margin:0 0 1.1rem;min-width:0}
+legend{font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:.45rem;padding:0}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-sm);padding:3px;gap:3px}
+.seg label{position:relative;min-width:0}
+.seg input{position:absolute;opacity:0}
+.seg span{display:block;text-align:center;padding:.5rem .3rem;border-radius:4px;font-weight:700;font-size:.88rem;cursor:pointer;transition:background .15s}
+.seg input:checked+span{background:var(--yellow);color:var(--on-yellow)}
+.seg input:focus-visible+span{outline:3px solid var(--yellow)}
+.days-line{display:flex;justify-content:space-between;align-items:baseline}
+.days-out{font-family:var(--f-display);font-weight:800;font-stretch:115%;font-size:1.5rem}
+.finder-res{display:grid;gap:.75rem}
+.match{display:grid;grid-template-columns:190px minmax(0,1fr) auto;align-items:center;gap:1rem;background:var(--sunk);border:1px solid var(--line);border-radius:var(--r-lg);padding:.6rem 1rem .6rem .6rem;animation:rise .45s both}
+.match .ph{border-radius:var(--r-md);aspect-ratio:3/2;cursor:pointer}
+.match h3{font-size:1.05rem;margin-bottom:.3rem}
+.match.best{border-color:var(--yellow)}
+.match .tag{font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--yellow);color:var(--on-yellow);border-radius:4px;padding:.1rem .45rem;display:inline-block;margin-bottom:.35rem}
+.match-price{text-align:right;display:grid;gap:.45rem;justify-items:end}
+.match-price b{display:block;font-family:var(--f-display);font-stretch:115%;font-weight:800;font-size:1.5rem;line-height:1.1}
+.match-price b.req{font-family:var(--f-body);font-stretch:100%;font-size:.95rem}
+@media (max-width:860px){.finder-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.match{grid-template-columns:120px minmax(0,1fr)}.match-price{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;text-align:left}}
+@media (prefers-reduced-motion:reduce){.match,.qv{animation:none}}
+
+/* ===== Admin ===== */
+.admin{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:calc(100vh - 40px)}
+.adm-side{background:var(--night);border-right:1px solid var(--line);color:var(--on-night-muted);padding:1.2rem .8rem;display:flex;flex-direction:column;gap:1.2rem;padding-left:max(.8rem, env(safe-area-inset-left,0px))}
+.adm-side .logo{height:34px;margin:.2rem .5rem}
+.adm-side nav{display:grid;gap:.15rem}
+.adm-side nav a{display:flex;align-items:center;gap:.65rem;text-decoration:none;padding:.6rem .7rem;border-radius:var(--r-sm);font-weight:500;font-size:.94rem}
+.adm-side nav a:hover{background:var(--night-2);color:var(--on-night)}
+.adm-side nav a[aria-current="page"]{background:var(--night-2);color:var(--on-night);box-shadow:inset 3px 0 0 var(--yellow)}
+.adm-side nav a .count{margin-left:auto;background:var(--yellow);color:var(--on-yellow);border-radius:99px;font-size:.72rem;font-weight:800;padding:.05rem .45rem}
+.adm-side .later{margin-top:auto;border-top:1px solid var(--night-line);padding:1rem .7rem 0;font-size:.82rem;line-height:1.5}
+.adm-side .later b{color:var(--on-night);display:block;margin-bottom:.3rem;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+.adm-main{padding:1.5rem max(16px, env(safe-area-inset-right,0px)) 3rem 1.75rem;min-width:0}
+.adm-top{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;margin-bottom:1.25rem}
+.adm-top h1{font-size:1.6rem}
+.adm-user{display:flex;align-items:center;gap:.6rem;font-size:.9rem;color:var(--muted)}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--yellow);color:var(--on-yellow);display:grid;place-items:center;font-weight:800;font-size:.85rem}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;margin-bottom:1.25rem}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:.9rem 1rem;min-width:0}
+.kpi small{display:block;color:var(--muted);font-size:.8rem;font-weight:600}
+.kpi b{font-family:var(--f-display);font-stretch:115%;font-weight:800;font-size:1.9rem;line-height:1.2}
+.kpi.attn{border-color:var(--yellow);box-shadow:inset 0 3px 0 var(--yellow)}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.adm-split{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:1rem;align-items:start}
+@media (max-width:1180px){.adm-split{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);min-width:0}
+.card-head{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;padding:.85rem 1rem;border-bottom:1px solid var(--line)}
+.card-head h2{font-size:1rem}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{text-align:left;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:.6rem 1rem;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:.7rem 1rem;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tr.clickable{cursor:pointer}
+tr.clickable:hover td{background:var(--sunk)}
+tr.sel td,tr.sel:hover td{background:var(--yellow-soft)}
+td .sub{display:block;font-size:.78rem;color:var(--muted)}
+.code{font-weight:700;letter-spacing:.03em}
+.pill{display:inline-flex;align-items:center;gap:.35rem;font-size:.76rem;font-weight:700;padding:.2rem .55rem;border-radius:99px;white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.st-new{background:var(--info-bg);color:var(--info)}
+.st-link{background:var(--warn-bg);color:var(--warn)}
+.st-paid{background:var(--ok-bg);color:var(--ok)}
+.st-active{background:var(--yellow-soft);color:var(--yellow)}
+.st-done{background:var(--sunk);color:var(--muted)}
+.st-cancel{background:var(--bad-bg);color:var(--bad)}
+.ex{font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:0 .3rem;margin-left:.35rem;vertical-align:middle}
+.detail{position:sticky;top:1rem}
+.detail-body{padding:1rem;display:grid;gap:1rem}
+.dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:.4rem .8rem;font-size:.9rem}
+.dl dt{color:var(--muted)}
+.dl dd{margin:0;overflow-wrap:anywhere}
+.paybox{border:1.5px dashed var(--line);border-radius:var(--r-md);padding:.85rem;display:grid;gap:.6rem;font-size:.88rem}
+.paybox .link{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem;background:var(--sunk);border-radius:var(--r-sm);padding:.5rem .6rem;overflow-wrap:anywhere}
+.amount-row{display:flex;gap:.5rem;align-items:center}
+.amount-row .control{max-width:140px}
+.email-prev{border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;font-size:.85rem}
+.email-prev header{background:var(--sunk);padding:.5rem .75rem;color:var(--muted)}
+.email-prev header b{color:var(--ink)}
+.email-prev div{padding:.75rem}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.events{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;font-size:.85rem}
+.events li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:.6rem}
+.events time{color:var(--muted)}
+.notice{background:var(--yellow-soft);border-radius:var(--r-sm);padding:.6rem .8rem;font-size:.85rem}
+.price-in{width:96px;padding:.4rem .5rem}
+.mini-ph{width:96px;aspect-ratio:3/2;border-radius:6px}
+.toast{position:fixed;left:50%;bottom:calc(1.25rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:.7rem 1.1rem;border-radius:var(--r-sm);font-weight:600;font-size:.92rem;z-index:80;max-width:calc(100% - 32px)}
+@media (max-width:820px){
+  .admin{grid-template-columns:1fr}
+  .adm-side{flex-direction:row;flex-wrap:wrap;align-items:center;padding:.7rem var(--gutter-r) .7rem var(--gutter-l);gap:.6rem;border-right:0;border-bottom:1px solid var(--line)}
+  .adm-side nav{display:flex;flex-wrap:wrap}
+  .adm-side .later{display:none}
+  .adm-main{padding:1.2rem var(--gutter-r) 3rem var(--gutter-l)}
+  .detail{position:static}
+}
+</style>
+
+<div class="proto" role="note">
+  <div class="wrap">
+    <span><b>Πρωτότυπο σχεδιασμού.</b> Φωτογραφίες και βίντεο από τη Vision Mykonos. Μοντέλα, τιμές και όροι θα οριστικοποιηθούν στο επόμενο βήμα.</span>
+    <nav aria-label="Προβολή πρωτοτύπου"><a href="#home" id="pv-site">Ιστοσελίδα</a><a href="#admin" id="pv-admin">Admin panel</a></nav>
+  </div>
+</div>
+
+<!-- ================= PUBLIC SITE ================= -->
+<div id="public">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo-link" href="#home" aria-label="Vision, αρχική"><img class="logo" src="logo.png" alt="Vision Ενοικιάσεις Αυτοκινήτων"></a>
+      <nav class="main-nav" aria-label="Κύριο μενού">
+        <a href="#fleet">Στόλος</a><a href="#services">Υπηρεσίες</a><a href="#faq">Ερωτήσεις</a><a href="#contact">Επικοινωνία</a>
+      </nav>
+      <a class="hdr-phone" href="tel:+306982972504"><span>Κρατήσεις 24/7</span><b>+30 698 297 2504</b></a>
+      <div class="lang" role="group" aria-label="Γλώσσα"><button type="button" aria-pressed="true">ΕΛ</button><button type="button" aria-pressed="false" id="lang-en">EN</button></div>
+      <a class="btn btn-primary btn-sm header-cta" href="#book">Κράτηση</a>
+    </div>
+  </header>
+
+  <main id="view-home">
+    <section class="hero" aria-label="Vision Mykonos">
+      <div class="slider" id="slider" role="region" aria-roledescription="carousel" aria-label="Προβολές">
+        <div class="slides" id="slides"></div>
+        <div class="slider-ui"><div class="wrap">
+          <div class="slide-tabs" id="slide-tabs" role="tablist" aria-label="Επιλογή προβολής"></div>
+          <div class="slide-ctrl">
+            <button type="button" class="round" id="sl-pause" aria-label="Παύση"></button>
+            <button type="button" class="round" id="sl-prev" aria-label="Προηγούμενη προβολή"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" class="round" id="sl-next" aria-label="Επόμενη προβολή"><svg class="icon" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div></div>
+      </div>
+      <div class="search-band" id="book">
+        <div class="wrap">
+          <form class="search" id="search" novalidate>
+            <div class="field"><label for="s-pick">Παραλαβή</label><select class="control" id="s-pick"></select></div>
+            <div class="field"><label for="s-ret">Επιστροφή</label><select class="control" id="s-ret"></select></div>
+            <div class="field"><span class="lbl" id="l-pd">Ημερομηνία παραλαβής</span>
+              <div class="dt"><input class="control" type="date" id="s-pd" aria-labelledby="l-pd"><select class="control" id="s-pt" aria-label="Ώρα παραλαβής"></select></div></div>
+            <div class="field"><span class="lbl" id="l-rd">Ημερομηνία επιστροφής</span>
+              <div class="dt"><input class="control" type="date" id="s-rd" aria-labelledby="l-rd"><select class="control" id="s-rt" aria-label="Ώρα επιστροφής"></select></div></div>
+            <button class="btn btn-primary" type="submit">Δείτε οχήματα <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <div class="addr-row" id="addr-row" hidden>
+              <div class="field" id="addr-pick-wrap" hidden><label for="s-pick-addr">Τοποθεσία παραλαβής</label>
+                <div class="ac"><input class="control" id="s-pick-addr" autocomplete="off" placeholder="Αναζητήστε ξενοδοχείο, βίλα, παραλία ή διεύθυνση" role="combobox" aria-expanded="false" aria-controls="ac-pick"><ul class="ac-list" id="ac-pick" role="listbox" hidden></ul></div>
+                <a class="map-link" id="map-pick" target="_blank" rel="noopener" hidden>Δείτε την τοποθεσία στο Google Maps ↗</a></div>
+              <div class="field" id="addr-ret-wrap" hidden><label for="s-ret-addr">Τοποθεσία επιστροφής</label>
+                <div class="ac"><input class="control" id="s-ret-addr" autocomplete="off" placeholder="Αναζητήστε ξενοδοχείο, βίλα, παραλία ή διεύθυνση" role="combobox" aria-expanded="false" aria-controls="ac-ret"><ul class="ac-list" id="ac-ret" role="listbox" hidden></ul></div>
+                <a class="map-link" id="map-ret" target="_blank" rel="noopener" hidden>Δείτε την τοποθεσία στο Google Maps ↗</a></div>
+            </div>
+            <p class="search-err" id="search-err" hidden></p>
+          </form>
+        </div>
+        <div class="road" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="trust" aria-label="Γιατί Vision">
+      <div class="wrap"><ul>
+        <li><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/><path d="M7 15h3"/></svg><div><b>Κράτηση χωρίς κάρτα</b><span>Πληρώνετε με ασφαλές link Viva Wallet μετά την επιβεβαίωση.</span></div></li>
+        <li><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>Παράδοση όπου βρίσκεστε</b><span>Αεροδρόμιο, λιμάνια, ξενοδοχείο ή βίλα.</span></div></li>
+        <li><svg class="icon" viewBox="0 0 24 24"><path d="M4 15a8 8 0 0 1 16 0v2H4z"/><path d="M12 7v4M4 17h16"/></svg><div><b>Κράνη μαζί</b><span>Σε κάθε ATV, buggy και scooter.</span></div></li>
+        <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><b>Οδική βοήθεια 24/7</b><span>Σε όλη τη διάρκεια της ενοικίασης.</span></div></li>
+      </ul></div>
+    </section>
+
+    <section class="section" id="types" style="padding-bottom:0">
+      <div class="wrap">
+        <div class="section-head"><div><p class="eyebrow">Vision Mykonos</p><h2 class="disp section-title">Τι θα οδηγήσετε;</h2></div>
+          <p class="section-lead">Από Range Rover και Jeep μέχρι ATV, buggy και scooter. Επιλέξτε τον τρόπο που θα ζήσετε το νησί.</p></div>
+        <div class="types">
+          <button type="button" class="type" data-type="car"><img src="m/t-cars.jpg" alt="" loading="lazy"><div class="type-body"><div><h3>Αυτοκίνητα</h3><p>SUV, 4x4, cabrio, μικρά και VIP 7θέσια</p></div><span class="arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
+          <button type="button" class="type" data-type="atv"><img src="m/t-atv.jpg" alt="" loading="lazy" style="object-position:50% 40%"><div class="type-body"><div><h3>ATV &amp; Buggy</h3><p>CFMOTO και Polaris RZR για κάθε παραλία</p></div><span class="arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
+          <button type="button" class="type" data-type="moto"><img src="m/t-moto.jpg" alt="" loading="lazy"><div class="type-body"><div><h3>Scooter</h3><p>Εύκολο παρκάρισμα στη Χώρα</p></div><span class="arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fleet">
+      <div class="wrap">
+        <div class="section-head"><div><p class="eyebrow">Ο στόλος μας</p><h2 class="disp section-title">Επιλέξτε όχημα</h2></div>
+          <div class="chips" id="home-chips" role="group" aria-label="Κατηγορία"></div></div>
+        <div class="tiles" id="home-tiles"></div>
+      </div>
+    </section>
+
+    <section class="section band finder" id="finder">
+      <div class="wrap">
+        <div class="section-head"><div><p class="eyebrow">Βρείτε όχημα</p><h2 class="disp section-title">Ποιο σας ταιριάζει;</h2></div>
+          <p class="section-lead">Πείτε μας τι θέλετε να οδηγήσετε, πόσοι είστε και για πόσες ημέρες. Σας δείχνουμε τις καλύτερες επιλογές.</p></div>
+        <div class="finder-grid">
+          <form class="panel" id="finder-form" novalidate>
+            <fieldset><legend>Όχημα</legend><div class="seg">
+              <label><input type="radio" name="vtype" value="car" checked><span>Αυτοκίνητο</span></label>
+              <label><input type="radio" name="vtype" value="atv"><span>ATV/Buggy</span></label>
+              <label><input type="radio" name="vtype" value="moto"><span>Scooter</span></label>
+            </div></fieldset>
+            <fieldset><legend>Άτομα</legend><div class="seg">
+              <label><input type="radio" name="ppl" value="2" checked><span>1–2</span></label>
+              <label><input type="radio" name="ppl" value="4"><span>3–4</span></label>
+              <label><input type="radio" name="ppl" value="5"><span>5</span></label>
+              <label><input type="radio" name="ppl" value="7"><span>6–7</span></label>
+            </div></fieldset>
+            <fieldset id="fs-bags"><legend>Βαλίτσες</legend><div class="seg">
+              <label><input type="radio" name="bags" value="1" checked><span>0–1</span></label>
+              <label><input type="radio" name="bags" value="2"><span>2</span></label>
+              <label><input type="radio" name="bags" value="3"><span>3–4</span></label>
+              <label><input type="radio" name="bags" value="5"><span>5+</span></label>
+            </div></fieldset>
+            <div class="field">
+              <div class="days-line"><label class="flabel" for="fd">Ημέρες</label><output class="days-out num" id="fd-out" for="fd">3</output></div>
+              <input type="range" id="fd" min="1" max="21" value="3">
+            </div>
+          </form>
+          <div class="finder-res" id="finder-res" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reels">
+      <div class="wrap">
+        <div class="section-head"><div><p class="eyebrow">@vision_car_rental</p><h2 class="disp section-title">Η Μύκονος σε βίντεο</h2></div>
+          <a class="btn btn-ghost" href="https://www.instagram.com/vision_car_rental/" target="_blank" rel="noopener">Ακολουθήστε μας στο Instagram</a></div>
+        <div class="reels" id="reel-list"></div>
+      </div>
+    </section>
+
+    <section class="section band" id="services">
+      <div class="wrap">
+        <div class="section-head"><div><p class="eyebrow">Υπηρεσίες</p><h2 class="disp section-title">Car rentals · ATVs · Transfers</h2></div>
+          <p class="section-lead">Ό,τι χρειάζεστε για να κινηθείτε στη Μύκονο, από την άφιξη μέχρι την αναχώρηση.</p></div>
+        <div class="svc-grid">
+          <article class="svc"><img src="m/s-cars.jpg" alt="Range Rover και Jeep στον φάρο του Αρμενιστή" loading="lazy"><div class="svc-body"><h3>Ενοικίαση αυτοκινήτων</h3><p>Από μικρά αυτοκίνητα για τη Χώρα μέχρι Range Rover, Jeep και cabrio για τις πιο όμορφες διαδρομές.</p><button type="button" class="btn btn-primary btn-sm" data-type="car">Δείτε τα αυτοκίνητα</button></div></article>
+          <article class="svc"><img src="m/s-atv.jpg" alt="Ζευγάρι σε ATV CFMOTO στην παραλία" loading="lazy" style="object-position:50% 35%"><div class="svc-body"><h3>ATV &amp; Buggy</h3><p>Η πιο διασκεδαστική επιλογή για τις παραλίες και τους χωματόδρομους του νησιού. Κράνη μαζί.</p><button type="button" class="btn btn-line btn-sm" data-type="atv">Δείτε τα ATV</button></div></article>
+          <article class="svc"><img src="m/s-transfer.jpg" alt="Οδηγός της Vision δίπλα σε Mercedes V-Class στο αεροδρόμιο" loading="lazy" style="object-position:50% 30%"><div class="svc-body"><h3>Transfers</h3><p>Μεταφορές με Mercedes V-Class και Range Rover από το αεροδρόμιο και τα λιμάνια, με επαγγελματία οδηγό.</p><button type="button" class="btn btn-line btn-sm" data-go="book" data-pick-loc="airport" data-chauffeur="1">Κλείστε transfer</button></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="section-head"><div><p class="eyebrow">Πώς λειτουργεί</p><h2 class="disp section-title">Τρία βήματα ως το τιμόνι</h2></div>
+          <p class="section-lead">Δεν χρειάζεστε λογαριασμό. Συμπληρώνετε τα στοιχεία σας μία φορά και εμείς φροντίζουμε τα υπόλοιπα.</p></div>
+        <ol class="steps-how">
+          <li><h3>Κάνετε κράτηση online</h3><p>Επιλέγετε όχημα, ημερομηνίες, σημείο παράδοσης και πρόσθετα. Δεν ζητάμε κάρτα.</p></li>
+          <li><h3>Λαμβάνετε link πληρωμής</h3><p>Επιβεβαιώνουμε τη διαθεσιμότητα και την τελική τιμή και σας στέλνουμε email με ασφαλές link πληρωμής.</p><span class="viva-tag"><svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Πληρωμή μέσω Viva Wallet</span></li>
+          <li><h3>Σας παραδίδουμε το όχημα</h3><p>Στην ώρα σας, στο σημείο που διαλέξατε, καθαρό και έτοιμο για το νησί.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="locations" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head"><div><p class="eyebrow">Σημεία παράδοσης</p><h2 class="disp section-title">Εκεί που φτάνετε</h2></div>
+          <p class="section-lead">Παραδίδουμε και παραλαμβάνουμε το όχημα όπου σας βολεύει σε όλη τη Μύκονο.</p></div>
+        <div class="locs" id="locs"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap shop">
+        <div class="ph"><img src="m/shop.jpg" alt="Το κατάστημα της Vision στον Ορνό με scooter και ATV" loading="lazy"></div>
+        <div>
+          <p class="eyebrow">Το κατάστημά μας</p>
+          <h2 class="disp section-title">Στον Ορνό, δίπλα στη θάλασσα</h2>
+          <p>Περάστε από το κατάστημά μας στον Ορνό για να παραλάβετε το όχημά σας, να διαλέξετε κράνος ή να ρωτήσετε για τις καλύτερες διαδρομές του νησιού. Ή μείνετε εκεί που είστε και σας φέρνουμε το όχημα.</p>
+          <div class="actions"><a class="btn btn-primary" href="#book">Κάντε κράτηση</a><a class="btn btn-ghost" href="https://api.whatsapp.com/send?phone=306982972504" target="_blank" rel="noopener">Στείλτε μας μήνυμα</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band" id="faq">
+      <div class="wrap">
+        <div class="section-head"><div><p class="eyebrow">Συχνές ερωτήσεις</p><h2 class="disp section-title">Πριν κλείσετε</h2></div></div>
+        <div class="faq">
+          <details open><summary>Πώς πληρώνω την κράτηση;</summary><p>Κάνετε την κράτηση χωρίς κάρτα. Επιβεβαιώνουμε τη διαθεσιμότητα και την τελική τιμή και σας στέλνουμε email με ασφαλές link πληρωμής μέσω Viva Wallet. Πληρώνετε με κάρτα, Apple Pay ή Google Pay.</p></details>
+          <details><summary>Τι δίπλωμα χρειάζομαι για ATV, buggy ή scooter;</summary><p>Για αυτοκίνητα, ATV και buggy χρειάζεστε δίπλωμα αυτοκινήτου σε ισχύ. Για scooter χρειάζεστε δίπλωμα μοτοσικλέτας. Τις ακριβείς προϋποθέσεις για κάθε όχημα τις επιβεβαιώνουμε με την κράτηση.</p></details>
+          <details><summary>Περιλαμβάνονται κράνη;</summary><p>Ναι. Κάθε ATV, buggy και scooter παραδίδεται με κράνος για τον οδηγό, και αν το ζητήσετε, και για τον συνοδηγό.</p></details>
+          <details><summary>Πού μπορώ να παραλάβω το όχημα;</summary><p>Στο κατάστημά μας στον Ορνό, στο αεροδρόμιο της Μυκόνου, στο νέο λιμάνι ή σε όποια τοποθεσία μας δώσετε: ξενοδοχείο, βίλα, παραλία ή διεύθυνση. Τη βρίσκετε με αναζήτηση στη φόρμα κράτησης.</p></details>
+          <details><summary>Κάνετε transfers από το αεροδρόμιο;</summary><p>Ναι. Με Mercedes V-Class ή Range Rover και επαγγελματία οδηγό, από το αεροδρόμιο και τα λιμάνια προς όλο το νησί. Επιλέξτε «Οδηγός (σοφέρ)» στα πρόσθετα ή στείλτε μας μήνυμα στο WhatsApp.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <img src="m/h-sunset.jpg" alt="" loading="lazy">
+      <div class="wrap"><h2 class="disp">Η Μύκονος σας περιμένει.</h2><a class="btn btn-primary" href="#book">Ελέγξτε διαθεσιμότητα</a></div>
+    </section>
+  </main>
+
+  <div id="view-flow" hidden>
+    <div class="trip-bar" id="trip-bar"></div>
+    <div class="wrap flow">
+      <ol class="stepper" id="stepper"></ol>
+      <div class="book-grid"><div id="flow-main"></div><aside id="flow-side" aria-label="Σύνοψη κράτησης"></aside></div>
+    </div>
+    <div class="mobile-bar" id="mobile-bar"></div>
+  </div>
+
+  <footer class="site-footer" id="contact">
+    <div class="wrap cols">
+      <div>
+        <img class="logo" src="logo.png" alt="Vision Ενοικιάσεις Αυτοκινήτων" style="height:44px">
+        <p style="margin-top:1rem;max-width:22rem">Car rentals, ATVs &amp; transfers στη Μύκονο. Παράδοση σε αεροδρόμιο, λιμάνια, ξενοδοχεία και βίλες.</p>
+      </div>
+      <div><h4>Επικοινωνία</h4><ul>
+        <li><a href="tel:+306982972504">+30 698 297 2504</a></li>
+        <li><a href="mailto:visionmykonos@gmail.com">visionmykonos@gmail.com</a></li>
+        <li>Ορνός, Μύκονος</li></ul></div>
+      <div><h4>Στόλος</h4><ul id="foot-fleet"></ul></div>
+      <div><h4>Ακολουθήστε μας</h4><ul>
+        <li><a href="https://www.instagram.com/vision_car_rental/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://web.facebook.com/visionrentacars/" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://api.whatsapp.com/send?phone=306982972504" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><div class="wrap"><span>© 2026 Vision Car Rentals · Μύκονος</span><span>Ασφαλείς πληρωμές μέσω Viva Wallet</span></div></div>
+  </footer>
+
+  <a class="wa" href="https://api.whatsapp.com/send?phone=306982972504" target="_blank" rel="noopener" aria-label="Μήνυμα στο WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+</div>
+
+<!-- ================= ADMIN ================= -->
+<div id="view-admin" class="admin" hidden>
+  <aside class="adm-side">
+    <img class="logo" src="logo.png" alt="Vision">
+    <nav aria-label="Admin">
+      <a href="#admin" id="an-bookings"><svg class="icon" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Κρατήσεις <span class="count" id="an-count"></span></a>
+      <a href="#admin-fleet" id="an-fleet"><svg class="icon" viewBox="0 0 24 24"><path d="M5 16l1.5-5A2 2 0 0 1 8.4 9.5h7.2a2 2 0 0 1 1.9 1.5L19 16"/><path d="M3 16h18v3H3z"/></svg>Στόλος &amp; τιμές</a>
+      <a href="#admin-customers" id="an-customers"><svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5A6.5 6.5 0 0 1 21.5 20"/></svg>Πελατολόγιο</a>
+    </nav>
+    <div class="later"><b>Στην τελική έκδοση</b>Τιμές ανά σεζόν, φωτογραφίες στόλου, πρόσθετα, σημεία παράδοσης, ημερολόγιο, χρήστες, πρότυπα email, εξαγωγή σε Excel.</div>
+  </aside>
+  <div class="adm-main" id="adm-main"></div>
+</div>
+
+<div class="modal-back qv-back" id="qv" hidden>
+  <div class="qv" role="dialog" aria-modal="true" aria-labelledby="qv-title">
+    <button type="button" class="round m-close" id="qv-close" aria-label="Κλείσιμο">×</button>
+    <div id="qv-body"></div>
+  </div>
+</div>
+<div class="modal-back" id="lb" hidden>
+  <div class="lb" role="dialog" aria-modal="true" aria-label="Προβολή">
+    <div id="lb-media" style="display:contents"></div>
+    <button type="button" class="round g-nav g-prev" id="lb-prev" aria-label="Προηγούμενο"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="round g-nav g-next" id="lb-next" aria-label="Επόμενο"><svg class="icon" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button type="button" class="round m-close" id="lb-close" aria-label="Κλείσιμο">×</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function(){
+document.documentElement.lang = 'el';
+
+/* ---------- Data ---------- */
+const LOCS = [
+  {id:'office', name:'Κατάστημα Vision Ορνός', short:'Ορνός', note:'Παραλαβή από το κατάστημά μας στον Ορνό.', icon:'office'},
+  {id:'airport', name:'Αεροδρόμιο Μυκόνου', short:'Αεροδρόμιο', note:'Σας περιμένουμε στις αφίξεις. Μας δίνετε τον αριθμό πτήσης.', icon:'plane'},
+  {id:'newport', name:'Νέο λιμάνι Μυκόνου', short:'Νέο λιμάνι', note:'Παράδοση στην έξοδο του πλοίου ή του κρουαζιερόπλοιου.', icon:'ship'},
+  {id:'custom', name:'Η τοποθεσία σας', short:'Η τοποθεσία σας', note:'Ξενοδοχείο, βίλα, παραλία ή οποιαδήποτε διεύθυνση στη Μύκονο. Τη βρίσκετε με αναζήτηση και σας φέρνουμε εκεί το όχημα.', icon:'pin'}
+];
+const CATS = [
+  {id:'all', name:'Όλα'}, {id:'car', name:'Αυτοκίνητα'}, {id:'atv', name:'ATV & Buggy'}, {id:'moto', name:'Scooter'},
+  {id:'suv', name:'SUV & 4x4'}, {id:'cabrio', name:'Cabrio'}, {id:'small', name:'Μικρά'}, {id:'van', name:'VIP 7θέσια'}
+];
+const CARS = [
+  {id:'rrsport', type:'car', name:'Range Rover Sport', cats:['car','suv'], catName:'Πολυτελές SUV', seats:5, doors:5, bags:4, trans:'A', n:9, pos:'50% 60%',
+   desc:'Το μαύρο Range Rover Sport για βραδινές εξόδους, ηλιοβασιλέματα στον Αρμενιστή και transfers με στυλ.'},
+  {id:'wrangler', type:'car', name:'Jeep Wrangler Unlimited', cats:['car','suv'], catName:'4x4 · ανοιχτή οροφή', seats:5, doors:5, bags:3, trans:'A', n:10, pos:'50% 60%',
+   desc:'Ανοιχτή οροφή, ψηλή θέση οδήγησης και 4x4 για τους χωματόδρομους προς τις πιο απομονωμένες παραλίες.'},
+  {id:'vclass', type:'car', name:'Mercedes V-Class', cats:['car','van'], catName:'VIP 7θέσιο', seats:7, doors:5, bags:6, trans:'A', n:4, pos:'50% 74%',
+   desc:'Για παρέες, οικογένειες και VIP transfers από το αεροδρόμιο και τα λιμάνια, με ή χωρίς οδηγό.'},
+  {id:'vito', type:'car', name:'Mercedes Vito', cats:['car','van'], catName:'VIP 9θέσιο', seats:9, doors:5, bags:6, trans:'A', n:6, pos:'50% 60%',
+   desc:'Μαύρο Mercedes Vito με premium μάσκα και ηλιοπροστασία στα πίσω τζάμια. Ιδανικό για μεγάλες παρέες και VIP transfers από το αεροδρόμιο και τα λιμάνια, με ή χωρίς οδηγό.'},
+  {id:'mini', type:'car', name:'Mini Cooper Cabrio', cats:['car','cabrio'], catName:'Cabrio', seats:4, doors:2, bags:1, trans:'A', n:5, pos:'50% 60%',
+   desc:'Κατεβάστε την οροφή και ανεβείτε προς την Άνω Μερά με θέα το Αιγαίο.'},
+  {id:'fiat500', type:'car', name:'Fiat 500 Cabrio', cats:['car','cabrio','small'], catName:'Cabrio · αυτόματο', seats:4, doors:2, bags:1, trans:'A', n:4, pos:'50% 60%',
+   desc:'Ανοιγόμενη οροφή και αυτόματο κιβώτιο, για άνετη οδήγηση στα στενά της Χώρας και βόλτες προς τις παραλίες.'},
+  {id:'tipo', type:'car', name:'Fiat Tipo', cats:['car'], catName:'Οικογενειακό', seats:5, doors:5, bags:3, trans:'M', n:4, pos:'50% 60%', desc:''},
+  {id:'stonic', type:'car', name:'Kia Stonic', cats:['car','suv'], catName:'Compact SUV', seats:5, doors:5, bags:3, trans:'M', n:4, pos:'50% 60%', desc:''},
+  {id:'p2008', type:'car', name:'Peugeot 2008', cats:['car','suv'], catName:'Compact SUV', seats:5, doors:5, bags:3, trans:'A', n:4, pos:'50% 60%', desc:''},
+  {id:'p308', type:'car', name:'Peugeot 308', cats:['car'], catName:'Οικογενειακό', seats:5, doors:5, bags:3, trans:'A', n:4, desc:''},
+  {id:'corsa', type:'car', name:'Opel Corsa', cats:['car','small'], catName:'Μικρό', seats:5, doors:5, bags:2, trans:'A', n:3, desc:''},
+  {id:'c3', type:'car', name:'Citroën C3', cats:['car','small'], catName:'Μικρό', seats:5, doors:5, bags:2, trans:'M', n:3, desc:''},
+  {id:'picanto', type:'car', name:'Kia Picanto', cats:['car','small'], catName:'Μικρό', seats:4, doors:5, bags:1, trans:'M', n:3, desc:''},
+  {id:'panda', type:'car', name:'Fiat Panda', cats:['car','small'], catName:'Μικρό', seats:4, doors:5, bags:1, trans:'M', n:3, pos:'50% 62%', desc:''},
+  {id:'clio', type:'car', name:'Renault Clio', cats:['car','small'], catName:'Μικρό', seats:5, doors:5, bags:2, trans:'M', n:4, pos:'50% 60%', desc:''},
+  {id:'aygo', type:'car', name:'Toyota Aygo', cats:['car','small'], catName:'Μικρό', seats:4, doors:5, bags:1, trans:'M', n:4, pos:'50% 60%', desc:''},
+  {id:'rzr', type:'atv', name:'Polaris RZR', cats:['atv'], catName:'Buggy', seats:2, n:1, pos:'50% 62%',
+   desc:'Buggy με προστατευτικό κλωβό και αναρτήσεις για τους πιο δύσβατους δρόμους του νησιού.'},
+  {id:'atv', type:'atv', name:'CFMOTO CForce 450', cats:['atv'], catName:'ATV (γουρούνα)', seats:2, n:1, pos:'50% 74%',
+   desc:'Η πιο διασκεδαστική επιλογή για τη Μύκονο. Για δύο άτομα, με μπαγκαζιέρα και κράνη.'},
+  {id:'scooter', type:'moto', name:'Scooter 125cc', cats:['moto'], catName:'Scooter', seats:2, n:1, pos:'50% 72%',
+   desc:'Εύκολο παρκάρισμα στη Χώρα και γρήγορες μετακινήσεις ανάμεσα στις παραλίες.'}
+].map(c=>Object.assign({rate:null, on:true, imgs: c.soon ? ['soon'] : [...Array.from({length:c.n||0},(_,i)=>`${c.id}-${i+1}`)]}, c));
+/* Fleet order: smallest to largest, then ATV/buggy and scooter */
+const SIZE_ORDER=['panda','picanto','aygo','fiat500','mini','c3','corsa','clio','tipo','p308','stonic','p2008','wrangler','rrsport','vito','vclass','scooter','atv','rzr'];
+CARS.sort((a,b)=>SIZE_ORDER.indexOf(a.id)-SIZE_ORDER.indexOf(b.id));
+const EXTRAS = [
+  {id:'helmet', types:['atv','moto'], name:'Κράνος συνοδηγού', desc:'Δεύτερο κράνος στο σωστό μέγεθος', free:true, max:1},
+  {id:'chauffeur', types:['car'], name:'Οδηγός (σοφέρ)', desc:'Επαγγελματίας οδηγός για transfer ή για όλη την ενοικίαση', onReq:true, max:1},
+  {id:'driver', types:['car','atv'], name:'Επιπλέον οδηγός', desc:'Δεύτερος ασφαλισμένος οδηγός', perDay:10, cap:100, max:2},
+  {id:'seat', types:['car'], name:'Παιδικό κάθισμα', desc:'Για παιδιά 0–4 ετών', perDay:8, cap:60, max:3},
+  {id:'booster', types:['car'], name:'Κάθισμα booster', desc:'Για παιδιά 4–12 ετών', perDay:6, cap:45, max:3}
+];
+const SLIDES = [
+  {id:'mykonos', tab:'Μύκονος', desk:'h-sunset', mob:'m-windmill', video:'reel-1', phone:'reel-1', eyebrow:'Vision · Car rentals, ATVs & transfers',
+   title:'Η Μύκονος <span class="mark">στον δικό σας ρυθμό.</span>',
+   text:'Αυτοκίνητα, ATV, buggy και scooter με παράδοση στο αεροδρόμιο, στα λιμάνια ή στη βίλα σας. Κράτηση online χωρίς κάρτα.',
+   cta:[{t:'Κάντε κράτηση', go:'book', primary:true},{t:'Δείτε τον στόλο', go:'fleet'}]},
+  {id:'windmills', tab:'Ανεμόμυλοι', desk:'h-windmill', mob:'m-windmill2', eyebrow:'Jeep Wrangler Unlimited',
+   title:'Από τους ανεμόμυλους <span class="mark">ως τη θάλασσα.</span>',
+   text:'Ανοιχτή οροφή, όλη η παρέα μαζί και οι πιο όμορφες διαδρομές του νησιού.',
+   cta:[{t:'Δείτε το Jeep', qv:'wrangler', primary:true},{t:'Όλα τα SUV', go:'fleet', cat:'suv'}]},
+  {id:'atv', tab:'ATV & Buggy', desk:'h-atv', mob:'m-atv', phone:'reel-2', eyebrow:'ATV & Buggy',
+   title:'Κάθε παραλία, <span class="mark">κάθε χωματόδρομος.</span>',
+   text:'ATV CFMOTO και Polaris RZR για να φτάσετε στις πιο κρυφές παραλίες της Μυκόνου. Κράνη μαζί.',
+   cta:[{t:'Δείτε τα ATV & buggy', type:'atv', primary:true}]},
+  {id:'transfers', tab:'Transfers', desk:'h-airport', mob:'m-driver', eyebrow:'Transfers',
+   title:'Σας περιμένουμε <span class="mark">στις αφίξεις.</span>',
+   text:'Mercedes V-Class και Range Rover με επαγγελματία οδηγό από το αεροδρόμιο και τα λιμάνια προς όλο το νησί.',
+   cta:[{t:'Κλείστε transfer', go:'book', pick:'airport', chauffeur:true, primary:true},{t:'Υπηρεσίες', go:'services'}]},
+  {id:'sunset', tab:'Ηλιοβασίλεμα', desk:'h-lighthouse', mob:'m-lighthouse', eyebrow:'Φάρος του Αρμενιστή',
+   title:'Ηλιοβασίλεμα <span class="mark">με θέα το Αιγαίο.</span>',
+   text:'Range Rover Sport και Jeep για βραδινές διαδρομές προς τα πιο όμορφα σημεία του νησιού.',
+   cta:[{t:'Δείτε το Range Rover', qv:'rrsport', primary:true},{t:'Η Μύκονος σε βίντεο', go:'reels'}]}
+];
+const REELS = [
+  {id:'reel-1', cap:'Τα νερά της Μυκόνου'}, {id:'reel-2', cap:'ATV για κάθε παραλία'}, {id:'reel-3', cap:'Scooter για τη Χώρα'},
+  {id:'reel-4', cap:'Άφιξη με στυλ'}, {id:'reel-5', cap:'Το κατάστημα στον Ορνό'}
+];
+const GALLERY = [
+  [156,'Jeep Wrangler στους ανεμόμυλους'],[163,'Mini Cabrio στα σοκάκια της Χώρας'],[133,'Polaris RZR στους λόφους'],[300,'Range Rover Sport στο ηλιοβασίλεμα'],
+  [146,'Jeep Wrangler στη Χώρα'],[128,'Ζευγάρι σε ATV CFMOTO'],[283,'Range Rover στον φάρο του Αρμενιστή'],[164,'Mini Cabrio με θέα τη θάλασσα'],
+  [141,'Jeep Wrangler με ανοιχτή οροφή'],[308,'Range Rover και Jeep στο ηλιοβασίλεμα'],[152,'Jeep στους ανεμόμυλους'],[126,'Polaris RZR στον δρόμο'],
+  [148,'Jeep στα στενά της Χώρας'],[320,'ATV στο σούρουπο']
+];
+const STATUS = {
+  new:{label:'Νέα', cls:'st-new'}, link:{label:'Αναμονή πληρωμής', cls:'st-link'}, paid:{label:'Πληρωμένη', cls:'st-paid'},
+  active:{label:'Σε εξέλιξη', cls:'st-active'}, done:{label:'Ολοκληρώθηκε', cls:'st-done'}, cancel:{label:'Ακυρώθηκε', cls:'st-cancel'}
+};
+const COUNTRIES = ['Ελλάδα','Ηνωμένο Βασίλειο','ΗΠΑ','Γερμανία','Ιταλία','Γαλλία','Ολλανδία','Ελβετία','Ισπανία','Ηνωμένα Αραβικά Εμιράτα','Ισραήλ','Βραζιλία','Άλλη'];
+const PREFIXES = ['+30','+44','+1','+49','+39','+33','+31','+41','+34','+971','+972','+55'];
+
+/* ---------- Helpers ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur = n => new Intl.NumberFormat('el-GR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
+const dFmt = new Intl.DateTimeFormat('el-GR',{weekday:'short', day:'numeric', month:'short'});
+const dShort = new Intl.DateTimeFormat('el-GR',{day:'2-digit', month:'2-digit'});
+const tFmt = d => String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+const iso = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addDays = (d,n) => { const x=new Date(d); x.setDate(x.getDate()+n); return x; };
+const at = (dateStr, time) => { const [y,m,dd]=dateStr.split('-').map(Number); const [h,mi]=time.split(':').map(Number); return new Date(y,m-1,dd,h,mi); };
+const loc = id => LOCS.find(l=>l.id===id) || {};
+const place = (id, addr, full) => id==='custom' && addr ? addr : (full ? loc(id).name : loc(id).short);
+const carById = id => CARS.find(c=>c.id===id);
+const img = (c, i=0) => `m/${c.imgs[i] || c.imgs[0]}.jpg`;
+const photo = (c, extra='', i=0) => `<img src="${img(c,i)}" alt="${esc(c.name)}" loading="lazy" style="object-position:${c.pos||'50% 55%'}"${extra}>${c.soon?'<span class="soon">Φωτογραφία σύντομα</span>':''}`;
+const dw = n => n===1 ? 'ημέρα' : 'ημέρες';
+const TYPE_NAME = {car:'Αυτοκίνητο', atv:'ATV / Buggy', moto:'Scooter'};
+const TODAY = new Date(); TODAY.setHours(0,0,0,0);
+const relDate = (n, time) => { const d=addDays(TODAY,n); const [h,m]=time.split(':').map(Number); d.setHours(h,m,0,0); return d; };
+const ICONS = {
+  seat:'<circle cx="12" cy="7" r="3"/><path d="M6 20v-1.5a6 6 0 0 1 12 0V20"/>',
+  door:'<path d="M5 21V9l6-6h8v18z"/><path d="M15 13h2"/>',
+  bag:'<rect x="5" y="8" width="14" height="12" rx="2"/><path d="M9 8V5h6v3"/>',
+  gear:'<circle cx="6" cy="6" r="1.8"/><circle cx="12" cy="6" r="1.8"/><circle cx="18" cy="6" r="1.8"/><circle cx="6" cy="18" r="1.8"/><circle cx="12" cy="18" r="1.8"/><path d="M6 8v8M12 8v8M18 8v4H6"/>',
+  helmet:'<path d="M4 15a8 8 0 0 1 16 0v2H4z"/><path d="M12 7v4M4 17h16"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  plane:'<path d="M2 16l20-6-2-3-7 2-5-6H6l2 7-4 1-2-2H1l1 5z"/><path d="M3 21h18"/>',
+  ship:'<path d="M3 17l2 4h14l2-4-9-3z"/><path d="M6 15V9h12v6"/><path d="M12 9V4"/><path d="M9 4h6"/>',
+  anchor:'<circle cx="12" cy="5" r="2"/><path d="M12 7v14M5 13a7 7 0 0 0 14 0M8 11h8"/>',
+  office:'<path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5"/><path d="M8 8h2M14 8h2M8 12h2M14 12h2"/>',
+  pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  hotel:'<path d="M3 21V10l9-6 9 6v11"/><path d="M8 21v-6h8v6"/><circle cx="12" cy="10.5" r="1.5"/>',
+  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>', back:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  lock:'<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>', check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  play:'<path d="M8 5l11 7-11 7z" fill="currentColor"/>'
+};
+const icon = (n, extra='') => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" ${extra}>${ICONS[n]}</svg>`;
+
+/* ---------- State ---------- */
+const state = {
+  s:{ pick:'airport', ret:'same', pd:iso(addDays(TODAY,7)), pt:'10:00', rd:iso(addDays(TODAY,10)), rt:'10:00', pickAddr:'', retAddr:'' },
+  homeCat:'all', resCat:'all', carId:null, extras:{helmet:0,chauffeur:0,driver:0,seat:0,booster:0},
+  c:{ first:'', last:'', email:'', prefix:'+30', phone:'', country:'Ελλάδα', flight:'', address:'', notes:'', lic:false, terms:false, mkt:false },
+  lastRef:null, selRef:null, bookFilter:'all'
+};
+let seq = 24186;
+function trip(){
+  const pick = at(state.s.pd, state.s.pt), ret = at(state.s.rd, state.s.rt);
+  const days = Math.max(1, Math.ceil((ret - pick) / 864e5 - 0.0417));
+  const retLoc = state.s.ret === 'same' ? state.s.pick : state.s.ret;
+  return { pick, ret, days, pickLoc: state.s.pick, retLoc, pickAddr: state.s.pickAddr||'', retAddr: state.s.ret==='same' ? (state.s.pickAddr||'') : (state.s.retAddr||'') };
+}
+const extrasFor = car => EXTRAS.filter(x=>x.types.includes(car.type));
+function quote(car, opts){
+  const o = Object.assign({ extras:state.extras }, opts||{});
+  const d = (o.trip || trip()).days;
+  const lines = []; let req = car.rate == null;
+  lines.push(req ? {label:`Ενοικίαση ${d} ${dw(d)}`, req:true} : {label:`${d} ${dw(d)} × ${eur(car.rate)}`, amt:car.rate*d});
+  extrasFor(car).forEach(x=>{ const q=o.extras[x.id]||0; if(!q) return;
+    if(x.onReq){ lines.push({label:x.name, req:true}); req = true; return; }
+    if(x.free){ lines.push({label:x.name, amt:0, free:true}); return; }
+    lines.push({label:(q>1?q+' × ':'')+x.name, amt:Math.min(x.perDay*d, x.cap)*q}); });
+  const known = lines.reduce((s,l)=>s+(l.amt||0),0);
+  return { days:d, lines, req, total: req ? null : known, known };
+}
+const lineAmt = l => l.req ? '<span class="muted">κατόπιν αιτήματος</span>' : l.free ? 'Δωρεάν' : eur(l.amt);
+
+/* ---------- Example bookings ---------- */
+function mkBooking(o){
+  const car = carById(o.carId);
+  const t = { pick:o.pick, ret:o.ret, days:Math.max(1,Math.ceil((o.ret-o.pick)/864e5 - 0.0417)) };
+  const q = quote(car, { trip:t, extras:Object.assign({helmet:0,chauffeur:0,driver:0,seat:0,booster:0}, o.extras||{}) });
+  return Object.assign({ prefix:'+30', flight:'', address:'', notes:'', mkt:false, events:[], amount:null }, o, { total:q.total, req:q.req, days:t.days, lines:q.lines });
+}
+const created = n => relDate(n, '12:14');
+const bookings = [
+  mkBooking({ref:'VSN-24181', example:true, first:'Sophie', last:'Martin', email:'sophie.m@example.com', prefix:'+33', phone:'6 00 00 00 01', country:'Γαλλία', carId:'rrsport', pickLoc:'airport', retLoc:'airport', pick:relDate(0,'10:30'), ret:relDate(5,'10:30'), status:'paid', amount:1650, flight:'AF 1832', mkt:true, viva:'https://www.vivapayments.com/web2?ref=4815162342001234',
+    events:[{t:created(-12),x:'Νέα κράτηση από το site'},{t:created(-12),x:'Link πληρωμής 1.650 € εστάλη'},{t:created(-11),x:'Πληρωμή μέσω Viva Wallet'}]}),
+  mkBooking({ref:'VSN-24183', example:true, first:'Jake', last:'Turner', email:'jake.t@example.com', prefix:'+44', phone:'7700 000002', country:'Ηνωμένο Βασίλειο', carId:'atv', pickLoc:'custom', retLoc:'custom', retAddress:'Βίλα στον Άγιο Ιωάννη (παράδειγμα)', pick:relDate(0,'11:00'), ret:relDate(3,'11:00'), extras:{helmet:1}, status:'link', amount:240, address:'Βίλα στον Άγιο Ιωάννη (παράδειγμα)', viva:'https://www.vivapayments.com/web2?ref=7700120044556611',
+    events:[{t:created(-2),x:'Νέα κράτηση από το site'},{t:created(-1),x:'Link πληρωμής 240 € εστάλη'}]}),
+  mkBooking({ref:'VSN-24184', example:true, first:'Giulia', last:'Romano', email:'giulia.r@example.com', prefix:'+39', phone:'320 000 0003', country:'Ιταλία', carId:'wrangler', pickLoc:'newport', retLoc:'newport', pick:relDate(2,'09:00'), ret:relDate(6,'19:00'), status:'new', flight:'Seajets', mkt:true,
+    events:[{t:created(0),x:'Νέα κράτηση από το site'}]}),
+  mkBooking({ref:'VSN-24179', example:true, first:'Νίκος', last:'Παπαδάκης', email:'nikos.p@example.com', phone:'690 000 0004', country:'Ελλάδα', carId:'corsa', pickLoc:'office', retLoc:'office', pick:relDate(-3,'09:00'), ret:relDate(0,'09:00'), status:'active', amount:180, viva:'https://www.vivapayments.com/web2?ref=1029384756102938',
+    events:[{t:created(-20),x:'Νέα κράτηση από το site'},{t:created(-20),x:'Link πληρωμής 180 € εστάλη'},{t:created(-19),x:'Πληρωμή μέσω Viva Wallet'},{t:relDate(-3,'09:05'),x:'Παράδοση οχήματος'}]}),
+  mkBooking({ref:'VSN-24185', example:true, first:'Emma', last:'Wilson', email:'emma.w@example.com', prefix:'+1', phone:'212 000 0005', country:'ΗΠΑ', carId:'vclass', pickLoc:'airport', retLoc:'airport', pick:relDate(9,'14:20'), ret:relDate(10,'11:00'), extras:{chauffeur:1}, status:'new', flight:'DL 1997',
+    events:[{t:created(0),x:'Νέα κράτηση από το site'}]}),
+  mkBooking({ref:'VSN-24172', example:true, first:'Lukas', last:'Hofmann', email:'lukas.h@example.com', prefix:'+41', phone:'79 000 0006', country:'Ελβετία', carId:'scooter', pickLoc:'office', retLoc:'office', pick:relDate(-10,'11:00'), ret:relDate(-4,'10:30'), status:'done', amount:150, mkt:true, viva:'https://www.vivapayments.com/web2?ref=5566778899001122',
+    events:[{t:created(-30),x:'Νέα κράτηση από το site'},{t:created(-30),x:'Πληρωμή μέσω Viva Wallet'},{t:relDate(-4,'10:40'),x:'Επιστροφή οχήματος'}]})
+];
+
+/* ---------- Shared bits ---------- */
+function specs(c){
+  if(c.type==='car') return `<div class="specs"><span>${icon('seat')}${c.seats} θέσεις</span><span>${icon('door')}${c.doors} πόρτες</span>
+    <span>${icon('bag')}${c.bags} βαλίτσ${c.bags===1?'α':'ες'}</span><span>${icon('gear')}${c.trans==='A'?'Αυτόματο':'Χειροκίνητο'}</span></div>`;
+  return `<div class="specs"><span>${icon('seat')}έως ${c.seats} άτομα</span><span>${icon('helmet')}Κράνη μαζί</span><span>${icon('sun')}${c.type==='moto'?'Ιδανικό για τη Χώρα':'Για παραλίες & χωματόδρομους'}</span></div>`;
+}
+const inCat = (c, cat) => cat==='all' || c.cats.includes(cat);
+function chips(el, current, onPick){
+  el.innerHTML = CATS.map(c=>`<button type="button" class="chip" data-cat="${c.id}" aria-pressed="${c.id===current}">${c.name}</button>`).join('');
+  el.onclick = e => { const b=e.target.closest('.chip'); if(b) onPick(b.dataset.cat); };
+}
+const priceFoot = c => c.rate!=null ? `<div class="from">από<b class="num">${eur(c.rate)}</b>την ημέρα</div>` : `<div class="from">Τιμή<b class="req">κατόπιν αιτήματος</b></div>`;
+
+/* ---------- Search ---------- */
+function timeOptions(sel){ let h=''; for(let i=0;i<48;i++){ const t=String(Math.floor(i/2)).padStart(2,'0')+':'+(i%2?'30':'00'); h+=`<option${t===sel?' selected':''}>${t}</option>`; } return h; }
+function initSearch(){
+  $('#s-pick').innerHTML = LOCS.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('');
+  $('#s-ret').innerHTML = `<option value="same">Ίδιο με παραλαβή</option>` + LOCS.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('');
+  $('#s-pt').innerHTML = timeOptions(state.s.pt); $('#s-rt').innerHTML = timeOptions(state.s.rt);
+  $('#s-pd').min = iso(TODAY); $('#s-rd').min = iso(TODAY);
+  setupAC('pick'); setupAC('ret');
+  $('#s-pick').addEventListener('change', updateAddr); $('#s-ret').addEventListener('change', updateAddr);
+  syncSearch();
+  $('#s-pd').addEventListener('change', e=>{ const v=e.target.value; if(v && $('#s-rd').value <= v){ $('#s-rd').value = iso(addDays(at(v,'00:00'),3)); } $('#s-rd').min = v || iso(TODAY); });
+  $('#search').addEventListener('submit', e=>{
+    e.preventDefault();
+    const s = { pick:$('#s-pick').value, ret:$('#s-ret').value, pd:$('#s-pd').value, pt:$('#s-pt').value, rd:$('#s-rd').value, rt:$('#s-rt').value, pickAddr:$('#s-pick-addr').value.trim(), retAddr:$('#s-ret-addr').value.trim() };
+    const err = $('#search-err');
+    if(s.pick==='custom' && !s.pickAddr){ err.textContent='Γράψτε την τοποθεσία παραλαβής, π.χ. το ξενοδοχείο ή τη βίλα σας.'; err.hidden=false; $('#s-pick-addr').focus(); return; }
+    if(s.ret==='custom' && !s.retAddr){ err.textContent='Γράψτε την τοποθεσία επιστροφής.'; err.hidden=false; $('#s-ret-addr').focus(); return; }
+    if(!s.pd || !s.rd){ err.textContent='Συμπληρώστε ημερομηνίες παραλαβής και επιστροφής.'; err.hidden=false; return; }
+    const p = at(s.pd,s.pt), r = at(s.rd,s.rt);
+    if(p < new Date()){ err.textContent='Η παραλαβή πρέπει να είναι μελλοντική ημερομηνία.'; err.hidden=false; return; }
+    if(r - p < 36e5*4){ err.textContent='Η επιστροφή πρέπει να είναι τουλάχιστον 4 ώρες μετά την παραλαβή.'; err.hidden=false; return; }
+    err.hidden = true; state.s = s; state.carId = null; location.hash = 'cars';
+  });
+}
+function syncSearch(){ $('#s-pick').value=state.s.pick; $('#s-ret').value=state.s.ret; $('#s-pd').value=state.s.pd; $('#s-rd').value=state.s.rd; $('#s-pt').value=state.s.pt; $('#s-rt').value=state.s.rt;
+  $('#s-pick-addr').value=state.s.pickAddr||''; $('#s-ret-addr').value=state.s.retAddr||''; updateAddr(); }
+
+/* ---------- Custom location search (prototype: Mykonos places list; final site: Google Places Autocomplete) ---------- */
+const PLACES = [
+  ['Χώρα Μυκόνου','Κέντρο'],['Μικρή Βενετία','Χώρα'],['Ανεμόμυλοι (Κάτω Μύλοι)','Χώρα'],['Ορνός','Παραλία'],['Άγιος Ιωάννης','Παραλία'],['Πλατύς Γιαλός','Παραλία'],
+  ['Ψαρού','Παραλία'],['Παράγκα','Παραλία'],['Paradise','Παραλία'],['Super Paradise','Παραλία'],['Καλό Λιβάδι','Παραλία'],['Ελιά','Παραλία'],['Καλαφάτης','Παραλία'],
+  ['Αγράρι','Παραλία'],['Άγιος Στέφανος','Παραλία'],['Τούρλος','Περιοχή'],['Άνω Μερά','Χωριό'],['Φτελιά','Παραλία'],['Πάνορμος','Παραλία'],['Άγιος Σώστης','Παραλία'],
+  ['Λια','Παραλία'],['Αγία Άννα','Παραλία'],['Καλό Λιβάδι','Παραλία'],['Φάρος Αρμενιστή','Αξιοθέατο'],['Μαρίνα Μυκόνου','Τούρλος']
+].filter((p,i,a)=>a.findIndex(q=>q[0]===p[0])===i);
+const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const GR = {α:'a',β:'v',γ:'g',δ:'d',ε:'e',ζ:'z',η:'i',θ:'th',ι:'i',κ:'k',λ:'l',μ:'m',ν:'n',ξ:'x',ο:'o',π:'p',ρ:'r',σ:'s',ς:'s',τ:'t',υ:'y',φ:'f',χ:'ch',ψ:'ps',ω:'o'};
+const latin = t => norm(t).replace(/[α-ω]/g, c=>GR[c]||c);
+const hit = (name, q) => { const n=norm(name), l=latin(name), ql=latin(q); return n.includes(norm(q)) || l.includes(ql) || l.replace(/y/g,'u').includes(ql.replace(/y/g,'u')); };
+const mapsUrl = q => 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', Mykonos, Greece');
+function updateAddr(){
+  const p=$('#s-pick').value==='custom', r=$('#s-ret').value==='custom';
+  $('#addr-pick-wrap').hidden=!p; $('#addr-ret-wrap').hidden=!r; $('#addr-row').hidden=!(p||r);
+  [['pick',p],['ret',r]].forEach(([k,on])=>{ const v=$('#s-'+k+'-addr').value.trim(); const a=$('#map-'+k); a.hidden=!(on&&v); if(v) a.href=mapsUrl(v); });
+}
+function setupAC(k){
+  const inp=$('#s-'+k+'-addr'), list=$('#ac-'+k); let items=[], cur=-1;
+  const close=()=>{ list.hidden=true; inp.setAttribute('aria-expanded','false'); cur=-1; };
+  const choose=v=>{ inp.value=v; state.s[k+'Addr']=v; close(); updateAddr(); };
+  const render=()=>{
+    const q=norm(inp.value.trim());
+    const m=PLACES.filter(([n,t])=>!q || hit(n,q) || hit(t,q)).slice(0,6);
+    items=m.map(([n,t])=>({v:n, t}));
+    if(inp.value.trim() && !m.some(([n])=>norm(n)===q)) items.push({v:inp.value.trim(), t:'Χρήση αυτής της διεύθυνσης', typed:true});
+    list.innerHTML = items.map((it,i)=>`<li role="option" id="ac-${k}-${i}" data-i="${i}" aria-selected="${i===cur}">${icon('pin')}<span>${esc(it.v)}<small>${esc(it.t)}${it.typed?'':' · Μύκονος'}</small></span></li>`).join('') + '<li class="gm" aria-hidden="true">Στην τελική έκδοση: αναζήτηση μέσω Google Maps</li>';
+    list.hidden=!items.length; inp.setAttribute('aria-expanded',String(!list.hidden));
+  };
+  inp.addEventListener('focus',render);
+  inp.addEventListener('input',()=>{ cur=-1; state.s[k+'Addr']=inp.value; render(); updateAddr(); });
+  inp.addEventListener('keydown',e=>{
+    if(list.hidden) return;
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); cur=(cur+(e.key==='ArrowDown'?1:-1)+items.length)%items.length; render(); inp.setAttribute('aria-activedescendant','ac-'+k+'-'+cur); }
+    else if(e.key==='Enter' && cur>=0){ e.preventDefault(); choose(items[cur].v); }
+    else if(e.key==='Escape') close();
+  });
+  list.addEventListener('mousedown',e=>{ const li=e.target.closest('li[data-i]'); if(li){ e.preventDefault(); choose(items[Number(li.dataset.i)].v); } });
+  inp.addEventListener('blur',()=>setTimeout(close,120));
+}
+
+/* ---------- Home ---------- */
+function renderHome(){
+  chips($('#home-chips'), state.homeCat, cat=>{ state.homeCat=cat; renderHome(); });
+  const list = CARS.filter(c=>c.on && inCat(c,state.homeCat));
+  $('#home-tiles').innerHTML = list.length ? list.map(c=>`
+    <article class="tile" data-qv="${c.id}">
+      <div class="ph"><span class="tag-cat">${c.catName}</span>${photo(c)}</div>
+      <div class="tile-body"><h3 class="tile-name">${esc(c.name)}</h3>${specs(c)}
+        <div class="tile-foot">${priceFoot(c)}<button class="btn btn-light btn-sm" type="button" data-qv="${c.id}">Λεπτομέρειες</button></div></div>
+    </article>`).join('') : `<p class="empty">Δεν υπάρχουν διαθέσιμα οχήματα σε αυτή την κατηγορία.</p>`;
+  $('#home-tiles').onclick = e => { const t=e.target.closest('[data-qv]'); if(t) openQV(t.dataset.qv); };
+  $('#locs').innerHTML = LOCS.map(l=>`<div class="loc">${icon(l.icon)}<h3>${esc(l.name)}</h3><p>${esc(l.note)}</p></div>`).join('');
+  $('#foot-fleet').innerHTML = CARS.filter(c=>c.on).slice(0,6).map(c=>`<li><a href="#fleet" data-qv-link="${c.id}">${esc(c.name)}</a></li>`).join('');
+  renderFinder();
+}
+function initStatic(){
+  $('#reel-list').innerHTML = REELS.map((r,i)=>`<button type="button" class="reel" data-reel="${i}" aria-label="Βίντεο: ${esc(r.cap)}">
+    <img src="v/${r.id}.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none" poster="v/${r.id}.jpg" data-src="v/${r.id}.mp4"></video>
+    <span class="play">${icon('play','style="width:22px;height:22px"')}</span><span class="cap">${esc(r.cap)}</span></button>`).join('');
+  const canHover = matchMedia('(hover:hover)').matches;
+  document.querySelectorAll('.reel').forEach(el=>{
+    const v=el.querySelector('video');
+    if(canHover){
+      el.addEventListener('mouseenter',()=>{ if(!v.src) v.src=v.dataset.src; v.play().then(()=>el.classList.add('playing')).catch(()=>{}); });
+      el.addEventListener('mouseleave',()=>{ v.pause(); el.classList.remove('playing'); });
+    }
+    el.addEventListener('click',()=>openLB('reel', Number(el.dataset.reel)));
+  });
+}
+
+/* ---------- Slider ---------- */
+const PAUSE_I = '<svg class="icon" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg>';
+const PLAY_I = '<svg class="icon" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>';
+const isMobile = () => matchMedia('(max-width:860px)').matches;
+function initSlider(){
+  const root=$('#slider'), wrap=$('#slides'), tabs=$('#slide-tabs'), pauseBtn=$('#sl-pause');
+  wrap.innerHTML = SLIDES.map((s,i)=>`<article class="slide" id="slide-${s.id}" role="tabpanel" aria-roledescription="slide" aria-labelledby="tab-${s.id}">
+    <picture class="${s.video?'desk-only':''}"><source media="(max-width:860px)" srcset="m/${s.mob}.jpg"><img class="slide-img" src="m/${s.desk}.jpg" alt="" ${i?'loading="lazy"':''}></picture>
+    ${s.video?`<video class="slide-img mob-only" muted loop playsinline preload="none" poster="m/${s.mob}.jpg" data-src="v/${s.video}.mp4"></video>`:''}
+    <div class="wrap slide-inner"><div class="slide-copy"><p class="eyebrow">${s.eyebrow}</p>${i===0?`<h1 class="disp slide-title">${s.title}</h1>`:`<h2 class="disp slide-title">${s.title}</h2>`}<p class="slide-text">${s.text}</p>
+      <div class="slide-cta">${s.cta.map(c=>`<button type="button" class="btn ${c.primary?'btn-primary':'btn-line'}" ${c.qv?`data-qv="${c.qv}"`:c.type?`data-type="${c.type}"`:`data-go="${c.go}"`}${c.pick?` data-pick-loc="${c.pick}"`:''}${c.cat?` data-cat="${c.cat}"`:''}${c.chauffeur?' data-chauffeur="1"':''}>${c.t}</button>`).join('')}</div></div>
+      ${s.phone?`<div class="phone" aria-hidden="true"><video muted loop playsinline preload="none" poster="v/${s.phone}.jpg" data-src="v/${s.phone}.mp4"></video><span class="ig">${icon('play','style="width:14px;height:14px"')}@vision_car_rental</span></div>`:''}
+    </div></article>`).join('');
+  tabs.innerHTML = SLIDES.map(s=>`<button type="button" class="slide-tab" role="tab" id="tab-${s.id}" aria-controls="slide-${s.id}" aria-selected="false" tabindex="-1"><span class="bar"><i></i></span><span class="t">${s.tab}</span></button>`).join('');
+  const slides=[...wrap.children], tbs=[...tabs.children];
+  let cur=0, userPaused=matchMedia('(prefers-reduced-motion: reduce)').matches, holdPaused=false;
+  function videosOf(el){ return [...el.querySelectorAll('video')].filter(v=> v.closest('.phone') ? !isMobile() : v.classList.contains('mob-only') ? isMobile() : true); }
+  function show(i){
+    cur=(i+SLIDES.length)%SLIDES.length;
+    slides.forEach((el,j)=>{ const on=j===cur; el.classList.toggle('is-active',on); el.setAttribute('aria-hidden',String(!on)); el.inert=!on;
+      el.querySelectorAll('video').forEach(v=>v.pause());
+      if(on){ el.querySelectorAll('.slide-img').forEach(im=>{ im.style.animation='none'; void im.offsetWidth; im.style.animation=''; });
+        if(!userPaused) videosOf(el).forEach(v=>{ if(!v.src) v.src=v.dataset.src; v.play().catch(()=>{}); }); } });
+    tbs.forEach((t,j)=>{ const on=j===cur; t.setAttribute('aria-selected',String(on)); t.tabIndex=on?0:-1; const bar=t.querySelector('i'); bar.style.animation='none'; void bar.offsetWidth; bar.style.animation=''; });
+  }
+  function setPaused(){ root.classList.toggle('paused', userPaused||holdPaused); pauseBtn.innerHTML = userPaused?PLAY_I:PAUSE_I; pauseBtn.setAttribute('aria-label', userPaused?'Αυτόματη εναλλαγή':'Παύση'); }
+  tbs.forEach((t,j)=>{ t.onclick=()=>show(j); t.querySelector('i').addEventListener('animationend',()=>{ if(j===cur && !userPaused) show(cur+1); }); });
+  tabs.addEventListener('keydown', e=>{ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); show(cur+(e.key==='ArrowRight'?1:-1)); tbs[cur].focus(); } });
+  $('#sl-prev').onclick=()=>show(cur-1); $('#sl-next').onclick=()=>show(cur+1);
+  pauseBtn.onclick=()=>{ userPaused=!userPaused; setPaused(); const vs=videosOf(slides[cur]); vs.forEach(v=>{ if(userPaused) v.pause(); else { if(!v.src) v.src=v.dataset.src; v.play().catch(()=>{}); } }); };
+  root.addEventListener('mouseenter',()=>{ holdPaused=true; setPaused(); });
+  root.addEventListener('mouseleave',()=>{ holdPaused=root.contains(document.activeElement); setPaused(); });
+  root.addEventListener('focusin',()=>{ holdPaused=true; setPaused(); });
+  root.addEventListener('focusout',e=>{ if(!root.contains(e.relatedTarget)){ holdPaused=root.matches(':hover'); setPaused(); } });
+  let x0=null;
+  wrap.addEventListener('pointerdown',e=>{ x0=e.clientX; });
+  wrap.addEventListener('pointerup',e=>{ if(x0===null) return; const dx=e.clientX-x0; x0=null; if(Math.abs(dx)>50) show(cur+(dx<0?1:-1)); });
+  show(0); setPaused();
+}
+function go(el){
+  if(el.dataset.qv){ openQV(el.dataset.qv); return; }
+  if(el.dataset.type){ state.homeCat=el.dataset.type; if(location.hash==='#fleet') route(); else location.hash='fleet'; return; }
+  const h=el.dataset.go;
+  if(el.dataset.pickLoc){ state.s.pick=el.dataset.pickLoc; state.s.ret='same'; }
+  if(el.dataset.cat){ state.homeCat=el.dataset.cat; }
+  if(el.dataset.chauffeur){ state.extras.chauffeur=1; toast('Το «Οδηγός (σοφέρ)» προστέθηκε στα πρόσθετα'); }
+  if(location.hash==='#'+h) route(); else location.hash=h;
+}
+
+/* ---------- Quick view ---------- */
+let qv = { car:null, days:3, back:null, i:0 };
+function openQV(id){
+  qv.car=carById(id); qv.days=Math.min(21,trip().days); qv.back=document.activeElement; qv.i=0; const c=qv.car;
+  $('#qv-body').innerHTML = `<div class="qv-grid">
+    <div class="gallery"><div class="ph">${photo(c,' id="qv-img"')}
+      ${c.imgs.length>1?`<button type="button" class="round g-nav g-prev" id="g-prev" aria-label="Προηγούμενη φωτογραφία"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="round g-nav g-next" id="g-next" aria-label="Επόμενη φωτογραφία"><svg class="icon" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`:''}</div>
+      ${c.imgs.length>1?`<div class="thumbs" id="thumbs">${c.imgs.map((k,i)=>`<button type="button" data-i="${i}" aria-label="Φωτογραφία ${i+1}" aria-current="${i===0}"><img src="m/${k}.jpg" alt="" loading="lazy"></button>`).join('')}</div>`:''}</div>
+    <div class="qv-info">
+      <p class="eyebrow">${TYPE_NAME[c.type]} · ${c.catName}</p>
+      <h2 id="qv-title">${esc(c.name)}</h2>
+      ${c.desc?`<p class="qv-desc">${esc(c.desc)}</p>`:''}
+      ${specs(c)}
+      <ul class="qv-feats"><li>${icon('check')}Οδική βοήθεια 24/7</li><li>${icon('check')}Παράδοση όπου βρίσκεστε</li><li>${icon('check')}Κράτηση χωρίς κάρτα</li><li>${icon('check')}${c.type==='car'?'Πλήρες ρεζερβουάρ':'Κράνη μαζί'}</li></ul>
+      <div class="calc">
+        <div class="calc-row"><label class="flabel" for="qv-days">Πόσες ημέρες;</label><output class="calc-days num" id="qv-days-out" for="qv-days"></output></div>
+        <input type="range" id="qv-days" min="1" max="21" value="${qv.days}">
+        ${c.rate!=null?`<div class="calc-row"><span class="muted">Τιμή ανά ημέρα</span><span class="num">${eur(c.rate)}</span></div>`:''}
+        <div class="calc-row" style="align-items:end"><span>Σύνολο</span><span id="qv-total"></span></div>
+      </div>
+      <button type="button" class="btn btn-primary" id="qv-book"></button>
+    </div></div>`;
+  updateQV();
+  $('#qv-days').addEventListener('input', e=>{ qv.days=Number(e.target.value); updateQV(); });
+  $('#qv-book').onclick = ()=>bookCar(c.id, qv.days);
+  const setImg = i => { qv.i=(i+c.imgs.length)%c.imgs.length; const im=$('#qv-img'); im.style.opacity=.2; setTimeout(()=>{ im.src=img(c,qv.i); im.style.objectPosition='50% 50%'; im.style.opacity=1; },120);
+    document.querySelectorAll('#thumbs button').forEach((b,j)=>b.setAttribute('aria-current',String(j===qv.i))); };
+  if(c.imgs.length>1){ $('#g-prev').onclick=()=>setImg(qv.i-1); $('#g-next').onclick=()=>setImg(qv.i+1); $('#thumbs').onclick=e=>{ const b=e.target.closest('[data-i]'); if(b) setImg(Number(b.dataset.i)); }; }
+  $('#qv').hidden=false; document.body.style.overflow='hidden'; $('#qv-close').focus();
+}
+function updateQV(){
+  const c=qv.car;
+  $('#qv-days-out').textContent = qv.days+' '+dw(qv.days);
+  $('#qv-total').innerHTML = c.rate!=null ? `<span class="calc-total num">${eur(c.rate*qv.days)}</span>` : `<span class="calc-req">Κατόπιν αιτήματος<br><span class="hint" style="font-weight:500">Θα σας στείλουμε την τιμή με το link πληρωμής</span></span>`;
+  $('#qv-book').innerHTML = `${c.rate!=null?'Κράτηση':'Αίτημα κράτησης'} για ${qv.days} ${dw(qv.days)}${icon('arrow')}`;
+}
+function closeModal(id, silent){ const m=$('#'+id); if(m.hidden) return; m.hidden=true; document.body.style.overflow=''; m.querySelectorAll('video').forEach(v=>v.pause()); if(!silent && modalBack && modalBack.focus) modalBack.focus(); }
+let modalBack=null;
+const closeQV = s => { modalBack=qv.back; closeModal('qv', s); };
+function bookCar(id, days){
+  if(at(state.s.pd, state.s.pt) < new Date()) state.s.pd = iso(addDays(TODAY,1));
+  state.s.rd = iso(addDays(at(state.s.pd,'00:00'), days)); state.s.rt = state.s.pt;
+  state.carId = id; closeQV(true); location.hash = 'extras';
+}
+
+/* ---------- Lightbox (gallery + reels) ---------- */
+let lb = { kind:'gallery', i:0 };
+function openLB(kind, i){ lb={kind,i}; modalBack=document.activeElement; renderLB(); $('#lb').hidden=false; document.body.style.overflow='hidden'; $('#lb-close').focus(); }
+function renderLB(){
+  const list = lb.kind==='reel' ? REELS : GALLERY; lb.i=(lb.i+list.length)%list.length;
+  const m=$('#lb-media');
+  if(lb.kind==='reel'){ const r=REELS[lb.i]; m.innerHTML=`<video src="v/${r.id}.mp4" poster="v/${r.id}.jpg" controls autoplay playsinline loop></video><p class="lb-cap">${esc(r.cap)} · <a href="https://www.instagram.com/vision_car_rental/" target="_blank" rel="noopener">@vision_car_rental</a></p>`; }
+  else { const [n,alt]=GALLERY[lb.i]; m.innerHTML=`<img src="m/g-${n}.jpg" alt="${esc(alt)}"><p class="lb-cap">${esc(alt)} · ${lb.i+1} / ${GALLERY.length}</p>`; }
+}
+function initModals(){
+  $('#qv-close').onclick=()=>closeQV();
+  $('#qv').addEventListener('click', e=>{ if(e.target.id==='qv') closeQV(); });
+  $('#lb-close').onclick=()=>closeModal('lb');
+  $('#lb').addEventListener('click', e=>{ if(e.target.id==='lb' || e.target.classList.contains('lb')) closeModal('lb'); });
+  $('#lb-prev').onclick=()=>{ lb.i--; renderLB(); }; $('#lb-next').onclick=()=>{ lb.i++; renderLB(); };
+  document.addEventListener('keydown', e=>{
+    const open = !$('#qv').hidden ? 'qv' : !$('#lb').hidden ? 'lb' : null; if(!open) return;
+    if(e.key==='Escape'){ open==='qv'?closeQV():closeModal('lb'); return; }
+    if(open==='lb' && (e.key==='ArrowRight'||e.key==='ArrowLeft')){ lb.i+= e.key==='ArrowRight'?1:-1; renderLB(); return; }
+    if(e.key==='Tab'){ const f=[...$('#'+open).querySelectorAll('button,input,video[controls],a')]; const first=f[0], last=f[f.length-1];
+      if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); } else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); } }
+  });
+}
+
+/* ---------- Finder ---------- */
+const finder = { vtype:'car', ppl:2, bags:1, days:3 };
+function initFinder(){
+  const f=$('#finder-form');
+  f.addEventListener('input', ()=>{
+    finder.vtype=f.vtype.value; finder.ppl=Number(f.ppl.value); finder.bags=Number(f.bags.value); finder.days=Number($('#fd').value);
+    $('#fd-out').textContent=finder.days; $('#fs-bags').hidden = finder.vtype!=='car'; renderFinder();
+  });
+  $('#finder-res').addEventListener('click', e=>{ const b=e.target.closest('[data-book]'); if(b){ bookCar(b.dataset.book, finder.days); return; } const p=e.target.closest('[data-qv]'); if(p) openQV(p.dataset.qv); });
+}
+function renderFinder(){
+  const list=CARS.filter(c=>c.on && c.type===finder.vtype && c.seats>=finder.ppl && (c.type!=='car' || c.bags>=finder.bags))
+    .sort((a,b)=>(a.seats-finder.ppl)-(b.seats-finder.ppl) || (a.bags||0)-(b.bags||0)).slice(0,3);
+  $('#finder-res').innerHTML = list.length ? list.map((c,i)=>`
+    <article class="match ${i===0?'best':''}" style="animation-delay:${i*.07}s">
+      <div class="ph" data-qv="${c.id}">${photo(c)}</div>
+      <div style="min-width:0">${i===0?'<span class="tag">Καλύτερη επιλογή</span>':''}<h3>${esc(c.name)}</h3>${specs(c)}</div>
+      <div class="match-price"><div>${c.rate!=null?`<b class="num">${eur(c.rate*finder.days)}</b><span class="hint">${finder.days} ${dw(finder.days)} · ${eur(c.rate)} / ημέρα</span>`:`<b class="req">Κατόπιν αιτήματος</b><span class="hint">${finder.days} ${dw(finder.days)}</span>`}</div>
+        <button type="button" class="btn btn-primary btn-sm" data-book="${c.id}">Κράτηση</button></div>
+    </article>`).join('')
+    : `<p class="empty">${finder.vtype!=='car' && finder.ppl>2 ? 'Τα ATV, τα buggy και τα scooter είναι για έως 2 άτομα. Για μεγαλύτερη παρέα δείτε τα Jeep και τα 7θέσια ή κλείστε περισσότερα οχήματα.' : 'Δεν βρέθηκε όχημα με αυτούς τους συνδυασμούς. Δοκιμάστε άλλη επιλογή ή στείλτε μας μήνυμα στο WhatsApp.'}</p>`;
+}
+
+/* ---------- Booking flow ---------- */
+const STEPS = [{id:'cars',t:'Όχημα'},{id:'extras',t:'Πρόσθετα'},{id:'details',t:'Στοιχεία οδηγού'},{id:'done',t:'Επιβεβαίωση'}];
+function renderTripBar(){
+  const t = trip();
+  $('#trip-bar').innerHTML = `<div class="wrap">
+    <div class="seg"><small>Παραλαβή</small><span>${esc(place(t.pickLoc,t.pickAddr))} · ${dFmt.format(t.pick)}, ${tFmt(t.pick)}</span></div>
+    <span class="arrow" aria-hidden="true">→</span>
+    <div class="seg"><small>Επιστροφή</small><span>${esc(place(t.retLoc,t.retAddr))} · ${dFmt.format(t.ret)}, ${tFmt(t.ret)}</span></div>
+    <span class="days">${t.days} ${dw(t.days)}</span><a class="btn btn-ghost btn-sm" href="#book">Αλλαγή</a></div>`;
+}
+function renderStepper(cur){
+  const idx = STEPS.findIndex(s=>s.id===cur);
+  $('#stepper').innerHTML = STEPS.map((s,i)=>`<li class="${i<idx?'done':i===idx?'now':''}"${i===idx?' aria-current="step"':''}><span>Βήμα ${i+1}</span>${s.t}</li>`).join('');
+}
+function totalBlock(q){
+  return q.req
+    ? `<div class="sum-total"><span>Σύνολο</span><b class="req">Θα σας σταλεί<br><span class="hint" style="font-weight:500">μαζί με το link πληρωμής</span></b></div>${q.known?`<p class="hint">Γνωστές χρεώσεις μέχρι τώρα: ${eur(q.known)}</p>`:''}`
+    : `<div class="sum-total"><span>Σύνολο</span><b class="num">${eur(q.total)}</b></div><p class="hint">Περιλαμβάνεται ΦΠΑ</p>`;
+}
+function renderSummary(step){
+  const car = carById(state.carId); const side = $('#flow-side'); const bar = $('#mobile-bar');
+  if(!car){ side.innerHTML = `<div class="summary"><div class="sum-body"><h3>Η κράτησή σας</h3><p class="muted" style="margin-top:.5rem;font-size:.92rem">Επιλέξτε όχημα για να δείτε τη σύνοψη.</p>
+    <div class="sum-note">${icon('check')}<span>Δεν χρειάζεται κάρτα για την κράτηση.</span></div><div class="sum-note">${icon('check')}<span>Παράδοση όπου βρίσκεστε στη Μύκονο.</span></div></div></div>`;
+    bar.hidden = true; return; }
+  const q = quote(car);
+  const next = step==='extras' ? {href:'#details', t:'Συνέχεια στα στοιχεία'} : step==='details' ? {form:true, t:'Αποστολή κράτησης'} : null;
+  side.innerHTML = `<div class="summary"><div class="ph">${photo(car)}</div>
+    <div class="sum-body"><h3>${esc(car.name)}</h3><p class="muted" style="font-size:.85rem">${TYPE_NAME[car.type]} · ${car.catName}</p>
+      <ul class="sum-lines num">${q.lines.map(l=>`<li><span>${esc(l.label)}</span><span>${lineAmt(l)}</span></li>`).join('')}</ul>
+      ${totalBlock(q)}
+      <div class="sum-note">${icon('lock')}<span>Πληρώνετε αργότερα, με ασφαλές link Viva Wallet που θα λάβετε στο email σας.</span></div>
+      ${next ? `<div class="sum-actions">${next.form ? `<button class="btn btn-primary" type="submit" form="details-form">${next.t}</button>` : `<a class="btn btn-primary" href="${next.href}">${next.t}${icon('arrow')}</a>`}</div>` : ''}
+    </div></div>`;
+  if(next){ bar.hidden=false; bar.innerHTML = `<div><small>${q.days} ${dw(q.days)} · ${esc(car.name)}</small><b class="num">${q.req?'Κατόπιν αιτήματος':eur(q.total)}</b></div>${next.form ? `<button class="btn btn-primary" type="submit" form="details-form">Αποστολή</button>` : `<a class="btn btn-primary" href="${next.href}">Συνέχεια</a>`}`; }
+  else bar.hidden = true;
+}
+function renderCars(){
+  const t = trip();
+  const list = CARS.filter(c=>c.on && inCat(c,state.resCat));
+  $('#flow-main').innerHTML = `
+    <div class="flow-head"><div><h1 class="disp flow-title">Διαθέσιμα οχήματα</h1><p class="muted">${list.length} επιλογές για ${t.days} ${dw(t.days)}, από ${esc(place(t.pickLoc,t.pickAddr,true))}.</p></div></div>
+    <div class="chips" id="res-chips" role="group" aria-label="Κατηγορία" style="margin-bottom:1.1rem"></div>
+    <div id="res-list">${list.length ? list.map(c=>`
+      <article class="car-row">
+        <div class="ph" data-qv="${c.id}"><span class="tag-cat">${c.catName}</span>${photo(c)}</div>
+        <div class="car-main"><h3>${esc(c.name)}</h3>${specs(c)}
+          <div class="perks"><span class="perk">Οδική βοήθεια 24/7</span><span class="perk">Παράδοση όπου βρίσκεστε</span></div>
+          <button type="button" class="linkish" data-qv="${c.id}">Φωτογραφίες &amp; λεπτομέρειες</button></div>
+        <div class="car-price">
+          ${c.rate!=null ? `<div><span class="per num">${eur(c.rate)} / ημέρα</span><div class="total num" style="margin-top:.35rem">${eur(c.rate*t.days)}<small>σύνολο για ${t.days} ${dw(t.days)}</small></div></div>`
+            : `<div class="req">Τιμή κατόπιν αιτήματος<small>Θα σας στείλουμε την τιμή με το link πληρωμής</small></div>`}
+          <button class="btn btn-primary" type="button" data-car="${c.id}">Επιλογή</button>
+        </div>
+      </article>`).join('') : `<p class="empty">Δεν βρέθηκαν διαθέσιμα οχήματα σε αυτή την κατηγορία.</p>`}</div>`;
+  chips($('#res-chips'), state.resCat, cat=>{ state.resCat=cat; renderCars(); });
+  $('#res-list').onclick = e => { const b=e.target.closest('[data-car]'); if(b){ state.carId=b.dataset.car; location.hash='extras'; return; } const q=e.target.closest('[data-qv]'); if(q) openQV(q.dataset.qv); };
+  renderSummary('cars');
+}
+function renderExtras(){
+  const car = carById(state.carId);
+  $('#flow-main').innerHTML = `
+    <div class="flow-head"><div><h1 class="disp flow-title">Πρόσθετα &amp; υπηρεσίες</h1><p class="muted">Προσθέστε ό,τι χρειάζεστε για το ${esc(car.name)}. Η σύνοψη ενημερώνεται αμέσως.</p></div>
+      <a class="btn btn-ghost btn-sm" href="#cars">${icon('back')}Αλλαγή οχήματος</a></div>
+    <section class="panel">
+      ${extrasFor(car).map(x=>{ const q=state.extras[x.id]; const price = x.onReq ? 'Τιμή κατόπιν αιτήματος' : x.free ? 'Δωρεάν' : `${eur(x.perDay)} / ημέρα · έως ${eur(x.cap)}`;
+        return `<div class="extra"><div><b>${x.name}</b><small>${x.desc} · ${price}</small></div>
+          ${x.max===1 ? `<label class="switch"><input type="checkbox" data-x="${x.id}" ${q?'checked':''} aria-label="${x.name}"><span></span></label>`
+            : `<div class="qty" role="group" aria-label="${x.name}"><button type="button" data-dec="${x.id}" ${q<=0?'disabled':''} aria-label="Λιγότερα">−</button><output class="num" aria-live="polite">${q}</output><button type="button" data-inc="${x.id}" ${q>=x.max?'disabled':''} aria-label="Περισσότερα">+</button></div>`}
+        </div>`; }).join('')}
+    </section>`;
+  const main = $('#flow-main');
+  main.onclick = e => {
+    const inc=e.target.closest('[data-inc]'), dec=e.target.closest('[data-dec]');
+    if(inc){ const x=EXTRAS.find(z=>z.id===inc.dataset.inc); state.extras[x.id]=Math.min(x.max,state.extras[x.id]+1); }
+    else if(dec){ state.extras[dec.dataset.dec]=Math.max(0,state.extras[dec.dataset.dec]-1); }
+    else return;
+    const y=window.scrollY; renderExtras(); window.scrollTo(0,y);
+  };
+  main.querySelectorAll('[data-x]').forEach(cb=>cb.onchange=()=>{ state.extras[cb.dataset.x]=cb.checked?1:0; renderSummary('extras'); });
+  renderSummary('extras');
+}
+function renderDetails(){
+  const c = state.c; const t = trip(); const car = carById(state.carId);
+  const needsAddr = false;
+  const travelLbl = t.pickLoc==='airport' ? 'Αριθμός πτήσης' : t.pickLoc==='newport' ? 'Πλοίο / δρομολόγιο' : 'Αριθμός πτήσης ή πλοίου';
+  const opt = '<span class="muted" style="text-transform:none;letter-spacing:0;font-weight:500">(προαιρετικό)</span>';
+  $('#flow-main').innerHTML = `
+    <div class="flow-head"><div><h1 class="disp flow-title">Στοιχεία οδηγού</h1><p class="muted">Δεν χρειάζεται λογαριασμός. Θα σας στείλουμε την επιβεβαίωση και το link πληρωμής στο email σας.</p></div>
+      <a class="btn btn-ghost btn-sm" href="#extras">${icon('back')}Πίσω</a></div>
+    <form id="details-form" novalidate>
+      <div class="form-msg" id="form-msg" role="alert" hidden></div>
+      <section class="panel"><h2 class="panel-title" style="margin-bottom:1rem">Κύριος οδηγός</h2>
+        <div class="form-grid">
+          <div class="field"><label for="f-first">Όνομα</label><input class="control" id="f-first" autocomplete="given-name" value="${esc(c.first)}" required></div>
+          <div class="field"><label for="f-last">Επώνυμο</label><input class="control" id="f-last" autocomplete="family-name" value="${esc(c.last)}" required></div>
+          <div class="field"><label for="f-email">Email</label><input class="control" id="f-email" type="email" autocomplete="email" value="${esc(c.email)}" required><span class="hint">Εδώ θα λάβετε το link πληρωμής.</span></div>
+          <div class="field"><label for="f-phone">Κινητό</label><div class="phone-in"><select class="control" id="f-prefix" aria-label="Κωδικός χώρας">${PREFIXES.map(p=>`<option${p===c.prefix?' selected':''}>${p}</option>`).join('')}</select><input class="control" id="f-phone" type="tel" autocomplete="tel-national" value="${esc(c.phone)}" required></div></div>
+          <div class="field full"><label for="f-country">Χώρα διαμονής</label><select class="control" id="f-country">${COUNTRIES.map(x=>`<option${x===c.country?' selected':''}>${x}</option>`).join('')}</select></div>
+        </div></section>
+      <section class="panel"><h2 class="panel-title" style="margin-bottom:1rem">Άφιξη &amp; παράδοση</h2>
+        <div class="form-grid">
+          <div class="field ${needsAddr?'':'full'}"><label for="f-flight">${travelLbl} ${opt}</label><input class="control" id="f-flight" value="${esc(c.flight)}" placeholder="π.χ. A3 360 ή Seajets"><span class="hint">Παρακολουθούμε τις καθυστερήσεις ώστε να σας περιμένουμε.</span></div>
+          ${needsAddr?`<div class="field"><label for="f-address">Ξενοδοχείο ή βίλα</label><input class="control" id="f-address" value="${esc(c.address)}" required></div>`:''}
+          <div class="field full"><label for="f-notes">Σχόλια ${opt}</label><textarea class="control" id="f-notes" placeholder="π.χ. φτάνουμε με το τελευταίο πλοίο της ημέρας">${esc(c.notes)}</textarea></div>
+        </div></section>
+      <section class="panel" style="display:grid;gap:.8rem">
+        <label class="check"><input type="checkbox" id="f-lic" ${c.lic?'checked':''}><span>Ο οδηγός έχει δίπλωμα σε ισχύ για ${car.type==='moto'?'μοτοσικλέτα':'αυτοκίνητο'}.</span></label>
+        <label class="check"><input type="checkbox" id="f-terms" ${c.terms?'checked':''}><span>Αποδέχομαι τους <u>όρους ενοικίασης</u> και την <u>πολιτική απορρήτου</u>.</span></label>
+        <label class="check"><input type="checkbox" id="f-mkt" ${c.mkt?'checked':''}><span>Θέλω να λαμβάνω προσφορές από τη Vision με email. <span class="muted">Μπορείτε να διαγραφείτε οποιαδήποτε στιγμή.</span></span></label>
+      </section>
+    </form>`;
+  const f = $('#details-form');
+  const read = () => { Object.assign(state.c, { first:$('#f-first').value.trim(), last:$('#f-last').value.trim(), email:$('#f-email').value.trim(), prefix:$('#f-prefix').value, phone:$('#f-phone').value.trim(), country:$('#f-country').value, flight:$('#f-flight').value.trim(), address:$('#f-address')?$('#f-address').value.trim():'', notes:$('#f-notes').value.trim(), lic:$('#f-lic').checked, terms:$('#f-terms').checked, mkt:$('#f-mkt').checked }); };
+  f.addEventListener('input', read);
+  f.addEventListener('submit', e=>{
+    e.preventDefault(); read();
+    const bad = [];
+    const mark = (id, ok) => { const el=$('#'+id); if(el) el.setAttribute('aria-invalid', ok?'false':'true'); if(!ok) bad.push(id); };
+    mark('f-first', !!state.c.first); mark('f-last', !!state.c.last);
+    mark('f-email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(state.c.email));
+    mark('f-phone', state.c.phone.replace(/\D/g,'').length >= 6);
+    if(needsAddr) mark('f-address', !!state.c.address);
+    const msg = $('#form-msg');
+    if(bad.length){ msg.textContent='Συμπληρώστε σωστά τα πεδία που έχουν σημειωθεί.'; msg.hidden=false; $('#'+bad[0]).focus(); return; }
+    if(!state.c.lic){ msg.textContent='Η ενοικίαση απαιτεί οδηγό με δίπλωμα σε ισχύ.'; msg.hidden=false; $('#f-lic').focus(); return; }
+    if(!state.c.terms){ msg.textContent='Για να σταλεί η κράτηση, αποδεχτείτε τους όρους ενοικίασης.'; msg.hidden=false; $('#f-terms').focus(); return; }
+    msg.hidden = true; createBooking();
+  });
+  renderSummary('details');
+}
+function createBooking(){
+  const t = trip(); const c = state.c; const car = carById(state.carId);
+  const ex = {}; extrasFor(car).forEach(x=>ex[x.id]=state.extras[x.id]);
+  const b = mkBooking({ ref:'VSN-'+(++seq), first:c.first, last:c.last, email:c.email, prefix:c.prefix, phone:c.phone, country:c.country, flight:c.flight, address:t.pickLoc==='custom'?t.pickAddr:'', retAddress:t.retLoc==='custom'?t.retAddr:'', notes:c.notes, mkt:c.mkt,
+    carId:state.carId, pickLoc:t.pickLoc, retLoc:t.retLoc, pick:t.pick, ret:t.ret, extras:ex, status:'new', events:[{t:new Date(), x:'Νέα κράτηση από το site'}] });
+  bookings.unshift(b); state.lastRef = b.ref; state.selRef = b.ref; location.hash = 'done';
+}
+function renderDone(){
+  const b = bookings.find(x=>x.ref===state.lastRef);
+  if(!b){ location.hash='home'; return; }
+  const car = carById(b.carId);
+  $('#flow-main').innerHTML = `
+    <div class="done-hero"><img src="m/h-windmill.jpg" alt=""><div>
+      <p class="eyebrow">Λάβαμε την κράτησή σας</p>
+      <h1 class="disp">Ευχαριστούμε, ${esc(b.first)}.</h1>
+      <p>Ελέγχουμε τη διαθεσιμότητα και σύντομα θα λάβετε στο <b style="color:#fff">${esc(b.email)}</b> email με ${b.req?'την τελική τιμή και ':''}ένα ασφαλές link πληρωμής μέσω Viva Wallet.</p>
+      <span class="ref">Κωδικός κράτησης ${b.ref}</span></div>
+    </div>
+    <section class="panel" style="margin-top:1rem"><h2 class="panel-title">Τι ακολουθεί</h2>
+      <ol class="timeline">
+        <li class="ok"><span class="dot">${icon('check','style="width:16px;height:16px"')}</span><div><b>Η κράτηση καταχωρήθηκε</b><p>${esc(car.name)} από ${dFmt.format(b.pick)}.</p></div></li>
+        <li class="next"><span class="dot">2</span><div><b>Επιβεβαίωση &amp; link πληρωμής</b><p>Θα σας στείλουμε email με ${b.req?'την τελική τιμή και ':'το ποσό και '}το ασφαλές link Viva Wallet.</p></div></li>
+        <li><span class="dot">3</span><div><b>Πληρωμή</b><p>Με κάρτα, Apple Pay ή Google Pay. Η κράτηση οριστικοποιείται αμέσως.</p></div></li>
+        <li><span class="dot">4</span><div><b>Παράδοση</b><p>${esc(place(b.pickLoc,b.address,true))}, ${dFmt.format(b.pick)} στις ${tFmt(b.pick)}.</p></div></li>
+      </ol>
+      <div class="notice" style="margin-top:.4rem">Στο πρωτότυπο μπορείτε να δείτε αμέσως την κράτηση όπως φτάνει στο γραφείο. <a href="#admin"><b>Άνοιγμα στο admin panel →</b></a></div>
+    </section>`;
+  $('#mobile-bar').hidden = true;
+  $('#flow-side').innerHTML = `<div class="summary"><div class="ph">${photo(car)}</div><div class="sum-body"><h3>${esc(car.name)}</h3>
+    <ul class="sum-lines num">${b.lines.map(l=>`<li><span>${esc(l.label)}</span><span>${lineAmt(l)}</span></li>`).join('')}</ul>
+    ${totalBlock({req:b.req,total:b.total,known:b.lines.reduce((s,l)=>s+(l.amt||0),0)})}</div></div>`;
+}
+
+/* ---------- Admin ---------- */
+function pill(st){ const s=STATUS[st]; return `<span class="pill ${s.cls}">${s.label}</span>`; }
+const sameDay = (a,b) => a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
+const evFmt = d => dShort.format(d)+' '+tFmt(d);
+const bAmount = b => b.amount ?? b.total;
+function renderAdminNav(view){
+  ['bookings','fleet','customers'].forEach(v=>{ const a=$('#an-'+v); if(v===view) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  const n = bookings.filter(b=>b.status==='new').length; $('#an-count').textContent = n || ''; $('#an-count').hidden = !n;
+}
+function adminTop(title){ return `<div class="adm-top"><h1>${title}</h1><div class="adm-user"><span>Vision Mykonos · Ορνός</span><span class="avatar">VS</span></div></div>`; }
+function renderAdminBookings(){
+  const now = new Date();
+  const k = { pick: bookings.filter(b=>sameDay(b.pick,now) && b.status!=='cancel').length, ret: bookings.filter(b=>sameDay(b.ret,now) && b.status!=='cancel').length,
+    neu: bookings.filter(b=>b.status==='new').length, link: bookings.filter(b=>b.status==='link').length };
+  const filters = [['all','Όλες'],['new','Νέες'],['link','Αναμονή πληρωμής'],['paid','Πληρωμένες'],['active','Σε εξέλιξη'],['done','Ολοκληρωμένες']];
+  const list = bookings.filter(b=>state.bookFilter==='all'||b.status===state.bookFilter).sort((a,b)=>a.pick-b.pick);
+  if(!state.selRef || !bookings.some(b=>b.ref===state.selRef)) state.selRef = (bookings.find(b=>b.status==='new')||bookings[0]).ref;
+  $('#adm-main').innerHTML = adminTop('Κρατήσεις') + `
+    <div class="kpis">
+      <div class="kpi"><small>Παραδόσεις σήμερα</small><b class="num">${k.pick}</b></div>
+      <div class="kpi"><small>Επιστροφές σήμερα</small><b class="num">${k.ret}</b></div>
+      <div class="kpi ${k.neu?'attn':''}"><small>Νέες κρατήσεις</small><b class="num">${k.neu}</b></div>
+      <div class="kpi"><small>Αναμονή πληρωμής</small><b class="num">${k.link}</b></div>
+    </div>
+    <div class="adm-split">
+      <div class="card">
+        <div class="card-head"><h2>Όλες οι κρατήσεις</h2><div class="chips" id="bk-filter">${filters.map(([id,t])=>`<button type="button" class="chip" data-f="${id}" aria-pressed="${state.bookFilter===id}">${t}</button>`).join('')}</div></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Κωδικός</th><th>Πελάτης</th><th>Όχημα</th><th>Παράδοση</th><th>Επιστροφή</th><th style="text-align:right">Ποσό</th><th>Κατάσταση</th></tr></thead>
+          <tbody id="bk-rows">${list.map(b=>{ const car=carById(b.carId); const a=bAmount(b); return `<tr class="clickable ${b.ref===state.selRef?'sel':''}" data-ref="${b.ref}" tabindex="0">
+            <td><span class="code">${b.ref}</span>${b.example?'<span class="ex">παράδειγμα</span>':''}</td>
+            <td>${esc(b.first)} ${esc(b.last)}<span class="sub">${esc(b.country)}</span></td>
+            <td>${esc(car.name)}<span class="sub">${b.extras&&b.extras.chauffeur?'με οδηγό':TYPE_NAME[car.type]}</span></td>
+            <td class="num">${dShort.format(b.pick)} ${tFmt(b.pick)}<span class="sub">${esc(place(b.pickLoc,b.address))}</span></td>
+            <td class="num">${dShort.format(b.ret)} ${tFmt(b.ret)}<span class="sub">${esc(place(b.retLoc,b.retAddress))}</span></td>
+            <td class="num" style="text-align:right;font-weight:700">${a!=null?eur(a):'<span class="muted" style="font-weight:500">να οριστεί</span>'}</td>
+            <td>${pill(b.status)}</td></tr>`; }).join('') || `<tr><td colspan="7" class="muted">Καμία κράτηση σε αυτή την κατάσταση.</td></tr>`}</tbody>
+        </table></div>
+      </div>
+      <div class="card detail" id="detail"></div>
+    </div>`;
+  $('#bk-filter').onclick = e => { const b=e.target.closest('[data-f]'); if(!b) return; state.bookFilter=b.dataset.f; renderAdminBookings(); };
+  const rows = $('#bk-rows');
+  const pickRow = tr => { if(!tr) return; state.selRef = tr.dataset.ref; rows.querySelectorAll('tr').forEach(r=>r.classList.toggle('sel', r===tr)); renderDetail(); if(window.innerWidth<1180) $('#detail').scrollIntoView({behavior:'smooth',block:'start'}); };
+  rows.onclick = e => pickRow(e.target.closest('tr[data-ref]'));
+  rows.onkeydown = e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pickRow(e.target.closest('tr[data-ref]')); } };
+  renderDetail();
+}
+function vivaCode(){ let s=''; for(let i=0;i<16;i++) s+=Math.floor(Math.random()*10); return s; }
+function renderDetail(){
+  const b = bookings.find(x=>x.ref===state.selRef); const el = $('#detail'); if(!b){ el.innerHTML=''; return; }
+  const car = carById(b.carId);
+  const extras = EXTRAS.filter(x=>b.extras && b.extras[x.id]).map(x=>(b.extras[x.id]>1?b.extras[x.id]+' × ':'')+x.name).join(', ') || '—';
+  const suggested = bAmount(b);
+  let actions = '';
+  if(b.status==='new') actions = `<div class="paybox"><b>Ποσό πληρωμής</b>
+      <div class="amount-row"><label class="sr" for="amt">Ποσό σε ευρώ</label><input class="control num" type="number" min="1" step="1" id="amt" value="${suggested??''}" placeholder="π.χ. 450"><span>€</span></div>
+      <span class="hint">${b.req?'Η κράτηση έχει χρεώσεις κατόπιν αιτήματος. Ορίστε το τελικό ποσό.':'Υπολογίστηκε αυτόματα. Μπορείτε να το αλλάξετε.'}</span>
+      <div class="actions"><button class="btn btn-primary" data-act="send">${icon('lock')}Επιβεβαίωση &amp; αποστολή link</button><button class="btn btn-ghost btn-sm" data-act="cancel">Ακύρωση</button></div></div>`;
+  else if(b.status==='link') actions = `<div class="actions"><button class="btn btn-ghost btn-sm" data-act="resend">Επαναποστολή link</button><button class="btn btn-ghost btn-sm" data-act="pay">Προσομοίωση πληρωμής</button></div>`;
+  else if(b.status==='paid') actions = `<div class="actions"><button class="btn btn-light" data-act="handover">Παράδοση οχήματος</button></div>`;
+  else if(b.status==='active') actions = `<div class="actions"><button class="btn btn-light" data-act="return">Καταχώρηση επιστροφής</button></div>`;
+  const pay = b.viva ? `<div class="paybox"><b>Link πληρωμής Viva Wallet · ${eur(b.amount)}</b><div class="link" id="viva-link">${b.viva}</div>
+      <div class="actions"><button class="btn btn-ghost btn-sm" data-act="copy">Αντιγραφή link</button></div>
+      ${b.status==='link'?`<span class="hint">Όταν ο πελάτης πληρώσει, η Viva ενημερώνει αυτόματα το σύστημα και η κράτηση γίνεται «Πληρωμένη».</span>`:''}</div>
+    ${b.status==='link'?`<div class="email-prev"><header><b>Προς:</b> ${esc(b.email)}<br><b>Θέμα:</b> Η κράτησή σας ${b.ref} επιβεβαιώθηκε</header><div>Αγαπητέ/ή ${esc(b.first)}, το ${esc(car.name)} σας περιμένει στο σημείο «${esc(loc(b.pickLoc).name)}» στις ${dFmt.format(b.pick)}, ${tFmt(b.pick)}. Ολοκληρώστε την πληρωμή των <b>${eur(b.amount)}</b> με ασφάλεια μέσω Viva Wallet: <u>Πληρωμή τώρα</u></div></div>`:''}` : '';
+  el.innerHTML = `
+    <div class="card-head"><h2><span class="code">${b.ref}</span></h2>${pill(b.status)}</div>
+    <div class="detail-body">
+      ${b.example?`<p class="notice">Παράδειγμα κράτησης για την παρουσίαση.</p>`:''}
+      <dl class="dl">
+        <dt>Πελάτης</dt><dd><b>${esc(b.first)} ${esc(b.last)}</b></dd>
+        <dt>Email</dt><dd>${esc(b.email)}</dd>
+        <dt>Κινητό</dt><dd class="num">${esc(b.prefix)} ${esc(b.phone)}</dd>
+        <dt>Όχημα</dt><dd>${esc(car.name)} <span class="muted">· ${TYPE_NAME[car.type]}</span></dd>
+        <dt>Παράδοση</dt><dd>${dFmt.format(b.pick)}, ${tFmt(b.pick)}<br><span class="muted">${esc(loc(b.pickLoc).name)}${b.address?': '+esc(b.address):''}</span>${b.address?` <a class="map-link" href="${mapsUrl(b.address)}" target="_blank" rel="noopener">Χάρτης ↗</a>`:''}</dd>
+        <dt>Επιστροφή</dt><dd>${dFmt.format(b.ret)}, ${tFmt(b.ret)}<br><span class="muted">${esc(loc(b.retLoc).name)}${b.retAddress?': '+esc(b.retAddress):''}</span></dd>
+        ${b.flight?`<dt>Πτήση/πλοίο</dt><dd>${esc(b.flight)}</dd>`:''}
+        <dt>Πρόσθετα</dt><dd>${esc(extras)}</dd>
+        ${b.notes?`<dt>Σχόλια</dt><dd>${esc(b.notes)}</dd>`:''}
+        <dt>Διάρκεια</dt><dd>${b.days} ${dw(b.days)}${car.rate!=null?` · ${eur(car.rate)} / ημέρα`:' · τιμή κατόπιν αιτήματος'}</dd>
+      </dl>
+      ${pay}${actions}
+      <div><b style="font-size:.85rem">Ιστορικό</b><ul class="events" style="margin-top:.5rem">${b.events.slice().reverse().map(ev=>`<li><time class="num">${evFmt(ev.t)}</time><span>${esc(ev.x)}</span></li>`).join('')}</ul></div>
+    </div>`;
+  el.onclick = e => {
+    const a = e.target.closest('[data-act]'); if(!a) return; const act=a.dataset.act;
+    if(act==='send'){ const v=Math.round(Number($('#amt').value)); if(!(v>0)){ $('#amt').setAttribute('aria-invalid','true'); $('#amt').focus(); toast('Ορίστε το ποσό πληρωμής'); return; }
+      b.amount=v; b.viva='https://www.vivapayments.com/web2?ref='+vivaCode(); b.status='link'; b.events.push({t:new Date(),x:`Link πληρωμής ${eur(v)} εστάλη στο ${b.email}`}); toast('Το link πληρωμής στάλθηκε στο '+b.email); }
+    else if(act==='resend'){ b.events.push({t:new Date(),x:'Επαναποστολή link πληρωμής'}); toast('Το link στάλθηκε ξανά'); }
+    else if(act==='pay'){ b.status='paid'; b.events.push({t:new Date(),x:'Πληρωμή μέσω Viva Wallet (προσομοίωση)'}); toast('Η πληρωμή καταχωρήθηκε'); }
+    else if(act==='handover'){ b.status='active'; b.events.push({t:new Date(),x:'Παράδοση οχήματος'}); toast('Η παράδοση καταχωρήθηκε'); }
+    else if(act==='return'){ b.status='done'; b.events.push({t:new Date(),x:'Επιστροφή οχήματος'}); toast('Η επιστροφή καταχωρήθηκε'); }
+    else if(act==='cancel'){ b.status='cancel'; b.events.push({t:new Date(),x:'Ακύρωση από το γραφείο'}); toast('Η κράτηση ακυρώθηκε'); }
+    else if(act==='copy'){ const done=()=>toast('Το link αντιγράφηκε');
+      try{ navigator.clipboard.writeText(b.viva).then(done, ()=>selectText($('#viva-link'))); }catch(_){ selectText($('#viva-link')); } return; }
+    renderAdminBookings(); renderAdminNav('bookings');
+  };
+}
+function selectText(node){ const r=document.createRange(); r.selectNodeContents(node); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast('Επιλέχθηκε. Πατήστε Ctrl+C για αντιγραφή'); }
+function renderAdminFleet(){
+  $('#adm-main').innerHTML = adminTop('Στόλος &amp; τιμές') + `
+    <div class="card"><div class="card-head"><h2>Οχήματα</h2><span class="hint">Αφήστε την τιμή κενή για «κατόπιν αιτήματος». Οι αλλαγές εμφανίζονται αμέσως στο site.</span></div>
+    <div class="table-wrap"><table><thead><tr><th></th><th>Μοντέλο</th><th>Τύπος</th><th>Κατηγορία</th><th>Άτομα</th><th>Τιμή / ημέρα</th><th>Κρατήσεις</th><th>Online</th></tr></thead><tbody id="fleet-rows">
+    ${CARS.map(c=>`<tr><td><div class="ph mini-ph">${photo(c)}</div></td><td><b>${esc(c.name)}</b><span class="sub">${c.imgs.length} φωτογραφ${c.imgs.length===1?'ία':'ίες'}</span></td><td>${TYPE_NAME[c.type]}</td><td>${c.catName}</td><td class="num">${c.seats}</td>
+      <td><label class="sr" for="rate-${c.id}">Τιμή για ${esc(c.name)}</label><input class="control price-in num" type="number" min="1" max="5000" id="rate-${c.id}" data-rate="${c.id}" value="${c.rate??''}" placeholder="αίτημα"> €</td>
+      <td class="num">${bookings.filter(b=>b.carId===c.id && b.status!=='cancel').length}</td>
+      <td><label class="switch"><input type="checkbox" data-on="${c.id}" ${c.on?'checked':''} aria-label="${esc(c.name)} διαθέσιμο online"><span></span></label></td></tr>`).join('')}
+    </tbody></table></div></div>`;
+  $('#fleet-rows').addEventListener('change', e=>{
+    const r=e.target.closest('[data-rate]'), o=e.target.closest('[data-on]');
+    if(r){ const c=carById(r.dataset.rate); const raw=r.value.trim();
+      if(raw===''){ c.rate=null; toast(`${c.name}: τιμή κατόπιν αιτήματος`); }
+      else { const v=Math.round(Number(raw)); if(v>=1 && v<=5000){ c.rate=v; toast(`${c.name}: ${eur(v)} / ημέρα`); } else r.value=c.rate??''; } }
+    if(o){ const c=carById(o.dataset.on); c.on=o.checked; toast(`${c.name}: ${c.on?'εμφανίζεται':'δεν εμφανίζεται'} στο site`); }
+  });
+}
+function renderAdminCustomers(){
+  const map = new Map();
+  bookings.forEach(b=>{ const k=b.email.toLowerCase(); const e=map.get(k)||{name:b.first+' '+b.last, email:b.email, phone:b.prefix+' '+b.phone, country:b.country, n:0, spent:0, last:b.pick, mkt:false, example:b.example};
+    e.n++; if(['paid','active','done'].includes(b.status)) e.spent+=(b.amount||0); if(b.pick>e.last) e.last=b.pick; e.mkt = e.mkt||b.mkt; if(!b.example) e.example=false; map.set(k,e); });
+  const list = [...map.values()].sort((a,b)=>b.last-a.last);
+  $('#adm-main').innerHTML = adminTop('Πελατολόγιο') + `
+    <div class="kpis"><div class="kpi"><small>Πελάτες</small><b class="num">${list.length}</b></div><div class="kpi"><small>Δέχονται προσφορές</small><b class="num">${list.filter(x=>x.mkt).length}</b></div>
+      <div class="kpi"><small>Πληρωμές</small><b class="num">${eur(list.reduce((s,x)=>s+x.spent,0))}</b></div><div class="kpi"><small>Χώρες</small><b class="num">${new Set(list.map(x=>x.country)).size}</b></div></div>
+    <div class="card"><div class="card-head"><h2>Όλοι οι πελάτες</h2><span class="hint">Δημιουργούνται αυτόματα από κάθε κράτηση, χωρίς λογαριασμό πελάτη.</span></div>
+    <div class="table-wrap"><table><thead><tr><th>Πελάτης</th><th>Email</th><th>Κινητό</th><th>Χώρα</th><th>Κρατήσεις</th><th style="text-align:right">Πληρωμές</th><th>Προσφορές</th></tr></thead><tbody>
+    ${list.map(x=>`<tr><td><b>${esc(x.name)}</b>${x.example?'<span class="ex">παράδειγμα</span>':''}</td><td>${esc(x.email)}</td><td class="num">${esc(x.phone)}</td><td>${esc(x.country)}</td><td class="num">${x.n}</td><td class="num" style="text-align:right;font-weight:700">${eur(x.spent)}</td><td>${x.mkt?'<span class="pill st-paid">Ναι</span>':'<span class="pill st-done">Όχι</span>'}</td></tr>`).join('')}
+    </tbody></table></div></div>`;
+}
+
+/* ---------- Router ---------- */
+let toastT;
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true, 2800); }
+const HOME_ANCHORS = ['book','types','fleet','finder','reels','services','how','locations','faq','contact'];
+function route(){
+  const h = (location.hash||'').replace('#','') || 'home';
+  const isAdmin = h.startsWith('admin');
+  closeQV(true); closeModal('lb', true);
+  $('#public').hidden = isAdmin; $('#view-admin').hidden = !isAdmin;
+  $('#pv-site').setAttribute('aria-current', String(!isAdmin)); $('#pv-admin').setAttribute('aria-current', String(isAdmin));
+  document.body.classList.remove('in-flow');
+  if(isAdmin){
+    const v = h==='admin-fleet' ? 'fleet' : h==='admin-customers' ? 'customers' : 'bookings';
+    renderAdminNav(v);
+    if(v==='fleet') renderAdminFleet(); else if(v==='customers') renderAdminCustomers(); else renderAdminBookings();
+    window.scrollTo(0,0); return;
+  }
+  if(STEPS.some(s=>s.id===h)){
+    if((h==='extras'||h==='details') && !state.carId){ location.replace('#cars'); return; }
+    $('#view-home').hidden = true; $('#view-flow').hidden = false; document.body.classList.add('in-flow');
+    renderTripBar(); renderStepper(h);
+    if(h==='cars') renderCars(); else if(h==='extras') renderExtras(); else if(h==='details') renderDetails(); else renderDone();
+    window.scrollTo(0,0); return;
+  }
+  $('#view-home').hidden = false; $('#view-flow').hidden = true; $('#mobile-bar').hidden = true;
+  renderHome(); syncSearch();
+  if(HOME_ANCHORS.includes(h)){
+    const target = h==='book' ? $('#search') : $('#'+h);
+    requestAnimationFrame(()=>{ const y = target.getBoundingClientRect().top + window.scrollY - 84; window.scrollTo({top: Math.max(0,y), behavior:'smooth'}); if(h==='book') $('#s-pick').focus({preventScroll:true}); });
+  } else window.scrollTo(0,0);
+}
+document.addEventListener('click', e=>{
+  const g = e.target.closest('[data-go],[data-type],[data-qv-link],#slides [data-qv]');
+  if(!g || g.closest('#home-tiles,#finder-res,#res-list,#finder-form')) return;
+  if(g.dataset.qvLink){ e.preventDefault(); openQV(g.dataset.qvLink); return; }
+  go(g);
+});
+$('#lang-en').addEventListener('click', ()=>toast('Η αγγλική έκδοση θα είναι διαθέσιμη στην τελική εφαρμογή'));
+initSearch(); initStatic(); initSlider(); initModals(); initFinder();
+window.addEventListener('hashchange', route);
+route();
+})();
+</script>

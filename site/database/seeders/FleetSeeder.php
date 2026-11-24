@@ -19,7 +19,7 @@ class FleetSeeder extends Seeder
             ['suv', 'SUV & 4x4', 'SUV & 4x4'],
             ['cabrio', 'Cabrio', 'Convertibles'],
             ['small', 'Μικρά', 'Small cars'],
-            ['van', 'VIP 7θέσια', 'VIP vans'],
+            ['van', 'VIP Van', 'VIP vans'],
         ];
         foreach ($categories as $i => [$slug, $el, $en]) {
             Category::updateOrCreate(['slug' => $slug], ['name_el' => $el, 'name_en' => $en, 'sort_order' => $i]);
@@ -31,8 +31,10 @@ class FleetSeeder extends Seeder
             ['panda', 'car', 'Fiat Panda', 'Μικρό', 'Small', 4, 5, 1, 'M', 3, ['car', 'small'], null],
             ['picanto', 'car', 'Kia Picanto', 'Μικρό', 'Small', 4, 5, 1, 'M', 3, ['car', 'small'], null],
             ['aygo', 'car', 'Toyota Aygo', 'Μικρό', 'Small', 4, 5, 1, 'M', 4, ['car', 'small'], null],
-            ['fiat500', 'car', 'Fiat 500 Cabrio', 'Cabrio', 'Convertible', 4, 2, 1, 'A', 4, ['car', 'cabrio', 'small'],
-                'Ανοιγόμενη οροφή, για άνετη οδήγηση στα στενά της Χώρας και βόλτες προς τις παραλίες.'],
+            ['fiat500', 'car', 'Fiat 500 Cabrio', 'Cabrio · χειροκίνητο', 'Convertible · manual', 4, 2, 1, 'M', 4, ['car', 'cabrio', 'small'],
+                'Ανοιγόμενη οροφή, για βόλτες προς τις παραλίες και άνετο παρκάρισμα στα στενά της Χώρας.'],
+            ['fiat500a', 'car', 'Fiat 500 Cabrio', 'Cabrio · αυτόματο', 'Convertible · automatic', 4, 2, 1, 'A', 4, ['car', 'cabrio', 'small'],
+                'Ανοιγόμενη οροφή και αυτόματο κιβώτιο, για άνετη οδήγηση στα στενά της Χώρας και βόλτες προς τις παραλίες.'],
             ['mini', 'car', 'Mini Cooper Cabrio', 'Cabrio', 'Convertible', 4, 2, 1, 'A', 5, ['car', 'cabrio'],
                 'Κατεβάστε την οροφή και ανεβείτε προς την Άνω Μερά με θέα το Αιγαίο.'],
             ['c3', 'car', 'Citroën C3', 'Μικρό', 'Small', 5, 5, 2, 'M', 3, ['car', 'small'], null],
@@ -46,9 +48,9 @@ class FleetSeeder extends Seeder
                 'Ανοιχτή οροφή, ψηλή θέση οδήγησης και 4x4 για τους χωματόδρομους προς τις πιο απομονωμένες παραλίες.'],
             ['rrsport', 'car', 'Range Rover Sport', 'Πολυτελές SUV', 'Luxury SUV', 5, 5, 4, 'A', 9, ['car', 'suv'],
                 'Το μαύρο Range Rover Sport για βραδινές εξόδους, ηλιοβασιλέματα στον Αρμενιστή και transfers με στυλ.'],
-            ['vito', 'car', 'Mercedes Vito', 'VIP 9θέσιο', 'VIP 9-seater', 9, 5, 6, 'A', 6, ['car', 'van'],
+            ['vito', 'car', 'Mercedes Vito', 'VIP Van · 9 θέσεις', 'VIP Van · 9 seats', 9, 5, 6, 'A', 6, ['car', 'van'],
                 'Μαύρο Mercedes Vito με premium μάσκα και ηλιοπροστασία στα πίσω τζάμια. Ιδανικό για μεγάλες παρέες και VIP transfers, με ή χωρίς οδηγό.'],
-            ['vclass', 'car', 'Mercedes V-Class', 'VIP 7θέσιο', 'VIP 7-seater', 7, 5, 6, 'A', 4, ['car', 'van'],
+            ['vclass', 'car', 'Mercedes V-Class', 'VIP Van · 7 θέσεις', 'VIP Van · 7 seats', 7, 5, 6, 'A', 4, ['car', 'van'],
                 'Για παρέες, οικογένειες και VIP transfers από το αεροδρόμιο και τα λιμάνια, με ή χωρίς οδηγό.'],
             ['scooter', 'moto', 'Scooter 125cc', 'Scooter', 'Scooter', 2, null, null, null, 1, ['moto'],
                 'Εύκολο παρκάρισμα στη Χώρα και γρήγορες μετακινήσεις ανάμεσα στις παραλίες.'],
@@ -57,6 +59,9 @@ class FleetSeeder extends Seeder
             ['rzr', 'atv', 'Polaris RZR', 'Buggy', 'Buggy', 2, null, null, null, 1, ['atv'],
                 'Buggy με προστατευτικό κλωβό και αναρτήσεις για τους πιο δύσβατους δρόμους του νησιού.'],
         ];
+
+        // Versions of the same car share one set of photos.
+        $photoSlug = ['fiat500a' => 'fiat500'];
 
         $catIds = Category::pluck('id', 'slug');
 
@@ -83,7 +88,7 @@ class FleetSeeder extends Seeder
             $vehicle->photos()->delete();
             for ($p = 1; $p <= $photos; $p++) {
                 $vehicle->photos()->create([
-                    'path' => "images/fleet/{$slug}-{$p}.jpg",
+                    'path' => "images/fleet/".($photoSlug[$slug] ?? $slug)."-{$p}.jpg",
                     'alt' => $name,
                     'sort_order' => $p - 1,
                 ]);

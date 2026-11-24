@@ -609,7 +609,7 @@ td .sub{display:block;font-size:.78rem;color:var(--muted)}
         <div class="section-head"><div><p class="eyebrow">Vision Mykonos</p><h2 class="disp section-title">Τι θα οδηγήσετε;</h2></div>
           <p class="section-lead">Από Range Rover και Jeep μέχρι ATV, buggy και scooter. Επιλέξτε τον τρόπο που θα ζήσετε το νησί.</p></div>
         <div class="types">
-          <button type="button" class="type" data-type="car"><img src="m/t-cars.jpg" alt="" loading="lazy"><div class="type-body"><div><h3>Αυτοκίνητα</h3><p>SUV, 4x4, cabrio, μικρά και VIP 7θέσια</p></div><span class="arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
+          <button type="button" class="type" data-type="car"><img src="m/t-cars.jpg" alt="" loading="lazy"><div class="type-body"><div><h3>Αυτοκίνητα</h3><p>SUV, 4x4, cabrio, μικρά και VIP Van</p></div><span class="arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
           <button type="button" class="type" data-type="atv"><img src="m/t-atv.jpg" alt="" loading="lazy" style="object-position:50% 40%"><div class="type-body"><div><h3>ATV &amp; Buggy</h3><p>CFMOTO και Polaris RZR για κάθε παραλία</p></div><span class="arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
           <button type="button" class="type" data-type="moto"><img src="m/t-moto.jpg" alt="" loading="lazy"><div class="type-body"><div><h3>Scooter</h3><p>Εύκολο παρκάρισμα στη Χώρα</p></div><span class="arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
         </div>
@@ -806,20 +806,23 @@ const LOCS = [
 ];
 const CATS = [
   {id:'all', name:'Όλα'}, {id:'car', name:'Αυτοκίνητα'}, {id:'atv', name:'ATV & Buggy'}, {id:'moto', name:'Scooter'},
-  {id:'suv', name:'SUV & 4x4'}, {id:'cabrio', name:'Cabrio'}, {id:'small', name:'Μικρά'}, {id:'van', name:'VIP 7θέσια'}
+  {id:'suv', name:'SUV & 4x4'}, {id:'cabrio', name:'Cabrio'}, {id:'small', name:'Μικρά'}, {id:'van', name:'VIP Van'}
 ];
 const CARS = [
   {id:'rrsport', type:'car', name:'Range Rover Sport', cats:['car','suv'], catName:'Πολυτελές SUV', seats:5, doors:5, bags:4, trans:'A', n:9, pos:'50% 60%',
    desc:'Το μαύρο Range Rover Sport για βραδινές εξόδους, ηλιοβασιλέματα στον Αρμενιστή και transfers με στυλ.'},
   {id:'wrangler', type:'car', name:'Jeep Wrangler Unlimited', cats:['car','suv'], catName:'4x4 · ανοιχτή οροφή', seats:5, doors:5, bags:3, trans:'A', n:10, pos:'50% 60%',
    desc:'Ανοιχτή οροφή, ψηλή θέση οδήγησης και 4x4 για τους χωματόδρομους προς τις πιο απομονωμένες παραλίες.'},
-  {id:'vclass', type:'car', name:'Mercedes V-Class', cats:['car','van'], catName:'VIP 7θέσιο', seats:7, doors:5, bags:6, trans:'A', n:4, pos:'50% 74%',
+  {id:'vclass', type:'car', name:'Mercedes V-Class', cats:['car','van'], catName:'VIP Van · 7 θέσεις', seats:7, doors:5, bags:6, trans:'A', n:4, pos:'50% 74%',
    desc:'Για παρέες, οικογένειες και VIP transfers από το αεροδρόμιο και τα λιμάνια, με ή χωρίς οδηγό.'},
-  {id:'vito', type:'car', name:'Mercedes Vito', cats:['car','van'], catName:'VIP 9θέσιο', seats:9, doors:5, bags:6, trans:'A', n:6, pos:'50% 60%',
+  {id:'vito', type:'car', name:'Mercedes Vito', cats:['car','van'], catName:'VIP Van · 9 θέσεις', seats:9, doors:5, bags:6, trans:'A', n:6, pos:'50% 60%',
    desc:'Μαύρο Mercedes Vito με premium μάσκα και ηλιοπροστασία στα πίσω τζάμια. Ιδανικό για μεγάλες παρέες και VIP transfers από το αεροδρόμιο και τα λιμάνια, με ή χωρίς οδηγό.'},
   {id:'mini', type:'car', name:'Mini Cooper Cabrio', cats:['car','cabrio'], catName:'Cabrio', seats:4, doors:2, bags:1, trans:'A', n:5, pos:'50% 60%',
    desc:'Κατεβάστε την οροφή και ανεβείτε προς την Άνω Μερά με θέα το Αιγαίο.'},
-  {id:'fiat500', type:'car', name:'Fiat 500 Cabrio', cats:['car','cabrio','small'], catName:'Cabrio · αυτόματο', seats:4, doors:2, bags:1, trans:'A', n:4, pos:'50% 60%',
+  {id:'fiat500', type:'car', name:'Fiat 500 Cabrio', cats:['car','cabrio','small'], catName:'Cabrio · χειροκίνητο', seats:4, doors:2, bags:1, trans:'M', n:4, pos:'50% 60%',
+   desc:'Ανοιγόμενη οροφή, για βόλτες προς τις παραλίες και άνετο παρκάρισμα στα στενά της Χώρας.'},
+  {id:'fiat500a', type:'car', name:'Fiat 500 Cabrio', cats:['car','cabrio','small'], catName:'Cabrio · αυτόματο', seats:4, doors:2, bags:1, trans:'A', n:4, pos:'50% 60%',
+   imgs:['fiat500-1','fiat500-2','fiat500-3','fiat500-4'],
    desc:'Ανοιγόμενη οροφή και αυτόματο κιβώτιο, για άνετη οδήγηση στα στενά της Χώρας και βόλτες προς τις παραλίες.'},
   {id:'tipo', type:'car', name:'Fiat Tipo', cats:['car'], catName:'Οικογενειακό', seats:5, doors:5, bags:3, trans:'M', n:4, pos:'50% 60%', desc:''},
   {id:'stonic', type:'car', name:'Kia Stonic', cats:['car','suv'], catName:'Compact SUV', seats:5, doors:5, bags:3, trans:'M', n:4, pos:'50% 60%', desc:''},
@@ -839,7 +842,7 @@ const CARS = [
    desc:'Εύκολο παρκάρισμα στη Χώρα και γρήγορες μετακινήσεις ανάμεσα στις παραλίες.'}
 ].map(c=>Object.assign({rate:null, on:true, imgs: c.soon ? ['soon'] : [...Array.from({length:c.n||0},(_,i)=>`${c.id}-${i+1}`)]}, c));
 /* Fleet order: smallest to largest, then ATV/buggy and scooter */
-const SIZE_ORDER=['panda','picanto','aygo','fiat500','mini','c3','corsa','clio','tipo','p308','stonic','p2008','wrangler','rrsport','vito','vclass','scooter','atv','rzr'];
+const SIZE_ORDER=['panda','picanto','aygo','fiat500','fiat500a','mini','c3','corsa','clio','tipo','p308','stonic','p2008','wrangler','rrsport','vito','vclass','scooter','atv','rzr'];
 CARS.sort((a,b)=>SIZE_ORDER.indexOf(a.id)-SIZE_ORDER.indexOf(b.id));
 const EXTRAS = [
   {id:'helmet', types:['atv','moto'], name:'Κράνος συνοδηγού', desc:'Δεύτερο κράνος στο σωστό μέγεθος', free:true, max:1},

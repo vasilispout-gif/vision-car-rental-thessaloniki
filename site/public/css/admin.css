@@ -145,3 +145,61 @@ td.r,th.r{text-align:right}
 .login{width:min(400px,100%);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:2rem 1.6rem;display:grid;gap:1rem}
 .login img{height:44px;width:auto;justify-self:center}
 .login h1{font-size:1.15rem;text-align:center}
+
+/* Fleet calendar */
+.cal-legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;font-size:.82rem;color:var(--muted);margin-bottom:.8rem}
+.cal-legend span{display:inline-flex;align-items:center;gap:.35rem}
+.cal-dot{width:12px;height:12px;border-radius:3px;display:inline-block}
+.cal-card{overflow-x:auto}
+.cal{--name:190px;min-width:calc(var(--name) + var(--days) * 44px)}
+.cal-row{display:grid;grid-template-columns:var(--name) repeat(var(--slots),minmax(0,1fr));border-bottom:1px solid var(--line);row-gap:3px;padding:3px 0;position:relative}
+.cal-row:last-child{border-bottom:0}
+.cal-head{position:sticky;top:0;background:var(--surface);z-index:3;padding:0}
+.cal-name{padding:.1rem .8rem;line-height:1.25;font-size:.86rem;font-weight:600;display:flex;flex-direction:column;justify-content:center;min-width:0;position:sticky;left:0;background:var(--surface);z-index:2;border-right:1px solid var(--line)}
+.cal-name a{text-decoration:none}
+.cal-name small{font-weight:400;color:var(--muted);font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-head .cal-name{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.cal-day{text-align:center;padding:.4rem 0;font-size:.78rem;line-height:1.2;border-left:1px solid var(--line);display:flex;flex-direction:column;align-items:center}
+.cal-day small{color:var(--muted);font-size:.7rem}
+.cal-day b{font-size:.95rem}
+.cal-day.is-today{background:var(--yellow-soft);color:var(--yellow)}
+.cal-day.is-we,.cal-cell.is-we{background:rgba(255,255,255,.025)}
+.cal-cell{border-left:1px solid var(--line);margin:-3px 0}
+.cal-cell:hover{background:var(--sunk)}
+.cal-cell.is-today{background:rgba(251,198,1,.06)}
+.cal-bar{position:relative;z-index:1;margin:0 2px;border-radius:5px;padding:0 .45rem;font-size:.76rem;display:flex;align-items:center;gap:.3rem;white-space:nowrap;overflow:hidden;text-decoration:none;min-width:0}
+.cal-bar span{opacity:.8;font-size:.7rem;overflow:hidden;text-overflow:ellipsis}
+.cal-bar:hover{filter:brightness(1.15)}
+.cb-new{background:var(--info-bg);color:var(--info);box-shadow:inset 3px 0 0 var(--info)}
+.cb-payment_sent{background:var(--warn-bg);color:var(--warn);box-shadow:inset 3px 0 0 var(--warn)}
+.cb-paid{background:var(--ok-bg);color:var(--ok);box-shadow:inset 3px 0 0 var(--ok)}
+.cb-active{background:var(--yellow-soft);color:var(--yellow);box-shadow:inset 3px 0 0 var(--yellow)}
+.cb-completed{background:var(--sunk);color:var(--muted);box-shadow:inset 3px 0 0 var(--muted)}
+.cb-block{background:repeating-linear-gradient(45deg,#2a2b2f 0 6px,#1f2023 6px 12px);color:var(--muted)}
+
+/* Day schedule */
+.sched-item{display:grid;grid-template-columns:70px minmax(0,1fr) 220px;gap:1rem;padding:.9rem 1rem;border-bottom:1px solid var(--line)}
+.sched-item:last-child{border-bottom:0}
+.sched-time{font-family:var(--f-display);font-weight:800;font-size:1.35rem;font-stretch:110%}
+.sched-main{display:grid;gap:.2rem;font-size:.92rem}
+.sched-line{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.sched-place{font-weight:600}
+.sched-note{background:var(--sunk);border-radius:6px;padding:.35rem .55rem;font-size:.86rem}
+.sched-warn{color:var(--warn);font-weight:600;font-size:.86rem}
+.sched-cust{display:grid;gap:.15rem;align-content:start;font-size:.9rem}
+@media (max-width:700px){.sched-item{grid-template-columns:56px minmax(0,1fr)}.sched-cust{grid-column:2}}
+
+@media print{
+  body{background:#fff;color:#000;font-size:12px}
+  .side,.no-print,.flash{display:none!important}
+  .admin{display:block}
+  .main{padding:0}
+  .card{border:1px solid #bbb;background:#fff;break-inside:auto}
+  .card-head{border-color:#bbb}
+  .sched-item{border-color:#ddd;break-inside:avoid;grid-template-columns:60px minmax(0,1fr) 200px}
+  .muted,.hint,.sched-note{color:#444}
+  .sched-note{background:#f1f1f1}
+  .pill{border:1px solid #999;background:none!important;color:#000!important}
+  .pill::before{display:none}
+  a{color:#000;text-decoration:none}
+}

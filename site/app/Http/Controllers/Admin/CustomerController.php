@@ -45,9 +45,25 @@ class CustomerController extends Controller
 
     public function update(Request $request, Customer $customer)
     {
-        $customer->update($request->validate(['notes' => ['nullable', 'string', 'max:2000']]));
+        $data = $request->validate([
+            'first_name' => ['required', 'string', 'max:80'],
+            'last_name' => ['required', 'string', 'max:80'],
+            'email' => ['nullable', 'email', 'max:190', \Illuminate\Validation\Rule::unique('customers', 'email')->ignore($customer->id)],
+            'phone_prefix' => ['nullable', 'string', 'max:6'],
+            'phone' => ['nullable', 'string', 'max:30'],
+            'country' => ['nullable', 'string', 'max:80'],
+            'notes' => ['nullable', 'string', 'max:2000'],
+        ], ['email.unique' => 'Υπάρχει ήδη άλλος πελάτης με αυτό το email.']);
+        $data['email'] = isset($data['email']) ? mb_strtolower(trim($data['email'])) : null;
 
-        return back()->with('status', 'Οι σημειώσεις αποθηκεύτηκαν.');
+        $consent = $request->boolean('marketing_consent');
+        if ($consent !== $customer->marketing_consent) {
+            $data['marketing_consent'] = $consent;
+            $data['marketing_consent_at'] = $consent ? now() : null;
+        }
+        $customer->update($data);
+
+        return back()->with('status', 'Τα στοιχεία του πελάτη αποθηκεύτηκαν.');
     }
 
     /** CSV that opens correctly in Excel (UTF-8 BOM, semicolons). */

@@ -17,6 +17,19 @@ class Booking extends Model
         'cancelled' => 'Ακυρώθηκε',
     ];
 
+    /** Where a booking came from. */
+    public const SOURCES = [
+        'website' => 'Site',
+        'phone' => 'Τηλέφωνο',
+        'whatsapp' => 'WhatsApp',
+        'office' => 'Κατάστημα',
+        'email' => 'Email',
+        'partner' => 'Συνεργάτης / ξενοδοχείο',
+    ];
+
+    /** Bookings that can still be changed from the admin. */
+    public const EDITABLE = ['new', 'payment_sent', 'paid', 'active'];
+
     protected $guarded = [];
 
     protected $attributes = [

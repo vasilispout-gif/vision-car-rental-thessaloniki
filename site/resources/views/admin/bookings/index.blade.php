@@ -1,7 +1,7 @@
 @extends('admin.layout')
 @section('title', 'Κρατήσεις')
 @section('content')
-<div class="top"><h1>Κρατήσεις</h1></div>
+<div class="top"><h1>Κρατήσεις</h1><a class="btn btn-primary" href="{{ route('admin.bookings.create') }}">+ Νέα κράτηση</a></div>
 
 <div class="kpis">
   <a class="kpi" href="{{ route('admin.bookings.index', ['when' => 'today']) }}"><small>Παραδόσεις σήμερα</small><b class="num">{{ $kpis['pickups'] }}</b></a>

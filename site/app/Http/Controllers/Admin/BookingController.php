@@ -13,6 +13,7 @@ class BookingController extends Controller
     private const TRANSITIONS = [
         'new' => [
             'confirm' => ['payment_sent', 'Επιβεβαίωση και αποστολή link πληρωμής'],
+            'paid_office' => ['paid', 'Πληρώθηκε στο κατάστημα (μετρητά / POS)'],
             'cancel' => ['cancelled', 'Ακύρωση από το γραφείο'],
         ],
         'payment_sent' => [
@@ -88,7 +89,7 @@ class BookingController extends Controller
         $allowed = self::TRANSITIONS[$booking->status] ?? [];
         abort_unless(isset($allowed[$action]), 422, 'Η ενέργεια δεν επιτρέπεται για αυτή την κατάσταση.');
 
-        if ($action === 'confirm' && ! $booking->amount) {
+        if (in_array($action, ['confirm', 'paid_office'], true) && ! $booking->amount) {
             return back()->withErrors(['amount' => 'Ορίστε πρώτα το ποσό πληρωμής.']);
         }
 
@@ -100,6 +101,10 @@ class BookingController extends Controller
                 $changes['confirmed_at'] = now();
                 // Viva Wallet order is created here in the next step; for now record the pending payment.
                 $booking->payments()->create(['amount' => $booking->amount, 'sent_at' => now()]);
+            }
+            if ($action === 'paid_office') {
+                $changes['confirmed_at'] = now();
+                $booking->payments()->create(['provider' => 'office', 'amount' => $booking->amount, 'status' => 'paid', 'paid_at' => now()]);
             }
             if ($action === 'paid') {
                 $booking->payments()->where('status', 'pending')->latest()->first()?->update(['status' => 'paid', 'paid_at' => now()]);

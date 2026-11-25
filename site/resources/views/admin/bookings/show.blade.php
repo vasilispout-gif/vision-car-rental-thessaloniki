@@ -4,12 +4,13 @@
 <div class="top">
   <div><a class="crumb" href="{{ route('admin.bookings.index') }}">← Κρατήσεις</a>
     <h1>{{ $booking->reference }} <span class="pill st-{{ $booking->status }}" style="vertical-align:middle">{{ \App\Models\Booking::STATUSES[$booking->status] }}</span></h1></div>
+  @if(in_array($booking->status, \App\Models\Booking::EDITABLE, true))<a class="btn btn-ghost" href="{{ route('admin.bookings.edit', $booking) }}">Αλλαγή κράτησης</a>@endif
 </div>
 
 <div class="split">
   <div>
     <section class="card">
-      <div class="card-head"><h2>Στοιχεία κράτησης</h2><span class="hint">Καταχωρήθηκε {{ $booking->created_at->format('d/m/Y H:i') }}</span></div>
+      <div class="card-head"><h2>Στοιχεία κράτησης</h2><span class="hint">{{ \App\Models\Booking::SOURCES[$booking->source] ?? $booking->source }} · {{ $booking->created_at->format('d/m/Y H:i') }}</span></div>
       <div class="card-body">
         <dl class="dl">
           <dt>Όχημα</dt><dd><b>{{ $booking->vehicle->name }}</b> <span class="muted">· {{ \App\Models\Vehicle::TYPES[$booking->vehicle->type] ?? '' }}</span></dd>
@@ -24,7 +25,7 @@
               {{ $x->quantity > 1 ? $x->quantity.' × ' : '' }}{{ $x->extra->name_el }} <span class="muted">({{ $x->line_total === null ? 'κατόπιν αιτήματος' : number_format($x->line_total, 2, ',', '.').' €' }})</span><br>
             @empty — @endforelse</dd>
           @if($booking->customer_notes)<dt>Σχόλια πελάτη</dt><dd>{{ $booking->customer_notes }}</dd>@endif
-          <dt>Εκτίμηση site</dt><dd>{{ $booking->estimated_total ? number_format($booking->estimated_total, 2, ',', '.').' €' : 'Κατόπιν αιτήματος' }}</dd>
+          <dt>Εκτίμηση</dt><dd>{{ $booking->estimated_total ? number_format($booking->estimated_total, 2, ',', '.').' €' : 'Κατόπιν αιτήματος' }}</dd>
         </dl>
       </div>
     </section>
@@ -34,7 +35,7 @@
       <div class="card-body">
         <dl class="dl">
           <dt>Όνομα</dt><dd><b>{{ $booking->customer->full_name }}</b></dd>
-          <dt>Email</dt><dd><a href="mailto:{{ $booking->customer->email }}">{{ $booking->customer->email }}</a></dd>
+          <dt>Email</dt><dd>@if($booking->customer->email)<a href="mailto:{{ $booking->customer->email }}">{{ $booking->customer->email }}</a>@else — @endif</dd>
           <dt>Κινητό</dt><dd class="num"><a href="tel:{{ $booking->customer->phone_prefix }}{{ preg_replace('/\D/', '', $booking->customer->phone) }}">{{ $booking->customer->phone_prefix }} {{ $booking->customer->phone }}</a>
             · <a class="btn-link" href="https://api.whatsapp.com/send?phone={{ ltrim($booking->customer->phone_prefix, '+') }}{{ preg_replace('/\D/', '', $booking->customer->phone) }}" target="_blank" rel="noopener">WhatsApp ↗</a></dd>
           <dt>Χώρα</dt><dd>{{ $booking->customer->country ?: '—' }}</dd>
@@ -74,7 +75,7 @@
               @csrf <input type="hidden" name="action" value="{{ $action }}">
               @php($cls = $action === 'cancel' ? 'btn-danger' : ($loop->first ? 'btn-primary' : 'btn-ghost'))
               <button class="btn {{ $cls }}" type="submit" @if($action === 'cancel') onclick="return confirm('Ακύρωση της κράτησης {{ $booking->reference }};')" @endif>
-                {{ ['confirm' => 'Επιβεβαίωση & link πληρωμής', 'paid' => 'Σήμανση ως πληρωμένη', 'handover' => 'Παράδοση οχήματος', 'return' => 'Καταχώρηση επιστροφής', 'cancel' => 'Ακύρωση κράτησης'][$action] }}
+                {{ ['confirm' => 'Επιβεβαίωση & link πληρωμής', 'paid_office' => 'Πληρώθηκε στο κατάστημα', 'paid' => 'Σήμανση ως πληρωμένη', 'handover' => 'Παράδοση οχήματος', 'return' => 'Καταχώρηση επιστροφής', 'cancel' => 'Ακύρωση κράτησης'][$action] }}
               </button>
             </form>
           @endforeach

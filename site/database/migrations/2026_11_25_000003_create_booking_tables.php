@@ -13,7 +13,7 @@ return new class extends Migration
             $table->id();
             $table->string('first_name', 80);
             $table->string('last_name', 80);
-            $table->string('email')->unique();
+            $table->string('email')->nullable()->unique(); // phone/office bookings may have no email
             $table->string('phone_prefix', 8)->nullable();
             $table->string('phone', 30)->nullable();
             $table->string('country', 80)->nullable();

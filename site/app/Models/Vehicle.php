@@ -62,10 +62,11 @@ class Vehicle extends Model
     }
 
     /** True if no unit is free between the two moments (bookings + manual blocks). */
-    public function isBookedBetween(\DateTimeInterface $from, \DateTimeInterface $to): bool
+    public function isBookedBetween(\DateTimeInterface $from, \DateTimeInterface $to, ?int $ignoreBookingId = null): bool
     {
         $overlapping = $this->bookings()
             ->whereNotIn('status', ['cancelled'])
+            ->when($ignoreBookingId, fn ($q) => $q->whereKeyNot($ignoreBookingId))
             ->where('pickup_at', '<', $to)
             ->where('return_at', '>', $from)
             ->count();

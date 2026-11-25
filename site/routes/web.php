@@ -3,7 +3,9 @@
 use App\Http\Controllers\Admin\AccountController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\BookingController;
+use App\Http\Controllers\Admin\BookingFormController;
 use App\Http\Controllers\Admin\CustomerController;
+use App\Http\Controllers\Admin\PlanningController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\VehicleController;
@@ -38,10 +40,18 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // Bookings (admin + staff)
         Route::get('/', [BookingController::class, 'index'])->name('bookings.index');
+        Route::get('bookings/create', [BookingFormController::class, 'create'])->name('bookings.create');
+        Route::post('bookings', [BookingFormController::class, 'store'])->name('bookings.store');
+        Route::get('bookings/{booking}/edit', [BookingFormController::class, 'edit'])->name('bookings.edit');
+        Route::put('bookings/{booking}', [BookingFormController::class, 'update'])->name('bookings.update');
         Route::get('bookings/{booking}', [BookingController::class, 'show'])->name('bookings.show');
         Route::patch('bookings/{booking}/amount', [BookingController::class, 'amount'])->name('bookings.amount');
         Route::post('bookings/{booking}/status', [BookingController::class, 'status'])->name('bookings.status');
         Route::post('bookings/{booking}/note', [BookingController::class, 'note'])->name('bookings.note');
+
+        // Planning (admin + staff)
+        Route::get('calendar', [PlanningController::class, 'calendar'])->name('calendar');
+        Route::get('schedule', [PlanningController::class, 'schedule'])->name('schedule');
 
         // Customers (admin + staff)
         Route::get('customers', [CustomerController::class, 'index'])->name('customers.index');

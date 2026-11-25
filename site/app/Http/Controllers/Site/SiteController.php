@@ -1,0 +1,131 @@
+<?php
+
+namespace App\Http\Controllers\Site;
+
+use App\Http\Controllers\Controller;
+use App\Models\Category;
+use App\Models\Extra;
+use App\Models\Location;
+use App\Models\Setting;
+use App\Models\Vehicle;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+
+class SiteController extends Controller
+{
+    private const LOCATION_ICONS = ['office' => 'office', 'airport' => 'plane', 'newport' => 'ship', 'oldport' => 'anchor', 'custom' => 'pin'];
+
+    public function home()
+    {
+        $today = today()->toDateString();
+
+        $vehicles = Vehicle::active()
+            ->with(['photos', 'categories', 'seasonalRates' => fn ($q) => $q->where('ends_on', '>=', $today)->orderBy('starts_on')])
+            ->get()
+            ->map(function (Vehicle $v) {
+                $seasons = $v->seasonalRates->map(fn ($r) => [
+                    'from' => $r->starts_on->toDateString(),
+                    'to' => $r->ends_on->toDateString(),
+                    'rate' => (float) $r->daily_rate,
+                ])->values();
+                $rates = $seasons->pluck('rate')->push($v->daily_rate === null ? null : (float) $v->daily_rate)->filter(fn ($r) => $r !== null);
+
+                return [
+                    'id' => $v->slug,
+                    'type' => $v->type,
+                    'name' => $v->name,
+                    'cats' => $v->categories->pluck('slug')->values(),
+                    'catName' => $v->label_el ?: Vehicle::TYPES[$v->type],
+                    'seats' => $v->seats,
+                    'doors' => $v->doors,
+                    'bags' => $v->bags,
+                    'trans' => $v->transmission,
+                    'desc' => (string) $v->description_el,
+                    'imgs' => $v->photos->map(fn ($p) => asset($p->path))->values(),
+                    'pos' => $v->photo_position ?: '50% 60%',
+                    'rate' => $v->daily_rate === null ? null : (float) $v->daily_rate,
+                    'from' => $rates->isEmpty() ? null : $rates->min(),
+                    'seasons' => $seasons,
+                    'on' => true,
+                ];
+            })->values();
+
+        $s = $this->settings();
+
+        return view('site.home', [
+            's' => $s,
+            'phoneTel' => preg_replace('/[^\d+]/', '', $s['phone']),
+            'data' => [
+                'vehicles' => $vehicles,
+                'categories' => Category::orderBy('sort_order')->get()->map(fn ($c) => ['id' => $c->slug, 'name' => $c->name_el])->values(),
+                'locations' => Location::where('is_active', true)->orderBy('sort_order')->get()->map(fn ($l) => [
+                    'id' => $l->slug, 'name' => $l->name_el, 'short' => $l->short_el ?: $l->name_el, 'note' => (string) $l->note_el,
+                    'icon' => self::LOCATION_ICONS[$l->slug] ?? 'pin', 'fee' => (float) $l->fee,
+                ])->values(),
+                'extras' => Extra::where('is_active', true)->orderBy('sort_order')->get()->map(fn ($x) => [
+                    'id' => $x->slug,
+                    'types' => $x->vehicle_types ?? [],
+                    'name' => $x->name_el,
+                    'desc' => (string) $x->description_el,
+                    'free' => $x->pricing === 'free',
+                    'onReq' => $x->pricing === 'on_request',
+                    'flat' => $x->pricing === 'flat' ? (float) $x->price : null,
+                    'perDay' => $x->pricing === 'per_day' ? (float) $x->price : null,
+                    'cap' => $x->max_total === null ? null : (float) $x->max_total,
+                    'max' => $x->max_quantity,
+                ])->values(),
+                'media' => asset('images/site').'/',
+                'video' => asset('video').'/',
+                'bookingUrl' => route('booking.store'),
+                'availabilityUrl' => route('availability'),
+                'termsUrl' => route('terms'),
+                'privacyUrl' => route('privacy'),
+                'csrf' => csrf_token(),
+                'phone' => $s['phone'],
+                'phoneTel' => preg_replace('/[^\d+]/', '', $s['phone']),
+            ],
+        ]);
+    }
+
+    /** Vehicles that cannot be booked for the given dates. */
+    public function availability(Request $request)
+    {
+        $data = $request->validate([
+            'from' => ['required', 'date_format:Y-m-d H:i'],
+            'to' => ['required', 'date_format:Y-m-d H:i', 'after:from'],
+        ]);
+        $from = Carbon::createFromFormat('Y-m-d H:i', $data['from']);
+        $to = Carbon::createFromFormat('Y-m-d H:i', $data['to']);
+
+        $unavailable = Vehicle::active()->get()
+            ->filter(fn (Vehicle $v) => $v->isBookedBetween($from, $to))
+            ->pluck('slug')->values();
+
+        return response()->json(['unavailable' => $unavailable]);
+    }
+
+    public function page(string $page)
+    {
+        $titles = ['terms' => 'Όροι ενοικίασης', 'privacy' => 'Πολιτική απορρήτου'];
+
+        return view('site.page', [
+            's' => $this->settings(),
+            'title' => $titles[$page],
+            'body' => Setting::get($page.'_el'),
+        ]);
+    }
+
+    /** @return array<string, string> */
+    private function settings(): array
+    {
+        return array_merge([
+            'business_name' => 'Vision Car Rentals · ATVs · Transfers',
+            'phone' => '+30 698 297 2504',
+            'whatsapp' => '306982972504',
+            'email' => 'visionmykonos@gmail.com',
+            'address' => 'Ορνός, Μύκονος',
+            'instagram' => 'https://www.instagram.com/vision_car_rental/',
+            'facebook' => 'https://web.facebook.com/visionrentacars/',
+        ], array_filter(Setting::pluck('value', 'key')->all(), fn ($v) => $v !== null && $v !== ''));
+    }
+}

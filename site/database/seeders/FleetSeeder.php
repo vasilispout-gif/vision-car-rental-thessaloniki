@@ -62,6 +62,9 @@ class FleetSeeder extends Seeder
 
         // Versions of the same car share one set of photos.
         $photoSlug = ['fiat500a' => 'fiat500'];
+        // How the main photo is cropped on cards (CSS object-position).
+        $crop = ['vclass' => '50% 74%', 'panda' => '50% 62%', 'rzr' => '50% 62%', 'atv' => '50% 74%', 'scooter' => '50% 72%',
+            'p308' => '50% 55%', 'corsa' => '50% 55%', 'c3' => '50% 55%', 'picanto' => '50% 55%'];
 
         $catIds = Category::pluck('id', 'slug');
 
@@ -81,6 +84,7 @@ class FleetSeeder extends Seeder
                 'units' => 1,
                 'is_active' => true,
                 'sort_order' => ($i + 1) * 10,
+                'photo_position' => $crop[$slug] ?? '50% 60%',
             ]);
 
             $vehicle->categories()->sync($cats ? collect($cats)->map(fn ($c) => $catIds[$c])->all() : []);

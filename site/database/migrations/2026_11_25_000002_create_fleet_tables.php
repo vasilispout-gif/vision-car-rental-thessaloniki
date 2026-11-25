@@ -37,6 +37,7 @@ return new class extends Migration
             $table->unsignedSmallInteger('units')->default(1); // how many of this model the fleet has
             $table->boolean('is_active')->default(true);   // shown on the site
             $table->unsignedSmallInteger('sort_order')->default(0); // smallest to largest
+            $table->string('photo_position', 20)->nullable(); // CSS object-position for the main photo crop
             $table->timestamps();
             $table->index(['is_active', 'sort_order']);
         });

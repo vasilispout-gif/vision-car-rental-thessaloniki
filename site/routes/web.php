@@ -7,11 +7,20 @@ use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\VehicleController;
+use App\Http\Controllers\Site\BookingRequestController;
+use App\Http\Controllers\Site\SiteController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+/*
+|--------------------------------------------------------------------------
+| Public site
+|--------------------------------------------------------------------------
+*/
+Route::get('/', [SiteController::class, 'home'])->name('home');
+Route::get('availability', [SiteController::class, 'availability'])->middleware('throttle:60,1')->name('availability');
+Route::post('booking', [BookingRequestController::class, 'store'])->middleware('throttle:booking')->name('booking.store');
+Route::get('oroi', fn () => app(SiteController::class)->page('terms'))->name('terms');
+Route::get('aporrito', fn () => app(SiteController::class)->page('privacy'))->name('privacy');
 
 /*
 |--------------------------------------------------------------------------
@@ -62,6 +71,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
             Route::get('settings', [SettingsController::class, 'index'])->name('settings.index');
             Route::put('settings', [SettingsController::class, 'update'])->name('settings.update');
+            Route::put('settings/texts', [SettingsController::class, 'updateTexts'])->name('settings.texts');
             Route::put('settings/extras/{extra}', [SettingsController::class, 'updateExtra'])->name('settings.extras.update');
             Route::put('settings/locations/{location}', [SettingsController::class, 'updateLocation'])->name('settings.locations.update');
 

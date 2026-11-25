@@ -14,6 +14,17 @@
   </div>
 </form>
 
+<form class="card" method="post" action="{{ route('admin.settings.texts') }}">
+  @csrf @method('put')
+  <div class="card-head"><h2>Όροι &amp; απόρρητο</h2><span class="hint">Εμφανίζονται στις σελίδες <a class="btn-link" href="{{ route('terms') }}" target="_blank">Όροι ενοικίασης</a> και <a class="btn-link" href="{{ route('privacy') }}" target="_blank">Πολιτική απορρήτου</a>. Κάθε νέα γραμμή γίνεται νέα παράγραφος.</span></div>
+  <div class="card-body form-grid">
+    @foreach(\App\Http\Controllers\Admin\SettingsController::TEXTS as $key => $label)
+      <div class="field full"><label class="lbl" for="t-{{ $key }}">{{ $label }}</label><textarea class="control" id="t-{{ $key }}" name="{{ $key }}" rows="10">{{ old($key, $values[$key] ?? '') }}</textarea></div>
+    @endforeach
+    <div class="full"><button class="btn btn-primary" type="submit">Αποθήκευση κειμένων</button></div>
+  </div>
+</form>
+
 <section class="card">
   <div class="card-head"><h2>Πρόσθετα</h2><span class="hint">«Ανά ημέρα» με ανώτατο όριο, «Σταθερή» ανά ενοικίαση, «Δωρεάν», ή «Κατόπιν αιτήματος».</span></div>
   <div class="table-wrap"><table>

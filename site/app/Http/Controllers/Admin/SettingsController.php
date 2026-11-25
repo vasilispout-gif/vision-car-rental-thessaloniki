@@ -20,10 +20,16 @@ class SettingsController extends Controller
         'facebook' => 'Facebook (link)',
     ];
 
+    /** Long texts shown on their own pages of the site. */
+    public const TEXTS = [
+        'terms_el' => 'Όροι ενοικίασης',
+        'privacy_el' => 'Πολιτική απορρήτου',
+    ];
+
     public function index()
     {
         return view('admin.settings', [
-            'values' => Setting::whereIn('key', array_keys(self::FIELDS))->pluck('value', 'key'),
+            'values' => Setting::whereIn('key', [...array_keys(self::FIELDS), ...array_keys(self::TEXTS)])->pluck('value', 'key'),
             'extras' => Extra::orderBy('sort_order')->get(),
             'locations' => Location::orderBy('sort_order')->get(),
         ]);
@@ -38,6 +44,16 @@ class SettingsController extends Controller
         }
 
         return back()->with('status', 'Οι ρυθμίσεις αποθηκεύτηκαν.');
+    }
+
+    public function updateTexts(Request $request)
+    {
+        $rules = array_fill_keys(array_keys(self::TEXTS), ['nullable', 'string', 'max:60000']);
+        foreach ($request->validate($rules) as $key => $value) {
+            Setting::put($key, $value);
+        }
+
+        return back()->with('status', 'Τα κείμενα αποθηκεύτηκαν.');
     }
 
     public function updateExtra(Request $request, Extra $extra)

@@ -29,6 +29,10 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('admin', fn (User $user) => $user->isAdmin());
 
         // 5 login attempts per minute per email + IP
+        RateLimiter::for('booking', fn (Request $request) => [
+            Limit::perMinute(8)->by('min|'.$request->ip()),
+            Limit::perDay(40)->by('day|'.$request->ip()),
+        ]);
         RateLimiter::for('admin-login', fn (Request $request) => Limit::perMinute(5)
             ->by(strtolower((string) $request->input('email')).'|'.$request->ip()));
     }

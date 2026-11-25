@@ -51,8 +51,10 @@ class Vehicle extends Model
     /** Daily rate for a given date: a matching season wins over the base rate. Null = on request. */
     public function rateOn(\DateTimeInterface $date): ?float
     {
+        // Compare calendar days, so the last day of a season still counts.
+        $day = $date->format('Y-m-d');
         $season = $this->seasonalRates
-            ->first(fn ($r) => $r->starts_on <= $date && $r->ends_on >= $date);
+            ->first(fn ($r) => $r->starts_on->toDateString() <= $day && $r->ends_on->toDateString() >= $day);
 
         $rate = $season?->daily_rate ?? $this->daily_rate;
 

@@ -2,7 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Mail\BookingReceived;
+use App\Mail\NewBookingAlert;
 use App\Models\Booking;
+use App\Models\Setting;
+use Illuminate\Support\Facades\Mail;
 use App\Models\Customer;
 use App\Models\SeasonalRate;
 use App\Models\Vehicle;
@@ -60,6 +64,35 @@ class BookingRequestTest extends TestCase
         $this->assertSame('anna@example.com', $b->customer->email);
         $this->assertTrue($b->customer->marketing_consent);
         $this->assertSame('created', $b->events->first()->type);
+    }
+
+    public function test_emails_go_to_customer_and_office(): void
+    {
+        Mail::fake();
+        Setting::put('notify_email', 'office@example.com');
+
+        $this->postJson('/booking', $this->payload())->assertCreated();
+
+        Mail::assertSent(BookingReceived::class, fn ($m) => $m->hasTo('anna@example.com'));
+        Mail::assertSent(NewBookingAlert::class, fn ($m) => $m->hasTo('office@example.com') && $m->hasReplyTo('anna@example.com'));
+        $this->assertTrue(Booking::first()->events->contains('type', 'email'));
+    }
+
+    public function test_email_templates_render(): void
+    {
+        $this->postJson('/booking', $this->payload(['pickup_location' => 'custom', 'pickup_address' => 'Villa Ψαρού', 'notes' => 'Late ferry']))->assertCreated();
+        $b = Booking::first();
+        $this->assertStringContainsString('VSN-24001', (new BookingReceived($b))->render());
+        $html = (new NewBookingAlert($b))->render();
+        $this->assertStringContainsString('Villa Ψαρού', $html);
+        $this->assertStringContainsString('Late ferry', $html);
+    }
+
+    public function test_booking_survives_a_mail_failure(): void
+    {
+        Mail::shouldReceive('to')->andThrow(new \RuntimeException('SMTP down'));
+        $this->postJson('/booking', $this->payload())->assertCreated();
+        $this->assertTrue(Booking::first()->events->contains('type', 'email_failed'));
     }
 
     public function test_seasonal_rate_applies_including_its_last_day(): void

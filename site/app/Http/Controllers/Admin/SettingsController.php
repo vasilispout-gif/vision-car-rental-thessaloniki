@@ -15,6 +15,7 @@ class SettingsController extends Controller
         'phone' => 'Τηλέφωνο',
         'whatsapp' => 'WhatsApp (αριθμός χωρίς +)',
         'email' => 'Email επικοινωνίας',
+        'notify_email' => 'Email για ειδοποιήσεις νέων κρατήσεων',
         'address' => 'Διεύθυνση',
         'instagram' => 'Instagram (link)',
         'facebook' => 'Facebook (link)',
@@ -39,6 +40,7 @@ class SettingsController extends Controller
     {
         $rules = array_fill_keys(array_keys(self::FIELDS), ['nullable', 'string', 'max:190']);
         $rules['email'] = ['nullable', 'email', 'max:190'];
+        $rules['notify_email'] = ['nullable', 'email', 'max:190'];
         foreach ($request->validate($rules) as $key => $value) {
             Setting::put($key, $value);
         }

@@ -8,6 +8,7 @@ use App\Models\Customer;
 use App\Models\Extra;
 use App\Models\Location;
 use App\Models\Vehicle;
+use App\Support\BookingMailer;
 use App\Support\Quote;
 use Carbon\Carbon;
 use Illuminate\Database\QueryException;
@@ -167,6 +168,8 @@ class BookingRequestController extends Controller
         if (! $booking) {
             return $this->fail("Το {$vehicle->name} μόλις κλείστηκε για αυτές τις ημερομηνίες. Επιλέξτε άλλο όχημα ή άλλες ημερομηνίες.", 409);
         }
+
+        BookingMailer::newBooking($booking);
 
         return response()->json([
             'reference' => $booking->reference,

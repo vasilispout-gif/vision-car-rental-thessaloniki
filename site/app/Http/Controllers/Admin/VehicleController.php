@@ -194,7 +194,7 @@ class VehicleController extends Controller
     {
         $vehicle->unitsList()->create($this->unitData($request));
 
-        return back()->with('status', 'Το αυτοκίνητο προστέθηκε.')->withFragment('units');
+        return back()->with('status', 'Το αυτοκίνητο προστέθηκε.')->withFragment('cars');
     }
 
     public function updateUnit(Request $request, Vehicle $vehicle, \App\Models\VehicleUnit $unit)
@@ -202,7 +202,7 @@ class VehicleController extends Controller
         abort_unless($unit->vehicle_id === $vehicle->id, 404);
         $unit->update($this->unitData($request));
 
-        return back()->with('status', 'Τα στοιχεία του '.$unit->label().' αποθηκεύτηκαν.')->withFragment('units');
+        return back()->with('status', 'Τα στοιχεία του '.$unit->label().' αποθηκεύτηκαν.')->withFragment('cars');
     }
 
     public function deleteUnit(Vehicle $vehicle, \App\Models\VehicleUnit $unit)
@@ -210,7 +210,7 @@ class VehicleController extends Controller
         abort_unless($unit->vehicle_id === $vehicle->id, 404);
         $unit->delete();
 
-        return back()->with('status', 'Το αυτοκίνητο αφαιρέθηκε.')->withFragment('units');
+        return back()->with('status', 'Το αυτοκίνητο αφαιρέθηκε.')->withFragment('cars');
     }
 
     private function unitData(Request $request): array

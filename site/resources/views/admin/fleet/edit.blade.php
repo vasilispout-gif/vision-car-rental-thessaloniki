@@ -36,7 +36,7 @@
 @if($vehicle->exists)
 
 @if($vehicle->exists)
-<section class="card" id="units">
+<section class="card" id="cars">
   <div class="card-head"><h2>Αυτοκίνητα ({{ $vehicle->unitsList->count() }})</h2><span class="hint">Πινακίδα, χιλιόμετρα, ΚΤΕΟ, ασφάλεια και σέρβις για κάθε αυτοκίνητο αυτού του μοντέλου. Ειδοποίηση {{ \App\Models\VehicleUnit::WARN_DAYS }} ημέρες πριν λήξουν.</span></div>
   <div class="card-body" style="display:grid;gap:1rem">
     @foreach($vehicle->unitsList as $u)

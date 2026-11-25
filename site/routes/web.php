@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\PlanningController;
 use App\Http\Controllers\Admin\PricingController;
 use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\Admin\StatsController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\VehicleController;
 use App\Http\Controllers\Site\BookingRequestController;
@@ -87,6 +88,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::delete('fleet/{vehicle}/rates/{rate}', [VehicleController::class, 'deleteRate'])->name('fleet.rates.destroy');
             Route::post('fleet/{vehicle}/blocks', [VehicleController::class, 'addBlock'])->name('fleet.blocks.store');
             Route::delete('fleet/{vehicle}/blocks/{block}', [VehicleController::class, 'deleteBlock'])->name('fleet.blocks.destroy');
+
+            Route::get('stats', [StatsController::class, 'index'])->name('stats');
+            Route::get('stats/export', [StatsController::class, 'export'])->name('stats.export');
 
             Route::get('settings', [SettingsController::class, 'index'])->name('settings.index');
             Route::put('settings', [SettingsController::class, 'update'])->name('settings.update');

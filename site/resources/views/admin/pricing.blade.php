@@ -52,7 +52,7 @@
   <div class="save-bar"><span class="hint">Τιμές ανά ημέρα, με ΦΠΑ.</span><button class="btn btn-primary" type="submit">Αποθήκευση τιμοκαταλόγου</button></div>
 </form>
 
-<div class="split" style="margin-top:1rem">
+<div style="margin-top:1rem;display:grid;gap:0">
   <section class="card">
     <div class="card-head"><h2>Περίοδοι {{ $year }}</h2></div>
     @forelse($periods as $p)
@@ -75,7 +75,7 @@
 
   <section class="card">
     <div class="card-head"><h2>Νέα περίοδος</h2></div>
-    <form class="card-body form-grid" method="post" action="{{ route('admin.pricing.periods.store') }}" style="grid-template-columns:1fr 1fr">
+    <form class="card-body form-grid" method="post" action="{{ route('admin.pricing.periods.store') }}" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">
       @csrf
       <div class="field full"><label class="lbl" for="np-name">Όνομα</label><input class="control" id="np-name" name="name" placeholder="π.χ. Υψηλή σεζόν" required></div>
       <div class="field"><label class="lbl" for="np-from">Από</label><input class="control" id="np-from" name="starts_on" type="date" required></div>

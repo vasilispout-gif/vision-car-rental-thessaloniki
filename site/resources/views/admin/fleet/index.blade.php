@@ -8,7 +8,7 @@
   <div class="card-head"><h2>Υπενθυμίσεις ({{ $due->count() }})</h2><span class="hint">ΚΤΕΟ, ασφάλειες και σέρβις που λήγουν μέσα σε {{ \App\Models\VehicleUnit::WARN_DAYS }} ημέρες ή έχουν λήξει.</span></div>
   <ul class="reminders">@foreach($due as $d)
     <li><span class="pill due-{{ $d['level'] }}">{{ $d['level'] === 'overdue' ? 'Έληξε' : ($d['days'] !== null ? ($d['days'] === 0 ? 'Σήμερα' : 'Σε '.$d['days'].' ημ.') : 'Σε '.number_format($d['km_left'], 0, ',', '.').' km') }}</span>
-      <b>{{ $d['what'] }}</b> <span class="plate">{{ $d['unit']->plate ?: '—' }}</span> <a class="btn-link" href="{{ route('admin.fleet.edit', $d['unit']->vehicle) }}#units">{{ $d['unit']->vehicle->name }}</a> <span class="muted">{{ $d['detail'] }}</span></li>
+      <b>{{ $d['what'] }}</b> <span class="plate">{{ $d['unit']->plate ?: '—' }}</span> <a class="btn-link" href="{{ route('admin.fleet.edit', $d['unit']->vehicle) }}#cars">{{ $d['unit']->vehicle->name }}</a> <span class="muted">{{ $d['detail'] }}</span></li>
   @endforeach</ul>
 </section>
 @endif

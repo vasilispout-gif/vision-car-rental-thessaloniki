@@ -71,18 +71,32 @@
 @endif
 
 <section class="card">
-  <div class="card-head"><h2>Φωτογραφίες ({{ $vehicle->photos->count() }})</h2><span class="hint">Η πρώτη είναι η κύρια φωτογραφία στο site.</span></div>
+  <div class="card-head"><h2>Φωτογραφίες ({{ $vehicle->photos->count() }})</h2><span class="hint">Με αυτή τη σειρά εμφανίζονται στο site. Η 1η είναι η κύρια. Σύρετε μια φωτογραφία ή πατήστε ← → για να αλλάξετε θέση.</span></div>
   <div class="card-body" style="display:grid;gap:1rem">
-    <div class="photos">
+    <form id="photo-order" method="post" action="{{ route('admin.fleet.photos.order', $vehicle) }}">@csrf @method('put')</form>
+    <div class="photos" id="photo-grid">
       @foreach($vehicle->photos as $p)
-        <div class="photo">@if($loop->first)<span class="main">Κύρια</span>@endif
-          <img src="{{ asset($p->path) }}" alt="" loading="lazy">
+        <div class="photo" draggable="true" data-id="{{ $p->id }}">
+          <span class="pos num">{{ $loop->iteration }}</span>
+          <input type="hidden" name="order[]" value="{{ $p->id }}" form="photo-order">
+          <img src="{{ asset($p->path) }}" alt="Φωτογραφία {{ $loop->iteration }}" loading="lazy" draggable="false">
           <div class="bar">
-            @unless($loop->first)<form method="post" action="{{ route('admin.fleet.photos.main', [$vehicle, $p]) }}">@csrf<button class="btn-link" type="submit">Κύρια</button></form>@else<span></span>@endunless
+            <span class="mv">
+              <button type="button" class="mv-btn" data-move="-1" aria-label="Μία θέση πίσω">←</button>
+              <button type="button" class="mv-btn" data-move="1" aria-label="Μία θέση μπροστά">→</button>
+              <button type="button" class="btn-link mv-first" data-move="first">1η</button>
+            </span>
             <form method="post" action="{{ route('admin.fleet.photos.destroy', [$vehicle, $p]) }}" onsubmit="return confirm('Διαγραφή φωτογραφίας;')">@csrf @method('delete')<button class="btn-link" style="color:var(--bad)" type="submit">Διαγραφή</button></form>
-          </div></div>
+          </div>
+        </div>
       @endforeach
     </div>
+    @if($vehicle->photos->count() > 1)
+    <div class="order-bar" id="order-bar" hidden>
+      <span>Η σειρά άλλαξε.</span>
+      <span class="actions"><a class="btn btn-ghost btn-sm" href="{{ route('admin.fleet.edit', $vehicle) }}">Αναίρεση</a><button class="btn btn-primary btn-sm" type="submit" form="photo-order">Αποθήκευση σειράς</button></span>
+    </div>
+    @endif
     <form class="inline" method="post" enctype="multipart/form-data" action="{{ route('admin.fleet.photos.store', $vehicle) }}">
       @csrf
       <div class="field"><label class="lbl" for="photos">Προσθήκη φωτογραφιών (JPG, PNG, WebP · έως 8 MB η καθεμία)</label><input class="control" id="photos" name="photos[]" type="file" accept="image/jpeg,image/png,image/webp" multiple required></div>
@@ -127,4 +141,30 @@
 </section>
 </div>
 @endif
+<script>
+(function(){
+  const grid = document.getElementById('photo-grid'); if(!grid) return;
+  const bar = document.getElementById('order-bar');
+  const renumber = () => { [...grid.children].forEach((el,i)=>{ el.querySelector('.pos').textContent = i+1; el.querySelector('img').alt = 'Φωτογραφία '+(i+1); el.classList.toggle('is-first', i===0); }); if(bar) bar.hidden = false; };
+  grid.addEventListener('click', e => {
+    const b = e.target.closest('[data-move]'); if(!b) return;
+    const card = b.closest('.photo'), m = b.dataset.move;
+    if(m==='first') grid.prepend(card);
+    else if(m==='-1' && card.previousElementSibling) grid.insertBefore(card, card.previousElementSibling);
+    else if(m==='1' && card.nextElementSibling) grid.insertBefore(card.nextElementSibling, card);
+    renumber(); b.focus();
+  });
+  let dragged = null;
+  grid.addEventListener('dragstart', e => { dragged = e.target.closest('.photo'); if(dragged){ dragged.classList.add('dragging'); e.dataTransfer.effectAllowed='move'; } });
+  grid.addEventListener('dragend', () => { if(dragged) dragged.classList.remove('dragging'); dragged = null; grid.querySelectorAll('.drop-before').forEach(x=>x.classList.remove('drop-before')); });
+  grid.addEventListener('dragover', e => {
+    if(!dragged) return; e.preventDefault();
+    const over = e.target.closest('.photo'); if(!over || over===dragged) return;
+    const r = over.getBoundingClientRect(); const after = (e.clientX - r.left) > r.width/2;
+    grid.insertBefore(dragged, after ? over.nextElementSibling : over); renumber();
+  });
+  grid.addEventListener('drop', e => e.preventDefault());
+  [...grid.children].forEach((el,i)=>el.classList.toggle('is-first', i===0));
+})();
+</script>
 @endsection

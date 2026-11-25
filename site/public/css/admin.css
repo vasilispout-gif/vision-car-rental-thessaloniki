@@ -235,3 +235,19 @@ td.r,th.r{text-align:right}
 details.step{border:1px solid var(--line);border-radius:var(--r-sm);padding:.7rem .8rem;background:var(--paper)}
 details.step summary{cursor:pointer;list-style-position:inside}
 details.step[open] summary{margin-bottom:.1rem}
+
+/* Photo order */
+.photo{cursor:grab}
+.photo.dragging{opacity:.4;outline:2px dashed var(--yellow)}
+.photo .pos{position:absolute;top:.4rem;left:.4rem;min-width:24px;height:24px;padding:0 .4rem;display:grid;place-items:center;border-radius:99px;background:rgba(0,0,0,.75);color:var(--ink);font-size:.78rem;font-weight:800}
+.photo.is-first .pos{background:var(--yellow);color:var(--on-yellow)}
+.photo.is-first .pos::after{content:" · Κύρια";font-weight:700}
+.photo .mv{display:flex;gap:.25rem;align-items:center}
+.mv-btn{background:var(--sunk);border:1px solid var(--line);border-radius:5px;width:26px;height:24px;cursor:pointer;line-height:1}
+.mv-btn:hover{border-color:var(--muted)}
+.photo.is-first .mv-first{display:none}
+.order-bar{position:sticky;bottom:.75rem;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;background:var(--night);border:1px solid var(--yellow);border-radius:var(--r-md);padding:.6rem .9rem;font-weight:600}
+.photo .pos{display:inline-flex;align-items:center;white-space:nowrap;place-items:unset}
+.photos{grid-template-columns:repeat(auto-fill,minmax(178px,1fr))}
+.photo .bar{gap:.5rem}
+.photo .mv{gap:.35rem}

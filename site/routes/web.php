@@ -84,6 +84,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::get('fleet/{vehicle}/edit', [VehicleController::class, 'edit'])->name('fleet.edit');
             Route::put('fleet/{vehicle}', [VehicleController::class, 'update'])->name('fleet.update');
             Route::post('fleet/{vehicle}/photos', [VehicleController::class, 'addPhotos'])->name('fleet.photos.store');
+            Route::put('fleet/{vehicle}/photos/order', [VehicleController::class, 'orderPhotos'])->name('fleet.photos.order');
             Route::post('fleet/{vehicle}/photos/{photo}/main', [VehicleController::class, 'mainPhoto'])->name('fleet.photos.main');
             Route::delete('fleet/{vehicle}/photos/{photo}', [VehicleController::class, 'deletePhoto'])->name('fleet.photos.destroy');
             Route::post('fleet/{vehicle}/units', [VehicleController::class, 'addUnit'])->name('fleet.units.store');

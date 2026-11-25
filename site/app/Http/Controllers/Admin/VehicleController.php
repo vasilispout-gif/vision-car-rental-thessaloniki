@@ -88,6 +88,19 @@ class VehicleController extends Controller
         return back()->with('status', 'Οι φωτογραφίες προστέθηκαν.');
     }
 
+    /** Save the order of the photos as arranged on the page (first = main photo on the site). */
+    public function orderPhotos(Request $request, Vehicle $vehicle)
+    {
+        $ids = $request->validate(['order' => ['required', 'array'], 'order.*' => ['integer']])['order'];
+        $own = $vehicle->photos()->pluck('id')->all();
+        abort_unless(count($ids) === count($own) && empty(array_diff($ids, $own)), 422, 'Η λίστα φωτογραφιών άλλαξε. Ανανεώστε τη σελίδα.');
+        foreach (array_values($ids) as $i => $id) {
+            VehiclePhoto::whereKey($id)->update(['sort_order' => $i]);
+        }
+
+        return back()->with('status', 'Η σειρά των φωτογραφιών αποθηκεύτηκε.');
+    }
+
     public function mainPhoto(Vehicle $vehicle, VehiclePhoto $photo)
     {
         abort_unless($photo->vehicle_id === $vehicle->id, 404);

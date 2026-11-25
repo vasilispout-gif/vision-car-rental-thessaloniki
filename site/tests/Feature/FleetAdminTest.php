@@ -98,6 +98,23 @@ class FleetAdminTest extends TestCase
         $this->get('/')->assertOk()->assertSee('"rate":100', false)->assertSee('"from":100', false)->assertSee('"seasons":[{"from"', false);
     }
 
+    public function test_photo_order_is_saved_and_used_on_site(): void
+    {
+        $v = Vehicle::where('slug', 'wrangler')->first();
+        $ids = $v->photos()->pluck('id')->all();          // 10 photos
+        $new = array_reverse($ids);
+        $this->actingAs($this->admin)->get("/admin/fleet/{$v->id}/edit")->assertOk()->assertSee('Αποθήκευση σειράς');
+        $this->actingAs($this->admin)->put("/admin/fleet/{$v->id}/photos/order", ['order' => $new])->assertSessionHasNoErrors();
+        $this->assertSame($new, $v->photos()->pluck('id')->all());
+        $first = $v->photos()->first()->path;
+        $this->get('/')->assertSee('"imgs":["'.asset($first), false);
+
+        // A list that does not match the vehicle's photos is refused
+        $this->actingAs($this->admin)->put("/admin/fleet/{$v->id}/photos/order", ['order' => array_slice($new, 1)])->assertStatus(422);
+        $other = Vehicle::where('slug', 'panda')->first()->photos()->value('id');
+        $this->actingAs($this->admin)->put("/admin/fleet/{$v->id}/photos/order", ['order' => [...array_slice($new, 1), $other]])->assertStatus(422);
+    }
+
     public function test_staff_cannot_open_price_list(): void
     {
         $staff = User::create(['name' => 'S', 'email' => 's@v.local', 'password' => 'x', 'role' => 'staff', 'is_active' => true]);

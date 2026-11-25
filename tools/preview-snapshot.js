@@ -13,13 +13,14 @@ function norm(u){ // returns canonical path+query or null if not crawlable
   if(/\/(logout|export)/.test(p)) return null;
   if(/\/(css|js|images|video)\//.test(p)) return null;
   const q=x.searchParams, keep=new URLSearchParams();
-  const allow={ '/admin':['status','when','page'], '/admin/customers':['page'], '/admin/calendar':['days'], '/admin/schedule':['date'], '/admin/pricing':['year'], '/admin/stats':['period'] };
+  const allow={ '/admin':['status','when','page'], '/admin/bookings':['status','when','page'], '/admin/customers':['page'], '/admin/calendar':['days'], '/admin/schedule':['date'], '/admin/pricing':['year'], '/admin/stats':['period'] };
   for(const k of (allow[p]||[])) if(q.get(k)) keep.set(k,q.get(k));
   if(p==='/admin/schedule' && keep.get('date') && keep.get('date')!==tomorrow) return null;
   if(p==='/admin/calendar' && q.get('start')) return null;
   if(p==='/admin/pricing' && keep.get('year') && ![nextYear,String(new Date().getFullYear())].includes(keep.get('year'))) return null;
   if(p==='/admin/stats' && keep.get('period')==='custom') return null;
-  if(p==='/admin' && keep.get('page') && Number(keep.get('page'))>8) return null;
+  if((p==='/admin'||p==='/admin/bookings') && keep.get('page') && Number(keep.get('page'))>4) return null;
+  if(/\/contract\.pdf$/.test(p)) return null;
   if(p==='/admin/bookings/create') return p;
   const s=keep.toString(); return p+(s?'?'+s:'');
 }
@@ -28,11 +29,11 @@ function fileOf(key){ if(key==='/') return 'site.html'; return key.replace(/^\//
   const b=await chromium.launch(); const ctx=await b.newContext(); const p=await ctx.newPage();
   await p.goto(B+'/admin/login'); const loginHtml=await p.content();
   await p.fill('#email','admin@vision.local'); await p.fill('#password',process.env.ADMIN_PASSWORD||''); await p.click('button[type=submit]'); await p.waitForLoadState();
-  const start=['/', '/oroi', '/aporrito', '/admin', '/admin/schedule', '/admin/schedule?date='+tomorrow, '/admin/calendar', '/admin/customers', '/admin/fleet', '/admin/pricing?year='+nextYear, '/admin/stats', '/admin/settings', '/admin/users', '/admin/account', '/admin/bookings/create'];
+  const start=['/', '/oroi', '/aporrito', '/admin', '/admin/bookings', '/admin/bookings/1/contract', '/admin/schedule', '/admin/schedule?date='+tomorrow, '/admin/calendar', '/admin/customers', '/admin/fleet', '/admin/pricing?year='+nextYear, '/admin/stats', '/admin/settings', '/admin/users', '/admin/account', '/admin/bookings/create'];
   const seen=new Map(); const queue=start.map(norm); const pages={}; const counts={};
   while(queue.length && seen.size<600){
     const key=queue.shift(); if(!key||seen.has(key)) continue;
-    const caps=[[/^\/admin\/bookings\/\d+$/,90],[/^\/admin\/customers\/\d+$/,50],[/^\/admin\/bookings\/\d+\/edit$/,10],[/^\/admin\?/,9],[/^\/admin\/customers\?page/,2]];
+    const caps=[[/^\/admin\/bookings\/\d+$/,90],[/^\/admin\/customers\/\d+$/,50],[/^\/admin\/bookings\/\d+\/edit$/,10],[/^\/admin\?/,9],[/^\/admin\/bookings\?/,9],[/^\/admin\/bookings\/\d+\/contract$/,12],[/^\/admin\/customers\?page/,2]];
     const cap=caps.find(c=>c[0].test(key)); if(cap){ cap.n=(counts[cap[0]]=(counts[cap[0]]||0)+1); if(counts[cap[0]]>cap[1]) continue; }
     seen.set(key,fileOf(key));
     const r=await ctx.request.get(B+key); if(r.status()!==200){ seen.delete(key); continue; }

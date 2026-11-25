@@ -12,6 +12,7 @@
 </head>
 <body>
 @php($newCount = \App\Models\Booking::where('status', 'new')->count())
+@php($dueCount = auth()->user()->isAdmin() ? \App\Models\VehicleUnit::allDue()->count() : 0)
 <div class="admin">
   <aside class="side">
     <a href="{{ route('admin.bookings.index') }}"><img class="logo" src="{{ asset('images/logo.png') }}" alt="Vision"></a>
@@ -30,8 +31,9 @@
         <svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5A6.5 6.5 0 0 1 21.5 20"/></svg>Πελατολόγιο
       </a>
       @can('admin')
-      <a href="{{ route('admin.fleet.index') }}" class="{{ request()->routeIs('admin.fleet.*') ? 'on' : '' }}">
+      <a href="{{ route('admin.fleet.index') }}" class="{{ request()->routeIs('admin.fleet.*', 'admin.pricing.*') ? 'on' : '' }}">
         <svg class="icon" viewBox="0 0 24 24"><path d="M5 16l1.5-5A2 2 0 0 1 8.4 9.5h7.2a2 2 0 0 1 1.9 1.5L19 16"/><path d="M3 16h18v3H3z"/></svg>Στόλος &amp; τιμές
+        @if($dueCount)<span class="count" title="Υπενθυμίσεις ΚΤΕΟ / ασφάλειας / σέρβις" style="background:var(--warn)">{{ $dueCount }}</span>@endif
       </a>
       <a href="{{ route('admin.settings.index') }}" class="{{ request()->routeIs('admin.settings.*') ? 'on' : '' }}">
         <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ρυθμίσεις

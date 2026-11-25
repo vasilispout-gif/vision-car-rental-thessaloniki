@@ -19,7 +19,7 @@ class VehicleController extends Controller
 
     public function index()
     {
-        $vehicles = Vehicle::with(['photos', 'categories'])->withCount(['bookings' => fn ($b) => $b->where('status', '!=', 'cancelled')])
+        $vehicles = Vehicle::with(['photos', 'categories', 'unitsList'])->withCount(['bookings' => fn ($b) => $b->where('status', '!=', 'cancelled')])
             ->orderBy('sort_order')->get();
 
         return view('admin.fleet.index', compact('vehicles'));
@@ -60,7 +60,7 @@ class VehicleController extends Controller
 
     public function edit(Vehicle $vehicle)
     {
-        $vehicle->load(['photos', 'categories', 'seasonalRates' => fn ($r) => $r->orderBy('starts_on'), 'blocks' => fn ($b) => $b->where('ends_at', '>=', now())->orderBy('starts_at')]);
+        $vehicle->load(['photos', 'categories', 'unitsList', 'seasonalRates' => fn ($r) => $r->orderBy('starts_on'), 'blocks' => fn ($b) => $b->where('ends_at', '>=', now())->orderBy('starts_at')]);
 
         return view('admin.fleet.edit', ['vehicle' => $vehicle, 'categories' => Category::orderBy('sort_order')->get()]);
     }
@@ -186,5 +186,51 @@ class VehicleController extends Controller
         }
 
         return $slug;
+    }
+
+    // ---- Physical units: plate, mileage, documents ----
+
+    public function addUnit(Request $request, Vehicle $vehicle)
+    {
+        $vehicle->unitsList()->create($this->unitData($request));
+
+        return back()->with('status', 'Το αυτοκίνητο προστέθηκε.')->withFragment('units');
+    }
+
+    public function updateUnit(Request $request, Vehicle $vehicle, \App\Models\VehicleUnit $unit)
+    {
+        abort_unless($unit->vehicle_id === $vehicle->id, 404);
+        $unit->update($this->unitData($request));
+
+        return back()->with('status', 'Τα στοιχεία του '.$unit->label().' αποθηκεύτηκαν.')->withFragment('units');
+    }
+
+    public function deleteUnit(Vehicle $vehicle, \App\Models\VehicleUnit $unit)
+    {
+        abort_unless($unit->vehicle_id === $vehicle->id, 404);
+        $unit->delete();
+
+        return back()->with('status', 'Το αυτοκίνητο αφαιρέθηκε.')->withFragment('units');
+    }
+
+    private function unitData(Request $request): array
+    {
+        $data = $request->validate([
+            'plate' => ['nullable', 'string', 'max:15'],
+            'year' => ['nullable', 'integer', 'min:1980', 'max:'.(date('Y') + 1)],
+            'color' => ['nullable', 'string', 'max:40'],
+            'vin' => ['nullable', 'string', 'max:30'],
+            'mileage' => ['nullable', 'integer', 'min:0', 'max:2000000'],
+            'kteo_until' => ['nullable', 'date'],
+            'insurance_until' => ['nullable', 'date'],
+            'insurance_company' => ['nullable', 'string', 'max:80'],
+            'service_due_on' => ['nullable', 'date'],
+            'service_due_km' => ['nullable', 'integer', 'min:0', 'max:2000000'],
+            'notes' => ['nullable', 'string', 'max:2000'],
+        ]);
+        $data['plate'] = isset($data['plate']) ? mb_strtoupper(trim($data['plate'])) : null;
+        $data['is_active'] = $request->boolean('is_active', true);
+
+        return $data;
     }
 }

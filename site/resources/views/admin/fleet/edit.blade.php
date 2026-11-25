@@ -14,7 +14,7 @@
     <div class="field"><label class="lbl" for="label_el">Ετικέτα (ελληνικά)</label><input class="control" id="label_el" name="label_el" value="{{ old('label_el', $vehicle->label_el) }}" placeholder="π.χ. Compact SUV"></div>
     <div class="field"><label class="lbl" for="label_en">Ετικέτα (αγγλικά)</label><input class="control" id="label_en" name="label_en" value="{{ old('label_en', $vehicle->label_en) }}"></div>
     <div class="field"><label class="lbl" for="daily_rate">Τιμή / ημέρα (€)</label><input class="control num" id="daily_rate" name="daily_rate" type="number" step="0.01" min="1" value="{{ old('daily_rate', $vehicle->daily_rate) }}" placeholder="κενό = κατόπιν αιτήματος"></div>
-    <div class="field"><label class="lbl" for="units">Τεμάχια στον στόλο</label><input class="control num" id="units" name="units" type="number" min="1" value="{{ old('units', $vehicle->units ?? 1) }}" required></div>
+    <div class="field"><label class="lbl" for="units">Τεμάχια στον στόλο</label><input class="control num" id="units" name="units" type="number" min="1" value="{{ old('units', $vehicle->units ?? 1) }}" required @if($vehicle->exists && $vehicle->unitsList->isNotEmpty()) readonly title="Μετράει αυτόματα τα ενεργά αυτοκίνητα παρακάτω" @endif></div>
     <div class="field"><label class="lbl" for="seats">Θέσεις</label><input class="control num" id="seats" name="seats" type="number" min="1" value="{{ old('seats', $vehicle->seats) }}" required></div>
     <div class="field"><label class="lbl" for="doors">Πόρτες</label><input class="control num" id="doors" name="doors" type="number" min="1" value="{{ old('doors', $vehicle->doors) }}"></div>
     <div class="field"><label class="lbl" for="bags">Βαλίτσες</label><input class="control num" id="bags" name="bags" type="number" min="0" value="{{ old('bags', $vehicle->bags) }}"></div>
@@ -34,6 +34,42 @@
 </form>
 
 @if($vehicle->exists)
+
+@if($vehicle->exists)
+<section class="card" id="units">
+  <div class="card-head"><h2>Αυτοκίνητα ({{ $vehicle->unitsList->count() }})</h2><span class="hint">Πινακίδα, χιλιόμετρα, ΚΤΕΟ, ασφάλεια και σέρβις για κάθε αυτοκίνητο αυτού του μοντέλου. Ειδοποίηση {{ \App\Models\VehicleUnit::WARN_DAYS }} ημέρες πριν λήξουν.</span></div>
+  <div class="card-body" style="display:grid;gap:1rem">
+    @foreach($vehicle->unitsList as $u)
+      @php($due = $u->dueItems())
+      <div class="unit">
+        <div class="unit-head">
+          <b class="plate">{{ $u->plate ?: '— — —' }}</b>
+          <span class="muted">{{ collect([$u->year, $u->color])->filter()->implode(' · ') }}@if($u->mileage !== null) · {{ number_format($u->mileage, 0, ',', '.') }} km @endif</span>
+          @unless($u->is_active)<span class="pill st-no">Εκτός στόλου</span>@endunless
+          @foreach($due as $d)<span class="pill due-{{ $d['level'] }}">{{ $d['what'] }} {{ $d['level'] === 'overdue' ? 'έληξε' : ($d['days'] !== null ? 'σε '.$d['days'].' ημ.' : 'σε '.number_format($d['km_left'], 0, ',', '.').' km') }}</span>@endforeach
+        </div>
+        <form class="form-grid unit-form" method="post" action="{{ route('admin.fleet.units.update', [$vehicle, $u]) }}" id="unit-{{ $u->id }}">
+          @csrf @method('put')
+          @include('admin.fleet._unit_fields', ['u' => $u])
+        </form>
+        <div class="actions" style="margin-top:.6rem">
+          <button class="btn btn-ghost btn-sm" type="submit" form="unit-{{ $u->id }}">Αποθήκευση</button>
+          <form method="post" action="{{ route('admin.fleet.units.destroy', [$vehicle, $u]) }}" onsubmit="return confirm('Αφαίρεση του {{ $u->label() }};')">@csrf @method('delete')<button class="btn btn-danger btn-sm" type="submit">Αφαίρεση</button></form>
+        </div>
+      </div>
+    @endforeach
+    <details class="unit" @if($vehicle->unitsList->isEmpty()) open @endif>
+      <summary class="btn-link" style="cursor:pointer">+ Προσθήκη αυτοκινήτου</summary>
+      <form class="form-grid unit-form" method="post" action="{{ route('admin.fleet.units.store', $vehicle) }}" style="margin-top:.8rem">
+        @csrf
+        @include('admin.fleet._unit_fields', ['u' => new \App\Models\VehicleUnit(['is_active' => true])])
+        <div class="full"><button class="btn btn-primary btn-sm" type="submit">Προσθήκη</button></div>
+      </form>
+    </details>
+  </div>
+</section>
+@endif
+
 <section class="card">
   <div class="card-head"><h2>Φωτογραφίες ({{ $vehicle->photos->count() }})</h2><span class="hint">Η πρώτη είναι η κύρια φωτογραφία στο site.</span></div>
   <div class="card-body" style="display:grid;gap:1rem">
@@ -57,7 +93,7 @@
 
 <div class="split" style="grid-template-columns:1fr 1fr">
 <section class="card">
-  <div class="card-head"><h2>Τιμές σεζόν</h2><span class="hint">Υπερισχύουν της βασικής τιμής στις ημερομηνίες τους.</span></div>
+  <div class="card-head"><h2>Τιμές σεζόν</h2><span class="hint">Υπερισχύουν της βασικής τιμής στις ημερομηνίες τους. Για όλο τον στόλο μαζί: <a class="btn-link" href="{{ route('admin.pricing.index') }}">Τιμοκατάλογος</a>.</span></div>
   <div class="card-body" style="display:grid;gap:1rem">
     @forelse($vehicle->seasonalRates as $r)
       <div class="inline" style="justify-content:space-between"><span><b>{{ $r->name ?: 'Σεζόν' }}</b> · {{ $r->starts_on->format('d/m/Y') }} – {{ $r->ends_on->format('d/m/Y') }} · <b class="num">{{ number_format($r->daily_rate, 2, ',', '.') }} €</b>/ημέρα</span>

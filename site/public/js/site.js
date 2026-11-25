@@ -11,7 +11,8 @@ const CARS = V.vehicles;
 const EXTRAS = V.extras;
 /* Daily rate for a date: a seasonal rate wins over the base rate; null = on request */
 function rateFor(c, d){
-  const day = iso(d); const s = (c.seasons||[]).find(x=>x.from<=day && x.to>=day);
+  const day = iso(d); const len = x => (Date.parse(x.to) - Date.parse(x.from));
+  const s = (c.seasons||[]).filter(x=>x.from<=day && x.to>=day).sort((a,b)=>len(a)-len(b) || (a.from<b.from?1:-1))[0];
   return s ? s.rate : c.rate;
 }
 const curRate = c => rateFor(c, trip().pick);

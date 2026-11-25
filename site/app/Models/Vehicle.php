@@ -38,6 +38,12 @@ class Vehicle extends Model
         return $this->hasMany(VehicleBlock::class);
     }
 
+    /** The physical cars of this model (plates, documents). */
+    public function unitsList(): HasMany
+    {
+        return $this->hasMany(VehicleUnit::class)->orderBy('id');
+    }
+
     public function bookings(): HasMany
     {
         return $this->hasMany(Booking::class);
@@ -52,9 +58,12 @@ class Vehicle extends Model
     public function rateOn(\DateTimeInterface $date): ?float
     {
         // Compare calendar days, so the last day of a season still counts.
+        // When periods overlap, the shortest one wins (e.g. "15 Αυγούστου" inside "Υψηλή σεζόν").
         $day = $date->format('Y-m-d');
         $season = $this->seasonalRates
-            ->first(fn ($r) => $r->starts_on->toDateString() <= $day && $r->ends_on->toDateString() >= $day);
+            ->filter(fn ($r) => $r->starts_on->toDateString() <= $day && $r->ends_on->toDateString() >= $day)
+            ->sortBy(fn ($r) => [$r->starts_on->diffInDays($r->ends_on), -$r->starts_on->timestamp])
+            ->first();
 
         $rate = $season?->daily_rate ?? $this->daily_rate;
 

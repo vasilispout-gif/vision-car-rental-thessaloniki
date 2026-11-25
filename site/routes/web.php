@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\BookingController;
 use App\Http\Controllers\Admin\BookingFormController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\PlanningController;
+use App\Http\Controllers\Admin\PricingController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\VehicleController;
@@ -66,6 +67,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Admin only
         Route::middleware('can:admin')->group(function () {
             Route::get('fleet', [VehicleController::class, 'index'])->name('fleet.index');
+            Route::get('pricing', [PricingController::class, 'index'])->name('pricing.index');
+            Route::put('pricing', [PricingController::class, 'save'])->name('pricing.save');
+            Route::post('pricing/periods', [PricingController::class, 'storePeriod'])->name('pricing.periods.store');
+            Route::put('pricing/periods/{period}', [PricingController::class, 'updatePeriod'])->name('pricing.periods.update');
+            Route::delete('pricing/periods/{period}', [PricingController::class, 'deletePeriod'])->name('pricing.periods.destroy');
             Route::post('fleet/quick', [VehicleController::class, 'quick'])->name('fleet.quick');
             Route::get('fleet/create', [VehicleController::class, 'create'])->name('fleet.create');
             Route::post('fleet', [VehicleController::class, 'store'])->name('fleet.store');
@@ -74,6 +80,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::post('fleet/{vehicle}/photos', [VehicleController::class, 'addPhotos'])->name('fleet.photos.store');
             Route::post('fleet/{vehicle}/photos/{photo}/main', [VehicleController::class, 'mainPhoto'])->name('fleet.photos.main');
             Route::delete('fleet/{vehicle}/photos/{photo}', [VehicleController::class, 'deletePhoto'])->name('fleet.photos.destroy');
+            Route::post('fleet/{vehicle}/units', [VehicleController::class, 'addUnit'])->name('fleet.units.store');
+            Route::put('fleet/{vehicle}/units/{unit}', [VehicleController::class, 'updateUnit'])->name('fleet.units.update');
+            Route::delete('fleet/{vehicle}/units/{unit}', [VehicleController::class, 'deleteUnit'])->name('fleet.units.destroy');
             Route::post('fleet/{vehicle}/rates', [VehicleController::class, 'addRate'])->name('fleet.rates.store');
             Route::delete('fleet/{vehicle}/rates/{rate}', [VehicleController::class, 'deleteRate'])->name('fleet.rates.destroy');
             Route::post('fleet/{vehicle}/blocks', [VehicleController::class, 'addBlock'])->name('fleet.blocks.store');

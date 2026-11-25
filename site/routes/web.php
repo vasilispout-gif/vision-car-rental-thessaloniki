@@ -41,7 +41,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('logout', [AuthController::class, 'logout'])->name('logout');
 
         // Bookings (admin + staff)
-        Route::get('/', [BookingController::class, 'index'])->name('bookings.index');
+        Route::get('/', [BookingController::class, 'prebookings'])->name('prebookings.index');
+        Route::get('bookings', [BookingController::class, 'index'])->name('bookings.index');
         Route::get('bookings/create', [BookingFormController::class, 'create'])->name('bookings.create');
         Route::post('bookings', [BookingFormController::class, 'store'])->name('bookings.store');
         Route::get('bookings/{booking}/edit', [BookingFormController::class, 'edit'])->name('bookings.edit');
@@ -50,6 +51,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::patch('bookings/{booking}/amount', [BookingController::class, 'amount'])->name('bookings.amount');
         Route::post('bookings/{booking}/status', [BookingController::class, 'status'])->name('bookings.status');
         Route::post('bookings/{booking}/note', [BookingController::class, 'note'])->name('bookings.note');
+        Route::post('bookings/{booking}/deposit-request', [BookingController::class, 'requestDeposit'])->name('bookings.deposit');
+        Route::post('bookings/{booking}/payments', [BookingController::class, 'addPayment'])->name('bookings.payments.store');
+        Route::get('bookings/{booking}/contract', [BookingController::class, 'contract'])->name('bookings.contract');
+        Route::get('bookings/{booking}/contract.pdf', [BookingController::class, 'contractPdf'])->name('bookings.contract.pdf');
+        Route::post('bookings/{booking}/contract/send', [BookingController::class, 'sendContract'])->name('bookings.contract.send');
 
         // Planning (admin + staff)
         Route::get('calendar', [PlanningController::class, 'calendar'])->name('calendar');

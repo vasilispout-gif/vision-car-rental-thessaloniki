@@ -52,6 +52,12 @@ class CustomerController extends Controller
             'phone_prefix' => ['nullable', 'string', 'max:6'],
             'phone' => ['nullable', 'string', 'max:30'],
             'country' => ['nullable', 'string', 'max:80'],
+            'date_of_birth' => ['nullable', 'date', 'before:today'],
+            'id_number' => ['nullable', 'string', 'max:40'],
+            'licence_number' => ['nullable', 'string', 'max:40'],
+            'licence_country' => ['nullable', 'string', 'max:60'],
+            'licence_expires_on' => ['nullable', 'date'],
+            'address' => ['nullable', 'string', 'max:255'],
             'notes' => ['nullable', 'string', 'max:2000'],
         ], ['email.unique' => 'Υπάρχει ήδη άλλος πελάτης με αυτό το email.']);
         $data['email'] = isset($data['email']) ? mb_strtolower(trim($data['email'])) : null;

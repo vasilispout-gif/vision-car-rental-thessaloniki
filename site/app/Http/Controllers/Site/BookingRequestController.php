@@ -155,7 +155,7 @@ class BookingRequestController extends Controller
                         'line_total' => $extra->totalFor($quote['days'], $qty),
                     ]);
                 }
-                $booking->log('created', 'Νέα κράτηση από το site');
+                $booking->log('created', 'Νέα προκράτηση από το site');
 
                 return $booking;
             });

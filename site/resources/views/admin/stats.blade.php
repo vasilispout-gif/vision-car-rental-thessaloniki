@@ -31,7 +31,7 @@
   @php($d = $delta($kpis['revenue'], $kpis['revenue_prev']))
   <div class="kpi"><small>Έσοδα</small><b class="num">{{ $eur($kpis['revenue']) }}</b>
     <span class="kpi-delta {{ $d === null ? '' : ($d >= 0 ? 'up' : 'down') }}">{{ $d === null ? 'χωρίς σύγκριση με πέρσι' : ($d >= 0 ? '▲ +' : '▼ ').$d.'% από πέρσι' }}</span></div>
-  <div class="kpi"><small>Σε αναμονή πληρωμής</small><b class="num">{{ $eur($kpis['pending']) }}</b><span class="kpi-delta">έχει σταλεί link</span></div>
+  <div class="kpi"><small>Αναμονή προκαταβολής</small><b class="num">{{ $eur($kpis['pending']) }}</b><span class="kpi-delta">αξία προκρατήσεων με αίτημα</span></div>
   @php($d2 = $delta($kpis['bookings'], $kpis['bookings_prev']))
   <div class="kpi"><small>Κρατήσεις</small><b class="num">{{ $kpis['bookings'] }}</b>
     <span class="kpi-delta {{ $d2 === null ? '' : ($d2 >= 0 ? 'up' : 'down') }}">{{ $d2 === null ? $kpis['cancelled'].' ακυρώσεις' : ($d2 >= 0 ? '▲ +' : '▼ ').$d2.'% · '.$kpis['cancelled'].' ακυρώσεις' }}</span></div>

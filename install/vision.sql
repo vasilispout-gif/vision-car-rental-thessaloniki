@@ -108,10 +108,13 @@ CREATE TABLE `bookings` (
   `status` varchar(20) NOT NULL DEFAULT 'new',
   `estimated_total` decimal(10,2) DEFAULT NULL,
   `amount` decimal(10,2) DEFAULT NULL,
+  `deposit_amount` decimal(10,2) DEFAULT NULL,
+  `deposit_requested_at` timestamp NULL DEFAULT NULL,
   `currency` char(3) NOT NULL DEFAULT 'EUR',
   `locale` varchar(5) NOT NULL DEFAULT 'el',
   `source` varchar(20) NOT NULL DEFAULT 'website',
   `confirmed_at` timestamp NULL DEFAULT NULL,
+  `contract_sent_at` timestamp NULL DEFAULT NULL,
   `cancelled_at` timestamp NULL DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
@@ -213,13 +216,13 @@ CREATE TABLE `categories` (
 LOCK TABLES `categories` WRITE;
 /*!40000 ALTER TABLE `categories` DISABLE KEYS */;
 INSERT INTO `categories` VALUES
-(1,'car','Αυτοκίνητα','Cars',0,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(2,'atv','ATV & Buggy','ATV & Buggy',1,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(3,'moto','Scooter','Scooters',2,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(4,'suv','SUV & 4x4','SUV & 4x4',3,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(5,'cabrio','Cabrio','Convertibles',4,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(6,'small','Μικρά','Small cars',5,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(7,'van','VIP Van','VIP vans',6,'2026-11-25 09:56:33','2026-11-25 09:56:33');
+(1,'car','Αυτοκίνητα','Cars',0,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(2,'atv','ATV & Buggy','ATV & Buggy',1,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(3,'moto','Scooter','Scooters',2,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(4,'suv','SUV & 4x4','SUV & 4x4',3,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(5,'cabrio','Cabrio','Convertibles',4,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(6,'small','Μικρά','Small cars',5,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(7,'van','VIP Van','VIP vans',6,'2026-11-25 10:22:41','2026-11-25 10:22:41');
 /*!40000 ALTER TABLE `categories` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -302,6 +305,12 @@ CREATE TABLE `customers` (
   `phone_prefix` varchar(8) DEFAULT NULL,
   `phone` varchar(30) DEFAULT NULL,
   `country` varchar(80) DEFAULT NULL,
+  `date_of_birth` date DEFAULT NULL,
+  `address` varchar(255) DEFAULT NULL,
+  `id_number` varchar(40) DEFAULT NULL,
+  `licence_number` varchar(40) DEFAULT NULL,
+  `licence_country` varchar(60) DEFAULT NULL,
+  `licence_expires_on` date DEFAULT NULL,
   `locale` varchar(5) NOT NULL DEFAULT 'el',
   `marketing_consent` tinyint(1) NOT NULL DEFAULT 0,
   `marketing_consent_at` timestamp NULL DEFAULT NULL,
@@ -357,11 +366,11 @@ CREATE TABLE `extras` (
 LOCK TABLES `extras` WRITE;
 /*!40000 ALTER TABLE `extras` DISABLE KEYS */;
 INSERT INTO `extras` VALUES
-(1,'helmet','Κράνος συνοδηγού','Passenger helmet','Δεύτερο κράνος στο σωστό μέγεθος',NULL,'free',NULL,NULL,1,'[\"atv\",\"moto\"]',1,0,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(2,'chauffeur','Οδηγός (σοφέρ)','Chauffeur','Επαγγελματίας οδηγός για transfer ή για όλη την ενοικίαση',NULL,'on_request',NULL,NULL,1,'[\"car\"]',1,1,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(3,'driver','Επιπλέον οδηγός','Additional driver','Δεύτερος ασφαλισμένος οδηγός',NULL,'per_day',10.00,100.00,2,'[\"car\",\"atv\"]',1,2,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(4,'seat','Παιδικό κάθισμα','Child seat','Για παιδιά 0–4 ετών',NULL,'per_day',8.00,60.00,3,'[\"car\"]',1,3,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(5,'booster','Κάθισμα booster','Booster seat','Για παιδιά 4–12 ετών',NULL,'per_day',6.00,45.00,3,'[\"car\"]',1,4,'2026-11-25 09:56:33','2026-11-25 09:56:33');
+(1,'helmet','Κράνος συνοδηγού','Passenger helmet','Δεύτερο κράνος στο σωστό μέγεθος',NULL,'free',NULL,NULL,1,'[\"atv\",\"moto\"]',1,0,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(2,'chauffeur','Οδηγός (σοφέρ)','Chauffeur','Επαγγελματίας οδηγός για transfer ή για όλη την ενοικίαση',NULL,'on_request',NULL,NULL,1,'[\"car\"]',1,1,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(3,'driver','Επιπλέον οδηγός','Additional driver','Δεύτερος ασφαλισμένος οδηγός',NULL,'per_day',10.00,100.00,2,'[\"car\",\"atv\"]',1,2,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(4,'seat','Παιδικό κάθισμα','Child seat','Για παιδιά 0–4 ετών',NULL,'per_day',8.00,60.00,3,'[\"car\"]',1,3,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(5,'booster','Κάθισμα booster','Booster seat','Για παιδιά 4–12 ετών',NULL,'per_day',6.00,45.00,3,'[\"car\"]',1,4,'2026-11-25 10:22:41','2026-11-25 10:22:41');
 /*!40000 ALTER TABLE `extras` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -490,10 +499,10 @@ CREATE TABLE `locations` (
 LOCK TABLES `locations` WRITE;
 /*!40000 ALTER TABLE `locations` DISABLE KEYS */;
 INSERT INTO `locations` VALUES
-(1,'office','Κατάστημα Vision Ορνός','Vision store, Ornos','Ορνός','Vision store, Ornos','Παραλαβή από το κατάστημά μας στον Ορνό.',NULL,0,0.00,37.4251000,25.3189000,1,0,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(2,'airport','Αεροδρόμιο Μυκόνου','Mykonos Airport','Αεροδρόμιο','Mykonos Airport','Σας περιμένουμε στις αφίξεις. Μας δίνετε τον αριθμό πτήσης.',NULL,0,0.00,37.4351000,25.3481000,1,1,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(3,'newport','Νέο λιμάνι Μυκόνου','Mykonos New Port','Νέο λιμάνι','Mykonos New Port','Παράδοση στην έξοδο του πλοίου ή του κρουαζιερόπλοιου.',NULL,0,0.00,37.4614000,25.3279000,1,2,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(4,'custom','Η τοποθεσία σας','Your location','Η τοποθεσία σας','Your location','Ξενοδοχείο, βίλα, παραλία ή οποιαδήποτε διεύθυνση στη Μύκονο.',NULL,1,0.00,NULL,NULL,1,3,'2026-11-25 09:56:33','2026-11-25 09:56:33');
+(1,'office','Κατάστημα Vision Ορνός','Vision store, Ornos','Ορνός','Vision store, Ornos','Παραλαβή από το κατάστημά μας στον Ορνό.',NULL,0,0.00,37.4251000,25.3189000,1,0,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(2,'airport','Αεροδρόμιο Μυκόνου','Mykonos Airport','Αεροδρόμιο','Mykonos Airport','Σας περιμένουμε στις αφίξεις. Μας δίνετε τον αριθμό πτήσης.',NULL,0,0.00,37.4351000,25.3481000,1,1,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(3,'newport','Νέο λιμάνι Μυκόνου','Mykonos New Port','Νέο λιμάνι','Mykonos New Port','Παράδοση στην έξοδο του πλοίου ή του κρουαζιερόπλοιου.',NULL,0,0.00,37.4614000,25.3279000,1,2,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(4,'custom','Η τοποθεσία σας','Your location','Η τοποθεσία σας','Your location','Ξενοδοχείο, βίλα, παραλία ή οποιαδήποτε διεύθυνση στη Μύκονο.',NULL,1,0.00,NULL,NULL,1,3,'2026-11-25 10:22:41','2026-11-25 10:22:41');
 /*!40000 ALTER TABLE `locations` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -509,7 +518,7 @@ CREATE TABLE `migrations` (
   `migration` varchar(255) NOT NULL,
   `batch` int(11) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -526,7 +535,8 @@ INSERT INTO `migrations` VALUES
 (5,'2026_11_25_000002_create_fleet_tables',1),
 (6,'2026_11_25_000003_create_booking_tables',1),
 (7,'2026_11_26_000001_create_vehicle_units_table',1),
-(8,'2026_11_26_000002_create_rate_periods_table',1);
+(8,'2026_11_26_000002_create_rate_periods_table',1),
+(9,'2026_11_27_000001_add_prebooking_fields',1);
 /*!40000 ALTER TABLE `migrations` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -565,6 +575,8 @@ CREATE TABLE `payments` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `booking_id` bigint(20) unsigned NOT NULL,
   `provider` varchar(20) NOT NULL DEFAULT 'viva',
+  `kind` varchar(10) NOT NULL DEFAULT 'deposit',
+  `method` varchar(20) DEFAULT NULL,
   `order_code` varchar(40) DEFAULT NULL,
   `transaction_id` varchar(60) DEFAULT NULL,
   `amount` decimal(10,2) NOT NULL,
@@ -574,6 +586,7 @@ CREATE TABLE `payments` (
   `sent_at` timestamp NULL DEFAULT NULL,
   `paid_at` timestamp NULL DEFAULT NULL,
   `payload` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`payload`)),
+  `note` varchar(190) DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
@@ -705,15 +718,16 @@ CREATE TABLE `settings` (
 LOCK TABLES `settings` WRITE;
 /*!40000 ALTER TABLE `settings` DISABLE KEYS */;
 INSERT INTO `settings` VALUES
-('address','Ορνός, Μύκονος','2026-11-25 09:56:33','2026-11-25 09:56:33'),
-('booking_prefix','VSN','2026-11-25 09:56:33','2026-11-25 09:56:33'),
-('business_name','Vision Car Rentals · ATVs · Transfers','2026-11-25 09:56:33','2026-11-25 09:56:33'),
-('email','visionmykonos@gmail.com','2026-11-25 09:56:33','2026-11-25 09:56:33'),
-('facebook','https://web.facebook.com/visionrentacars/','2026-11-25 09:56:33','2026-11-25 09:56:33'),
-('instagram','https://www.instagram.com/vision_car_rental/','2026-11-25 09:56:33','2026-11-25 09:56:33'),
-('notify_email','visionmykonos@gmail.com','2026-11-25 09:56:33','2026-11-25 09:56:33'),
-('phone','+30 698 297 2504','2026-11-25 09:56:33','2026-11-25 09:56:33'),
-('whatsapp','306982972504','2026-11-25 09:56:33','2026-11-25 09:56:33');
+('address','Ορνός, Μύκονος','2026-11-25 10:22:41','2026-11-25 10:22:41'),
+('booking_prefix','VSN','2026-11-25 10:22:41','2026-11-25 10:22:41'),
+('business_name','Vision Car Rentals · ATVs · Transfers','2026-11-25 10:22:41','2026-11-25 10:22:41'),
+('deposit_percent','30','2026-11-25 10:22:41','2026-11-25 10:22:41'),
+('email','visionmykonos@gmail.com','2026-11-25 10:22:41','2026-11-25 10:22:41'),
+('facebook','https://web.facebook.com/visionrentacars/','2026-11-25 10:22:41','2026-11-25 10:22:41'),
+('instagram','https://www.instagram.com/vision_car_rental/','2026-11-25 10:22:41','2026-11-25 10:22:41'),
+('notify_email','visionmykonos@gmail.com','2026-11-25 10:22:41','2026-11-25 10:22:41'),
+('phone','+30 698 297 2504','2026-11-25 10:22:41','2026-11-25 10:22:41'),
+('whatsapp','306982972504','2026-11-25 10:22:41','2026-11-25 10:22:41');
 /*!40000 ALTER TABLE `settings` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -748,7 +762,7 @@ CREATE TABLE `users` (
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
 INSERT INTO `users` VALUES
-(1,'Vision Admin','admin@vision.local',NULL,'$2y$12$uPUjBfHgGxyoHJG3iYpRpe0/n.j05trScxJzTXSS2J9VgP/2di2ja','admin',1,NULL,NULL,'2026-11-25 09:56:33','2026-11-25 09:56:33');
+(1,'Vision Admin','admin@vision.local',NULL,'$2y$12$0xu6ErWGnrYZAxcWcLHxPunXJVuAT/M0g.AezjZx0Id35Iu3i5Mza','admin',1,NULL,NULL,'2026-11-25 10:22:41','2026-11-25 10:22:41');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -810,87 +824,87 @@ CREATE TABLE `vehicle_photos` (
 LOCK TABLES `vehicle_photos` WRITE;
 /*!40000 ALTER TABLE `vehicle_photos` DISABLE KEYS */;
 INSERT INTO `vehicle_photos` VALUES
-(1,1,'images/fleet/panda-1.jpg','Fiat Panda',0,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(2,1,'images/fleet/panda-2.jpg','Fiat Panda',1,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(3,1,'images/fleet/panda-3.jpg','Fiat Panda',2,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(4,2,'images/fleet/picanto-1.jpg','Kia Picanto',0,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(5,2,'images/fleet/picanto-2.jpg','Kia Picanto',1,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(6,2,'images/fleet/picanto-3.jpg','Kia Picanto',2,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(7,3,'images/fleet/aygo-1.jpg','Toyota Aygo',0,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(8,3,'images/fleet/aygo-2.jpg','Toyota Aygo',1,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(9,3,'images/fleet/aygo-3.jpg','Toyota Aygo',2,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(10,3,'images/fleet/aygo-4.jpg','Toyota Aygo',3,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(11,4,'images/fleet/fiat500-1.jpg','Fiat 500 Cabrio',0,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(12,4,'images/fleet/fiat500-2.jpg','Fiat 500 Cabrio',1,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(13,4,'images/fleet/fiat500-3.jpg','Fiat 500 Cabrio',2,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(14,4,'images/fleet/fiat500-4.jpg','Fiat 500 Cabrio',3,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(15,5,'images/fleet/fiat500-1.jpg','Fiat 500 Cabrio',0,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(16,5,'images/fleet/fiat500-2.jpg','Fiat 500 Cabrio',1,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(17,5,'images/fleet/fiat500-3.jpg','Fiat 500 Cabrio',2,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(18,5,'images/fleet/fiat500-4.jpg','Fiat 500 Cabrio',3,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(19,6,'images/fleet/mini-1.jpg','Mini Cooper Cabrio',0,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(20,6,'images/fleet/mini-2.jpg','Mini Cooper Cabrio',1,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(21,6,'images/fleet/mini-3.jpg','Mini Cooper Cabrio',2,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(22,6,'images/fleet/mini-4.jpg','Mini Cooper Cabrio',3,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(23,6,'images/fleet/mini-5.jpg','Mini Cooper Cabrio',4,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(24,7,'images/fleet/c3-1.jpg','Citroën C3',0,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(25,7,'images/fleet/c3-2.jpg','Citroën C3',1,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(26,7,'images/fleet/c3-3.jpg','Citroën C3',2,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(27,8,'images/fleet/corsa-1.jpg','Opel Corsa',0,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(28,8,'images/fleet/corsa-2.jpg','Opel Corsa',1,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(29,8,'images/fleet/corsa-3.jpg','Opel Corsa',2,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(30,9,'images/fleet/clio-1.jpg','Renault Clio',0,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(31,9,'images/fleet/clio-2.jpg','Renault Clio',1,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(32,9,'images/fleet/clio-3.jpg','Renault Clio',2,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(33,9,'images/fleet/clio-4.jpg','Renault Clio',3,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(34,10,'images/fleet/tipo-1.jpg','Fiat Tipo',0,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(35,10,'images/fleet/tipo-2.jpg','Fiat Tipo',1,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(36,10,'images/fleet/tipo-3.jpg','Fiat Tipo',2,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(37,10,'images/fleet/tipo-4.jpg','Fiat Tipo',3,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(38,11,'images/fleet/p308-1.jpg','Peugeot 308',0,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(39,11,'images/fleet/p308-2.jpg','Peugeot 308',1,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(40,11,'images/fleet/p308-3.jpg','Peugeot 308',2,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(41,11,'images/fleet/p308-4.jpg','Peugeot 308',3,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(42,12,'images/fleet/stonic-1.jpg','Kia Stonic',0,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(43,12,'images/fleet/stonic-2.jpg','Kia Stonic',1,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(44,12,'images/fleet/stonic-3.jpg','Kia Stonic',2,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(45,12,'images/fleet/stonic-4.jpg','Kia Stonic',3,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(46,13,'images/fleet/p2008-1.jpg','Peugeot 2008',0,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(47,13,'images/fleet/p2008-2.jpg','Peugeot 2008',1,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(48,13,'images/fleet/p2008-3.jpg','Peugeot 2008',2,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(49,13,'images/fleet/p2008-4.jpg','Peugeot 2008',3,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(50,14,'images/fleet/wrangler-1.jpg','Jeep Wrangler Unlimited',0,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(51,14,'images/fleet/wrangler-2.jpg','Jeep Wrangler Unlimited',1,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(52,14,'images/fleet/wrangler-3.jpg','Jeep Wrangler Unlimited',2,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(53,14,'images/fleet/wrangler-4.jpg','Jeep Wrangler Unlimited',3,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(54,14,'images/fleet/wrangler-5.jpg','Jeep Wrangler Unlimited',4,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(55,14,'images/fleet/wrangler-6.jpg','Jeep Wrangler Unlimited',5,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(56,14,'images/fleet/wrangler-7.jpg','Jeep Wrangler Unlimited',6,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(57,14,'images/fleet/wrangler-8.jpg','Jeep Wrangler Unlimited',7,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(58,14,'images/fleet/wrangler-9.jpg','Jeep Wrangler Unlimited',8,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(59,14,'images/fleet/wrangler-10.jpg','Jeep Wrangler Unlimited',9,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(60,15,'images/fleet/rrsport-1.jpg','Range Rover Sport',0,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(61,15,'images/fleet/rrsport-2.jpg','Range Rover Sport',1,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(62,15,'images/fleet/rrsport-3.jpg','Range Rover Sport',2,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(63,15,'images/fleet/rrsport-4.jpg','Range Rover Sport',3,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(64,15,'images/fleet/rrsport-5.jpg','Range Rover Sport',4,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(65,15,'images/fleet/rrsport-6.jpg','Range Rover Sport',5,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(66,15,'images/fleet/rrsport-7.jpg','Range Rover Sport',6,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(67,15,'images/fleet/rrsport-8.jpg','Range Rover Sport',7,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(68,15,'images/fleet/rrsport-9.jpg','Range Rover Sport',8,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(69,16,'images/fleet/vito-1.jpg','Mercedes Vito',0,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(70,16,'images/fleet/vito-2.jpg','Mercedes Vito',1,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(71,16,'images/fleet/vito-3.jpg','Mercedes Vito',2,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(72,16,'images/fleet/vito-4.jpg','Mercedes Vito',3,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(73,16,'images/fleet/vito-5.jpg','Mercedes Vito',4,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(74,16,'images/fleet/vito-6.jpg','Mercedes Vito',5,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(75,17,'images/fleet/vclass-1.jpg','Mercedes V-Class',0,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(76,17,'images/fleet/vclass-2.jpg','Mercedes V-Class',1,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(77,17,'images/fleet/vclass-3.jpg','Mercedes V-Class',2,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(78,17,'images/fleet/vclass-4.jpg','Mercedes V-Class',3,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(79,18,'images/fleet/scooter-1.jpg','Scooter 125cc',0,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(80,19,'images/fleet/atv-1.jpg','CFMOTO CForce 450',0,'2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(81,20,'images/fleet/rzr-1.jpg','Polaris RZR',0,'2026-11-25 09:56:33','2026-11-25 09:56:33');
+(1,1,'images/fleet/panda-1.jpg','Fiat Panda',0,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(2,1,'images/fleet/panda-2.jpg','Fiat Panda',1,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(3,1,'images/fleet/panda-3.jpg','Fiat Panda',2,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(4,2,'images/fleet/picanto-1.jpg','Kia Picanto',0,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(5,2,'images/fleet/picanto-2.jpg','Kia Picanto',1,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(6,2,'images/fleet/picanto-3.jpg','Kia Picanto',2,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(7,3,'images/fleet/aygo-1.jpg','Toyota Aygo',0,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(8,3,'images/fleet/aygo-2.jpg','Toyota Aygo',1,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(9,3,'images/fleet/aygo-3.jpg','Toyota Aygo',2,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(10,3,'images/fleet/aygo-4.jpg','Toyota Aygo',3,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(11,4,'images/fleet/fiat500-1.jpg','Fiat 500 Cabrio',0,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(12,4,'images/fleet/fiat500-2.jpg','Fiat 500 Cabrio',1,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(13,4,'images/fleet/fiat500-3.jpg','Fiat 500 Cabrio',2,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(14,4,'images/fleet/fiat500-4.jpg','Fiat 500 Cabrio',3,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(15,5,'images/fleet/fiat500-1.jpg','Fiat 500 Cabrio',0,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(16,5,'images/fleet/fiat500-2.jpg','Fiat 500 Cabrio',1,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(17,5,'images/fleet/fiat500-3.jpg','Fiat 500 Cabrio',2,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(18,5,'images/fleet/fiat500-4.jpg','Fiat 500 Cabrio',3,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(19,6,'images/fleet/mini-1.jpg','Mini Cooper Cabrio',0,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(20,6,'images/fleet/mini-2.jpg','Mini Cooper Cabrio',1,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(21,6,'images/fleet/mini-3.jpg','Mini Cooper Cabrio',2,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(22,6,'images/fleet/mini-4.jpg','Mini Cooper Cabrio',3,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(23,6,'images/fleet/mini-5.jpg','Mini Cooper Cabrio',4,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(24,7,'images/fleet/c3-1.jpg','Citroën C3',0,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(25,7,'images/fleet/c3-2.jpg','Citroën C3',1,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(26,7,'images/fleet/c3-3.jpg','Citroën C3',2,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(27,8,'images/fleet/corsa-1.jpg','Opel Corsa',0,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(28,8,'images/fleet/corsa-2.jpg','Opel Corsa',1,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(29,8,'images/fleet/corsa-3.jpg','Opel Corsa',2,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(30,9,'images/fleet/clio-1.jpg','Renault Clio',0,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(31,9,'images/fleet/clio-2.jpg','Renault Clio',1,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(32,9,'images/fleet/clio-3.jpg','Renault Clio',2,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(33,9,'images/fleet/clio-4.jpg','Renault Clio',3,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(34,10,'images/fleet/tipo-1.jpg','Fiat Tipo',0,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(35,10,'images/fleet/tipo-2.jpg','Fiat Tipo',1,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(36,10,'images/fleet/tipo-3.jpg','Fiat Tipo',2,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(37,10,'images/fleet/tipo-4.jpg','Fiat Tipo',3,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(38,11,'images/fleet/p308-1.jpg','Peugeot 308',0,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(39,11,'images/fleet/p308-2.jpg','Peugeot 308',1,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(40,11,'images/fleet/p308-3.jpg','Peugeot 308',2,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(41,11,'images/fleet/p308-4.jpg','Peugeot 308',3,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(42,12,'images/fleet/stonic-1.jpg','Kia Stonic',0,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(43,12,'images/fleet/stonic-2.jpg','Kia Stonic',1,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(44,12,'images/fleet/stonic-3.jpg','Kia Stonic',2,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(45,12,'images/fleet/stonic-4.jpg','Kia Stonic',3,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(46,13,'images/fleet/p2008-1.jpg','Peugeot 2008',0,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(47,13,'images/fleet/p2008-2.jpg','Peugeot 2008',1,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(48,13,'images/fleet/p2008-3.jpg','Peugeot 2008',2,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(49,13,'images/fleet/p2008-4.jpg','Peugeot 2008',3,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(50,14,'images/fleet/wrangler-1.jpg','Jeep Wrangler Unlimited',0,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(51,14,'images/fleet/wrangler-2.jpg','Jeep Wrangler Unlimited',1,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(52,14,'images/fleet/wrangler-3.jpg','Jeep Wrangler Unlimited',2,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(53,14,'images/fleet/wrangler-4.jpg','Jeep Wrangler Unlimited',3,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(54,14,'images/fleet/wrangler-5.jpg','Jeep Wrangler Unlimited',4,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(55,14,'images/fleet/wrangler-6.jpg','Jeep Wrangler Unlimited',5,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(56,14,'images/fleet/wrangler-7.jpg','Jeep Wrangler Unlimited',6,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(57,14,'images/fleet/wrangler-8.jpg','Jeep Wrangler Unlimited',7,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(58,14,'images/fleet/wrangler-9.jpg','Jeep Wrangler Unlimited',8,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(59,14,'images/fleet/wrangler-10.jpg','Jeep Wrangler Unlimited',9,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(60,15,'images/fleet/rrsport-1.jpg','Range Rover Sport',0,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(61,15,'images/fleet/rrsport-2.jpg','Range Rover Sport',1,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(62,15,'images/fleet/rrsport-3.jpg','Range Rover Sport',2,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(63,15,'images/fleet/rrsport-4.jpg','Range Rover Sport',3,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(64,15,'images/fleet/rrsport-5.jpg','Range Rover Sport',4,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(65,15,'images/fleet/rrsport-6.jpg','Range Rover Sport',5,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(66,15,'images/fleet/rrsport-7.jpg','Range Rover Sport',6,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(67,15,'images/fleet/rrsport-8.jpg','Range Rover Sport',7,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(68,15,'images/fleet/rrsport-9.jpg','Range Rover Sport',8,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(69,16,'images/fleet/vito-1.jpg','Mercedes Vito',0,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(70,16,'images/fleet/vito-2.jpg','Mercedes Vito',1,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(71,16,'images/fleet/vito-3.jpg','Mercedes Vito',2,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(72,16,'images/fleet/vito-4.jpg','Mercedes Vito',3,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(73,16,'images/fleet/vito-5.jpg','Mercedes Vito',4,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(74,16,'images/fleet/vito-6.jpg','Mercedes Vito',5,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(75,17,'images/fleet/vclass-1.jpg','Mercedes V-Class',0,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(76,17,'images/fleet/vclass-2.jpg','Mercedes V-Class',1,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(77,17,'images/fleet/vclass-3.jpg','Mercedes V-Class',2,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(78,17,'images/fleet/vclass-4.jpg','Mercedes V-Class',3,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(79,18,'images/fleet/scooter-1.jpg','Scooter 125cc',0,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(80,19,'images/fleet/atv-1.jpg','CFMOTO CForce 450',0,'2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(81,20,'images/fleet/rzr-1.jpg','Polaris RZR',0,'2026-11-25 10:22:41','2026-11-25 10:22:41');
 /*!40000 ALTER TABLE `vehicle_photos` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -975,26 +989,26 @@ CREATE TABLE `vehicles` (
 LOCK TABLES `vehicles` WRITE;
 /*!40000 ALTER TABLE `vehicles` DISABLE KEYS */;
 INSERT INTO `vehicles` VALUES
-(1,'panda','car','Fiat Panda','Μικρό','Small',4,5,1,'M',NULL,'B',NULL,NULL,NULL,1,1,10,'50% 62%','2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(2,'picanto','car','Kia Picanto','Μικρό','Small',4,5,1,'M',NULL,'B',NULL,NULL,NULL,1,1,20,'50% 55%','2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(3,'aygo','car','Toyota Aygo','Μικρό','Small',4,5,1,'M',NULL,'B',NULL,NULL,NULL,1,1,30,'50% 60%','2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(4,'fiat500','car','Fiat 500 Cabrio','Cabrio · χειροκίνητο','Convertible · manual',4,2,1,'M',NULL,'B','Ανοιγόμενη οροφή, για βόλτες προς τις παραλίες και άνετο παρκάρισμα στα στενά της Χώρας.',NULL,NULL,1,1,40,'50% 60%','2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(5,'fiat500a','car','Fiat 500 Cabrio','Cabrio · αυτόματο','Convertible · automatic',4,2,1,'A',NULL,'B','Ανοιγόμενη οροφή και αυτόματο κιβώτιο, για άνετη οδήγηση στα στενά της Χώρας και βόλτες προς τις παραλίες.',NULL,NULL,1,1,50,'50% 60%','2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(6,'mini','car','Mini Cooper Cabrio','Cabrio','Convertible',4,2,1,'A',NULL,'B','Κατεβάστε την οροφή και ανεβείτε προς την Άνω Μερά με θέα το Αιγαίο.',NULL,NULL,1,1,60,'50% 60%','2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(7,'c3','car','Citroën C3','Μικρό','Small',5,5,2,'M',NULL,'B',NULL,NULL,NULL,1,1,70,'50% 55%','2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(8,'corsa','car','Opel Corsa','Μικρό','Small',5,5,2,'A',NULL,'B',NULL,NULL,NULL,1,1,80,'50% 55%','2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(9,'clio','car','Renault Clio','Μικρό','Small',5,5,2,'M',NULL,'B',NULL,NULL,NULL,1,1,90,'50% 60%','2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(10,'tipo','car','Fiat Tipo','Οικογενειακό','Family',5,5,3,'M',NULL,'B',NULL,NULL,NULL,1,1,100,'50% 60%','2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(11,'p308','car','Peugeot 308','Οικογενειακό','Family',5,5,3,'A',NULL,'B',NULL,NULL,NULL,1,1,110,'50% 55%','2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(12,'stonic','car','Kia Stonic','Compact SUV','Compact SUV',5,5,3,'M',NULL,'B',NULL,NULL,NULL,1,1,120,'50% 60%','2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(13,'p2008','car','Peugeot 2008','Compact SUV','Compact SUV',5,5,3,'A',NULL,'B',NULL,NULL,NULL,1,1,130,'50% 60%','2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(14,'wrangler','car','Jeep Wrangler Unlimited','4x4 · ανοιχτή οροφή','4x4 · open top',5,5,3,'A',NULL,'B','Ανοιχτή οροφή, ψηλή θέση οδήγησης και 4x4 για τους χωματόδρομους προς τις πιο απομονωμένες παραλίες.',NULL,NULL,1,1,140,'50% 60%','2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(15,'rrsport','car','Range Rover Sport','Πολυτελές SUV','Luxury SUV',5,5,4,'A',NULL,'B','Το μαύρο Range Rover Sport για βραδινές εξόδους, ηλιοβασιλέματα στον Αρμενιστή και transfers με στυλ.',NULL,NULL,1,1,150,'50% 60%','2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(16,'vito','car','Mercedes Vito','VIP Van · 9 θέσεις','VIP Van · 9 seats',9,5,6,'A',NULL,'B','Μαύρο Mercedes Vito με premium μάσκα και ηλιοπροστασία στα πίσω τζάμια. Ιδανικό για μεγάλες παρέες και VIP transfers, με ή χωρίς οδηγό.',NULL,NULL,1,1,160,'50% 60%','2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(17,'vclass','car','Mercedes V-Class','VIP Van · 7 θέσεις','VIP Van · 7 seats',7,5,6,'A',NULL,'B','Για παρέες, οικογένειες και VIP transfers από το αεροδρόμιο και τα λιμάνια, με ή χωρίς οδηγό.',NULL,NULL,1,1,170,'50% 74%','2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(18,'scooter','moto','Scooter 125cc','Scooter','Scooter',2,NULL,NULL,NULL,NULL,'A1','Εύκολο παρκάρισμα στη Χώρα και γρήγορες μετακινήσεις ανάμεσα στις παραλίες.',NULL,NULL,1,1,180,'50% 72%','2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(19,'atv','atv','CFMOTO CForce 450','ATV (γουρούνα)','ATV (quad)',2,NULL,NULL,NULL,NULL,'B','Η πιο διασκεδαστική επιλογή για τη Μύκονο. Για δύο άτομα, με μπαγκαζιέρα και κράνη.',NULL,NULL,1,1,190,'50% 74%','2026-11-25 09:56:33','2026-11-25 09:56:33'),
-(20,'rzr','atv','Polaris RZR','Buggy','Buggy',2,NULL,NULL,NULL,NULL,'B','Buggy με προστατευτικό κλωβό και αναρτήσεις για τους πιο δύσβατους δρόμους του νησιού.',NULL,NULL,1,1,200,'50% 62%','2026-11-25 09:56:33','2026-11-25 09:56:33');
+(1,'panda','car','Fiat Panda','Μικρό','Small',4,5,1,'M',NULL,'B',NULL,NULL,NULL,1,1,10,'50% 62%','2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(2,'picanto','car','Kia Picanto','Μικρό','Small',4,5,1,'M',NULL,'B',NULL,NULL,NULL,1,1,20,'50% 55%','2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(3,'aygo','car','Toyota Aygo','Μικρό','Small',4,5,1,'M',NULL,'B',NULL,NULL,NULL,1,1,30,'50% 60%','2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(4,'fiat500','car','Fiat 500 Cabrio','Cabrio · χειροκίνητο','Convertible · manual',4,2,1,'M',NULL,'B','Ανοιγόμενη οροφή, για βόλτες προς τις παραλίες και άνετο παρκάρισμα στα στενά της Χώρας.',NULL,NULL,1,1,40,'50% 60%','2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(5,'fiat500a','car','Fiat 500 Cabrio','Cabrio · αυτόματο','Convertible · automatic',4,2,1,'A',NULL,'B','Ανοιγόμενη οροφή και αυτόματο κιβώτιο, για άνετη οδήγηση στα στενά της Χώρας και βόλτες προς τις παραλίες.',NULL,NULL,1,1,50,'50% 60%','2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(6,'mini','car','Mini Cooper Cabrio','Cabrio','Convertible',4,2,1,'A',NULL,'B','Κατεβάστε την οροφή και ανεβείτε προς την Άνω Μερά με θέα το Αιγαίο.',NULL,NULL,1,1,60,'50% 60%','2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(7,'c3','car','Citroën C3','Μικρό','Small',5,5,2,'M',NULL,'B',NULL,NULL,NULL,1,1,70,'50% 55%','2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(8,'corsa','car','Opel Corsa','Μικρό','Small',5,5,2,'A',NULL,'B',NULL,NULL,NULL,1,1,80,'50% 55%','2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(9,'clio','car','Renault Clio','Μικρό','Small',5,5,2,'M',NULL,'B',NULL,NULL,NULL,1,1,90,'50% 60%','2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(10,'tipo','car','Fiat Tipo','Οικογενειακό','Family',5,5,3,'M',NULL,'B',NULL,NULL,NULL,1,1,100,'50% 60%','2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(11,'p308','car','Peugeot 308','Οικογενειακό','Family',5,5,3,'A',NULL,'B',NULL,NULL,NULL,1,1,110,'50% 55%','2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(12,'stonic','car','Kia Stonic','Compact SUV','Compact SUV',5,5,3,'M',NULL,'B',NULL,NULL,NULL,1,1,120,'50% 60%','2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(13,'p2008','car','Peugeot 2008','Compact SUV','Compact SUV',5,5,3,'A',NULL,'B',NULL,NULL,NULL,1,1,130,'50% 60%','2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(14,'wrangler','car','Jeep Wrangler Unlimited','4x4 · ανοιχτή οροφή','4x4 · open top',5,5,3,'A',NULL,'B','Ανοιχτή οροφή, ψηλή θέση οδήγησης και 4x4 για τους χωματόδρομους προς τις πιο απομονωμένες παραλίες.',NULL,NULL,1,1,140,'50% 60%','2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(15,'rrsport','car','Range Rover Sport','Πολυτελές SUV','Luxury SUV',5,5,4,'A',NULL,'B','Το μαύρο Range Rover Sport για βραδινές εξόδους, ηλιοβασιλέματα στον Αρμενιστή και transfers με στυλ.',NULL,NULL,1,1,150,'50% 60%','2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(16,'vito','car','Mercedes Vito','VIP Van · 9 θέσεις','VIP Van · 9 seats',9,5,6,'A',NULL,'B','Μαύρο Mercedes Vito με premium μάσκα και ηλιοπροστασία στα πίσω τζάμια. Ιδανικό για μεγάλες παρέες και VIP transfers, με ή χωρίς οδηγό.',NULL,NULL,1,1,160,'50% 60%','2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(17,'vclass','car','Mercedes V-Class','VIP Van · 7 θέσεις','VIP Van · 7 seats',7,5,6,'A',NULL,'B','Για παρέες, οικογένειες και VIP transfers από το αεροδρόμιο και τα λιμάνια, με ή χωρίς οδηγό.',NULL,NULL,1,1,170,'50% 74%','2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(18,'scooter','moto','Scooter 125cc','Scooter','Scooter',2,NULL,NULL,NULL,NULL,'A1','Εύκολο παρκάρισμα στη Χώρα και γρήγορες μετακινήσεις ανάμεσα στις παραλίες.',NULL,NULL,1,1,180,'50% 72%','2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(19,'atv','atv','CFMOTO CForce 450','ATV (γουρούνα)','ATV (quad)',2,NULL,NULL,NULL,NULL,'B','Η πιο διασκεδαστική επιλογή για τη Μύκονο. Για δύο άτομα, με μπαγκαζιέρα και κράνη.',NULL,NULL,1,1,190,'50% 74%','2026-11-25 10:22:41','2026-11-25 10:22:41'),
+(20,'rzr','atv','Polaris RZR','Buggy','Buggy',2,NULL,NULL,NULL,NULL,'B','Buggy με προστατευτικό κλωβό και αναρτήσεις για τους πιο δύσβατους δρόμους του νησιού.',NULL,NULL,1,1,200,'50% 62%','2026-11-25 10:22:41','2026-11-25 10:22:41');
 /*!40000 ALTER TABLE `vehicles` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;

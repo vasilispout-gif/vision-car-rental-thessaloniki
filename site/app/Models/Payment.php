@@ -9,6 +9,10 @@ class Payment extends Model
 {
     protected $guarded = [];
 
+    public const METHODS = ['viva' => 'Viva Wallet (link)', 'card' => 'Κάρτα / POS', 'cash' => 'Μετρητά', 'bank' => 'Τραπεζική κατάθεση'];
+
+    public const KINDS = ['deposit' => 'Προκαταβολή', 'balance' => 'Υπόλοιπο', 'full' => 'Ολόκληρο το ποσό'];
+
     protected $attributes = ['provider' => 'viva', 'currency' => 'EUR', 'status' => 'pending'];
 
     protected $casts = [

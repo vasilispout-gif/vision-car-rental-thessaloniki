@@ -23,7 +23,7 @@ class NewBookingAlert extends Mailable
         $b = $this->booking;
 
         return new Envelope(
-            subject: "Νέα κράτηση {$b->reference} · {$b->vehicle->name} · {$b->pickup_at->format('d/m')}–{$b->return_at->format('d/m')}",
+            subject: "Νέα προκράτηση {$b->reference} · {$b->vehicle->name} · {$b->pickup_at->format('d/m')}–{$b->return_at->format('d/m')}",
             replyTo: [new Address($b->customer->email, $b->customer->full_name)],
         );
     }

@@ -391,7 +391,7 @@ function renderStepper(cur){
 }
 function totalBlock(q){
   return q.req
-    ? `<div class="sum-total"><span>Σύνολο</span><b class="req">Θα σας σταλεί<br><span class="hint" style="font-weight:500">μαζί με το link πληρωμής</span></b></div>${q.known?`<p class="hint">Γνωστές χρεώσεις μέχρι τώρα: ${eur(q.known)}</p>`:''}`
+    ? `<div class="sum-total"><span>Σύνολο</span><b class="req">Θα σας σταλεί<br><span class="hint" style="font-weight:500">μαζί με την προκαταβολή</span></b></div>${q.known?`<p class="hint">Γνωστές χρεώσεις μέχρι τώρα: ${eur(q.known)}</p>`:''}`
     : `<div class="sum-total"><span>Σύνολο</span><b class="num">${eur(q.total)}</b></div><p class="hint">Περιλαμβάνεται ΦΠΑ</p>`;
 }
 function renderSummary(step){
@@ -400,12 +400,12 @@ function renderSummary(step){
     <div class="sum-note">${icon('check')}<span>Δεν χρειάζεται κάρτα για την κράτηση.</span></div><div class="sum-note">${icon('check')}<span>Παράδοση όπου βρίσκεστε στη Μύκονο.</span></div></div></div>`;
     bar.hidden = true; return; }
   const q = quote(car);
-  const next = step==='extras' ? {href:'#details', t:'Συνέχεια στα στοιχεία'} : step==='details' ? {form:true, t:'Αποστολή κράτησης'} : null;
+  const next = step==='extras' ? {href:'#details', t:'Συνέχεια στα στοιχεία'} : step==='details' ? {form:true, t:'Αποστολή προκράτησης'} : null;
   side.innerHTML = `<div class="summary"><div class="ph">${photo(car)}</div>
     <div class="sum-body"><h3>${esc(car.name)}</h3><p class="muted" style="font-size:.85rem">${TYPE_NAME[car.type]} · ${car.catName}</p>
       <ul class="sum-lines num">${q.lines.map(l=>`<li><span>${esc(l.label)}</span><span>${lineAmt(l)}</span></li>`).join('')}</ul>
       ${totalBlock(q)}
-      <div class="sum-note">${icon('lock')}<span>Πληρώνετε αργότερα, με ασφαλές link Viva Wallet που θα λάβετε στο email σας.</span></div>
+      <div class="sum-note">${icon('lock')}<span>Δεν πληρώνετε τώρα. Θα σας στείλουμε email για μια μικρή προκαταβολή· το υπόλοιπο στην παραλαβή.</span></div>
       ${next ? `<div class="sum-actions">${next.form ? `<button class="btn btn-primary" type="submit" form="details-form">${next.t}</button>` : `<a class="btn btn-primary" href="${next.href}">${next.t}${icon('arrow')}</a>`}</div>` : ''}
     </div></div>`;
   if(next){ bar.hidden=false; bar.innerHTML = `<div><small>${q.days} ${dw(q.days)} · ${esc(car.name)}</small><b class="num">${q.req?'Κατόπιν αιτήματος':eur(q.total)}</b></div>${next.form ? `<button class="btn btn-primary" type="submit" form="details-form">Αποστολή</button>` : `<a class="btn btn-primary" href="${next.href}">Συνέχεια</a>`}`; }
@@ -539,17 +539,17 @@ function renderDone(){
   const car = carById(b.carId); const t = b.trip; const q = b.q;
   $('#flow-main').innerHTML = `
     <div class="done-hero"><img src="${M}h-windmill.jpg" alt=""><div>
-      <p class="eyebrow">Λάβαμε την κράτησή σας</p>
+      <p class="eyebrow">Λάβαμε την προκράτησή σας</p>
       <h1 class="disp">Ευχαριστούμε, ${esc(b.first)}.</h1>
-      <p>Ελέγχουμε τη διαθεσιμότητα και σύντομα θα λάβετε στο <b style="color:#fff">${esc(b.email)}</b> email με ${q.req?'την τελική τιμή και ':''}ένα ασφαλές link πληρωμής μέσω Viva Wallet.</p>
-      <span class="ref">Κωδικός κράτησης ${esc(b.ref)}</span></div>
+      <p>Κρατάμε το όχημα για εσάς. Σύντομα θα λάβετε στο <b style="color:#fff">${esc(b.email)}</b> email με ${q.req?'την τελική τιμή και ':''}την προκαταβολή που επιβεβαιώνει την κράτηση.</p>
+      <span class="ref">Κωδικός προκράτησης ${esc(b.ref)}</span></div>
     </div>
     <section class="panel" style="margin-top:1rem"><h2 class="panel-title">Τι ακολουθεί</h2>
       <ol class="timeline">
-        <li class="ok"><span class="dot">${icon('check','style="width:16px;height:16px"')}</span><div><b>Η κράτηση καταχωρήθηκε</b><p>${esc(car.name)} από ${dFmt.format(t.pick)}.</p></div></li>
-        <li class="next"><span class="dot">2</span><div><b>Επιβεβαίωση &amp; link πληρωμής</b><p>Θα σας στείλουμε email με ${q.req?'την τελική τιμή και ':'το ποσό και '}το ασφαλές link Viva Wallet.</p></div></li>
-        <li><span class="dot">3</span><div><b>Πληρωμή</b><p>Με κάρτα, Apple Pay ή Google Pay. Η κράτηση οριστικοποιείται αμέσως.</p></div></li>
-        <li><span class="dot">4</span><div><b>Παράδοση</b><p>${esc(place(t.pickLoc,t.pickAddr,true))}, ${dFmt.format(t.pick)} στις ${tFmt(t.pick)}.</p></div></li>
+        <li class="ok"><span class="dot">${icon('check','style="width:16px;height:16px"')}</span><div><b>Η προκράτηση καταχωρήθηκε</b><p>${esc(car.name)} από ${dFmt.format(t.pick)}.</p></div></li>
+        <li class="next"><span class="dot">2</span><div><b>Προκαταβολή</b><p>Θα σας στείλουμε email με ${q.req?'την τελική τιμή και ':'το σύνολο και '}την προκαταβολή, με ασφαλή πληρωμή μέσω Viva Wallet.</p></div></li>
+        <li><span class="dot">3</span><div><b>Επιβεβαίωση &amp; προσυμβόλαιο</b><p>Μόλις λάβουμε την προκαταβολή, η κράτηση επιβεβαιώνεται και σας στέλνουμε το προσυμβόλαιο.</p></div></li>
+        <li><span class="dot">4</span><div><b>Παράδοση</b><p>Εξοφλείτε το υπόλοιπο και παραλαμβάνετε: ${esc(place(t.pickLoc,t.pickAddr,true))}, ${dFmt.format(t.pick)} στις ${tFmt(t.pick)}.</p></div></li>
       </ol>
       <p class="hint" style="margin-top:.6rem">Για οποιαδήποτε αλλαγή, καλέστε μας στο <a href="tel:${esc(V.phoneTel)}">${esc(V.phone)}</a> ή στείλτε μας στο WhatsApp με τον κωδικό της κράτησης.</p>
     </section>`;

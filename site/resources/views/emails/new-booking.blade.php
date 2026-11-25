@@ -1,8 +1,8 @@
 @extends('emails.layout')
-@section('title', 'Νέα κράτηση '.$b->reference)
+@section('title', 'Νέα προκράτηση '.$b->reference)
 @section('preheader', $b->customer->full_name.' · '.$b->vehicle->name.' · '.$b->pickup_at->format('d/m H:i'))
 @section('content')
-<p style="margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a6d00">Νέα κράτηση από το site</p>
+<p style="margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a6d00">Νέα προκράτηση από το site</p>
 <h1 style="margin:0 0 16px;font-size:24px;line-height:1.25">{{ $b->reference }} · {{ $b->vehicle->name }}</h1>
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 18px"><tr><td style="background:#fbc601;border-radius:6px">
   <a href="{{ route('admin.bookings.show', $b) }}" style="display:inline-block;padding:12px 20px;color:#161200;font-weight:700;text-decoration:none">Άνοιγμα στο admin →</a>

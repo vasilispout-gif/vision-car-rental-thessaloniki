@@ -49,7 +49,7 @@ class BookingFormController extends Controller
                 'locale' => 'el',
             ]);
             $this->syncExtras($booking, $data['extras'], $data['booking']['days']);
-            $booking->log('created', 'Καταχώρηση από το γραφείο ('.Booking::SOURCES[$booking->source].')'.($data['override'] ? ' · χωρίς έλεγχο διαθεσιμότητας' : ''), $request->user()->id);
+            $booking->log('created', 'Προκράτηση από το γραφείο ('.Booking::SOURCES[$booking->source].')'.($data['override'] ? ' · χωρίς έλεγχο διαθεσιμότητας' : ''), $request->user()->id);
 
             return $booking;
         });
@@ -64,7 +64,7 @@ class BookingFormController extends Controller
             }
         }
 
-        return redirect()->route('admin.bookings.show', $booking)->with('status', "Η κράτηση {$booking->reference} καταχωρήθηκε.");
+        return redirect()->route('admin.bookings.show', $booking)->with('status', "Η προκράτηση {$booking->reference} καταχωρήθηκε. Ορίστε την προκαταβολή.");
     }
 
     public function edit(Booking $booking)

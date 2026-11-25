@@ -45,13 +45,22 @@ class DemoBookingsSeeder extends Seeder
                 'days' => $days, 'travel_ref' => $travel, 'status' => $status, 'amount' => $amount,
                 'estimated_total' => $amount,
             ]);
-            $booking->log('created', 'Νέα κράτηση από το site');
+            $booking->log('created', 'Νέα προκράτηση από το site');
             if ($car === 'atv') {
                 $booking->extras()->create(['extra_id' => Extra::where('slug', 'helmet')->value('id'), 'quantity' => 1, 'line_total' => 0]);
             }
             if (in_array($status, ['payment_sent', 'paid', 'active', 'completed'])) {
-                $booking->payments()->create(['amount' => $amount, 'sent_at' => now(), 'status' => $status === 'payment_sent' ? 'pending' : 'paid', 'paid_at' => $status === 'payment_sent' ? null : now()]);
-                $booking->log('confirm', 'Επιβεβαίωση και αποστολή link πληρωμής');
+                $deposit = round($amount * 0.3);
+                $booking->update(['deposit_amount' => $deposit, 'deposit_requested_at' => now()->subDays(2)]);
+                $booking->log('deposit_request', 'Αίτημα προκαταβολής '.$deposit.' €');
+            }
+            if (in_array($status, ['paid', 'active', 'completed'])) {
+                $booking->payments()->create(['provider' => 'viva', 'kind' => 'deposit', 'method' => 'viva', 'amount' => $deposit, 'status' => 'paid', 'paid_at' => now()->subDay()]);
+                $booking->update(['confirmed_at' => now()->subDay(), 'contract_sent_at' => now()->subDay()]);
+                $booking->log('confirmed', 'Η προκράτηση έγινε κράτηση');
+            }
+            if (in_array($status, ['active', 'completed'])) {
+                $booking->payments()->create(['provider' => 'office', 'kind' => 'balance', 'method' => 'card', 'amount' => $amount - $deposit, 'status' => 'paid', 'paid_at' => $pickup]);
             }
         }
     }

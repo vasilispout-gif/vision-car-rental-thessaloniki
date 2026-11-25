@@ -1,7 +1,7 @@
 @extends('admin.layout')
 @section('title', $customer->full_name)
 @section('content')
-<div class="top"><div><a class="crumb" href="{{ route('admin.customers.index') }}">← Πελατολόγιο</a><h1>{{ $customer->full_name }}</h1></div><a class="btn btn-primary" href="{{ route('admin.bookings.create', ['customer' => $customer->id]) }}">+ Νέα κράτηση</a></div>
+<div class="top"><div><a class="crumb" href="{{ route('admin.customers.index') }}">← Πελατολόγιο</a><h1>{{ $customer->full_name }}</h1></div><a class="btn btn-primary" href="{{ route('admin.bookings.create', ['customer' => $customer->id]) }}">+ Νέα προκράτηση</a></div>
 <div class="split">
   <section class="card">
     <div class="card-head"><h2>Κρατήσεις ({{ $customer->bookings->count() }})</h2></div>
@@ -31,6 +31,13 @@
         <div class="field"><label class="lbl" for="phone_prefix">Κωδικός</label><input class="control" id="phone_prefix" name="phone_prefix" value="{{ old('phone_prefix', $customer->phone_prefix) }}" placeholder="+30"></div>
         <div class="field"><label class="lbl" for="phone">Κινητό</label><input class="control" id="phone" name="phone" type="tel" value="{{ old('phone', $customer->phone) }}"></div>
         <div class="field full"><label class="lbl" for="country">Χώρα</label><input class="control" id="country" name="country" value="{{ old('country', $customer->country) }}"></div>
+        <div class="field full" style="margin-top:.4rem"><span class="lbl" style="color:var(--yellow)">Για το προσυμβόλαιο</span></div>
+        <div class="field"><label class="lbl" for="date_of_birth">Ημ. γέννησης</label><input class="control" id="date_of_birth" name="date_of_birth" type="date" value="{{ old('date_of_birth', $customer->date_of_birth?->toDateString()) }}"></div>
+        <div class="field"><label class="lbl" for="id_number">Ταυτότητα / διαβατήριο</label><input class="control" id="id_number" name="id_number" value="{{ old('id_number', $customer->id_number) }}"></div>
+        <div class="field"><label class="lbl" for="licence_number">Αρ. διπλώματος</label><input class="control" id="licence_number" name="licence_number" value="{{ old('licence_number', $customer->licence_number) }}"></div>
+        <div class="field"><label class="lbl" for="licence_country">Χώρα διπλώματος</label><input class="control" id="licence_country" name="licence_country" value="{{ old('licence_country', $customer->licence_country) }}"></div>
+        <div class="field"><label class="lbl" for="licence_expires_on">Λήξη διπλώματος</label><input class="control" id="licence_expires_on" name="licence_expires_on" type="date" value="{{ old('licence_expires_on', $customer->licence_expires_on?->toDateString()) }}"></div>
+        <div class="field full"><label class="lbl" for="address">Διεύθυνση κατοικίας</label><input class="control" id="address" name="address" value="{{ old('address', $customer->address) }}"></div>
         <label class="check full"><input type="checkbox" name="marketing_consent" value="1" @checked(old('marketing_consent', $customer->marketing_consent))><span>Δέχεται email με προσφορές @if($customer->marketing_consent_at)<span class="muted">(από {{ $customer->marketing_consent_at->format('d/m/Y') }})</span>@endif</span></label>
         <div class="field full"><label class="lbl" for="notes">Σημειώσεις γραφείου</label><textarea class="control" id="notes" name="notes" maxlength="2000">{{ old('notes', $customer->notes) }}</textarea></div>
         <div class="full" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap"><button class="btn btn-ghost" type="submit">Αποθήκευση</button><span class="hint">Πελάτης από {{ $customer->created_at->format('d/m/Y') }}</span></div>

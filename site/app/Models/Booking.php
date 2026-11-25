@@ -9,9 +9,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Booking extends Model
 {
     public const STATUSES = [
-        'new' => 'Νέα',
-        'payment_sent' => 'Αναμονή πληρωμής',
-        'paid' => 'Πληρωμένη',
+        'new' => 'Νέα προκράτηση',
+        'payment_sent' => 'Αναμονή προκαταβολής',
+        'paid' => 'Επιβεβαιωμένη',
         'active' => 'Σε εξέλιξη',
         'completed' => 'Ολοκληρώθηκε',
         'cancelled' => 'Ακυρώθηκε',
@@ -26,6 +26,12 @@ class Booking extends Model
         'email' => 'Email',
         'partner' => 'Συνεργάτης / ξενοδοχείο',
     ];
+
+    /** Pre-bookings: the vehicle is held, but no deposit yet. */
+    public const PRE = ['new', 'payment_sent'];
+
+    /** Confirmed bookings (deposit paid) and their later stages. */
+    public const CONFIRMED = ['paid', 'active', 'completed'];
 
     /** Bookings that can still be changed from the admin. */
     public const EDITABLE = ['new', 'payment_sent', 'paid', 'active'];
@@ -43,6 +49,9 @@ class Booking extends Model
         'pickup_at' => 'datetime',
         'return_at' => 'datetime',
         'confirmed_at' => 'datetime',
+        'contract_sent_at' => 'datetime',
+        'deposit_requested_at' => 'datetime',
+        'deposit_amount' => 'decimal:2',
         'cancelled_at' => 'datetime',
         'estimated_total' => 'decimal:2',
         'amount' => 'decimal:2',
@@ -81,6 +90,45 @@ class Booking extends Model
     public function payments(): HasMany
     {
         return $this->hasMany(Payment::class);
+    }
+
+    public function isPre(): bool
+    {
+        return in_array($this->status, self::PRE, true);
+    }
+
+    /** Agreed total: the final amount, or the site estimate until one is set. */
+    public function total(): ?float
+    {
+        $t = $this->amount ?? $this->estimated_total;
+
+        return $t === null ? null : (float) $t;
+    }
+
+    /** Money received so far (deposit and any later payments). */
+    public function paidTotal(): float
+    {
+        return (float) $this->payments->where('status', 'paid')->sum('amount');
+    }
+
+    /** What the customer still owes, usually paid at pickup. */
+    public function balance(): ?float
+    {
+        $t = $this->total();
+
+        return $t === null ? null : max(0, round($t - $this->paidTotal(), 2));
+    }
+
+    /** Deposit to ask for: the one set by the office, or the default percentage of the total. */
+    public function suggestedDeposit(): ?float
+    {
+        if ($this->deposit_amount !== null) {
+            return (float) $this->deposit_amount;
+        }
+        $t = $this->total();
+        $pct = (float) (Setting::get('deposit_percent') ?: 30);
+
+        return $t === null ? null : round($t * $pct / 100);
     }
 
     public function log(string $type, string $message, ?int $userId = null): BookingEvent

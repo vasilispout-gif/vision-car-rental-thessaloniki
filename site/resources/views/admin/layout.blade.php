@@ -12,14 +12,19 @@
 </head>
 <body>
 @php($newCount = \App\Models\Booking::where('status', 'new')->count())
+@php($curBooking = request()->route('booking'))
+@php($inPre = request()->routeIs('admin.prebookings.*') || request()->routeIs('admin.bookings.create') || ($curBooking instanceof \App\Models\Booking && $curBooking->isPre()))
 @php($dueCount = auth()->user()->isAdmin() ? \App\Models\VehicleUnit::allDue()->count() : 0)
 <div class="admin">
   <aside class="side">
-    <a href="{{ route('admin.bookings.index') }}"><img class="logo" src="{{ asset('images/logo.png') }}" alt="Vision"></a>
+    <a href="{{ route('admin.prebookings.index') }}"><img class="logo" src="{{ asset('images/logo.png') }}" alt="Vision"></a>
     <nav aria-label="Admin">
-      <a href="{{ route('admin.bookings.index') }}" class="{{ request()->routeIs('admin.bookings.*') ? 'on' : '' }}">
-        <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Κρατήσεις
+      <a href="{{ route('admin.prebookings.index') }}" class="{{ $inPre ? 'on' : '' }}">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/><path d="M12 13v3l2 1"/></svg>Προκρατήσεις
         @if($newCount)<span class="count">{{ $newCount }}</span>@endif
+      </a>
+      <a href="{{ route('admin.bookings.index') }}" class="{{ !$inPre && request()->routeIs('admin.bookings.*') ? 'on' : '' }}">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/><path d="M9 15l2 2 4-4"/></svg>Κρατήσεις
       </a>
       <a href="{{ route('admin.schedule') }}" class="{{ request()->routeIs('admin.schedule') ? 'on' : '' }}">
         <svg class="icon" viewBox="0 0 24 24"><path d="M9 5h11M9 12h11M9 19h11"/><circle cx="4.5" cy="5" r="1.3"/><circle cx="4.5" cy="12" r="1.3"/><circle cx="4.5" cy="19" r="1.3"/></svg>Πρόγραμμα ημέρας

@@ -20,7 +20,7 @@
 </div>
 
 <div class="cal-legend">
-  @foreach(['new' => 'Νέα', 'payment_sent' => 'Αναμονή πληρωμής', 'paid' => 'Πληρωμένη', 'active' => 'Σε εξέλιξη', 'completed' => 'Ολοκληρώθηκε'] as $st => $label)
+  @foreach(['new' => 'Νέα προκράτηση', 'payment_sent' => 'Αναμονή προκαταβολής', 'paid' => 'Επιβεβαιωμένη κράτηση', 'active' => 'Σε εξέλιξη', 'completed' => 'Ολοκληρώθηκε'] as $st => $label)
     <span><i class="cal-dot cb-{{ $st }}"></i>{{ $label }}</span>
   @endforeach
   <span><i class="cal-dot cb-block"></i>Κλειστό (σέρβις κ.λπ.)</span>

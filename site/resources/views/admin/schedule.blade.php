@@ -33,7 +33,8 @@
           @if($b->travel_ref) · ✈︎ {{ $b->travel_ref }}@endif</p>
         @if($kind === 'pickup' && $b->extras->isNotEmpty())<p class="muted">Πρόσθετα: {{ $b->extras->map(fn ($x) => ($x->quantity > 1 ? $x->quantity.'× ' : '').$x->extra->name_el)->implode(', ') }}</p>@endif
         @if($b->customer_notes)<p class="sched-note">{{ $b->customer_notes }}</p>@endif
-        @if($kind === 'pickup' && ! in_array($b->status, ['paid', 'active'], true))<p class="sched-warn">Δεν έχει πληρωθεί · ποσό {{ $b->amount ? number_format($b->amount, 2, ',', '.').' €' : 'δεν έχει οριστεί' }}</p>@endif
+        @if($kind === 'pickup' && $b->isPre())<p class="sched-warn">Προκράτηση χωρίς προκαταβολή · ποσό {{ $b->total() !== null ? number_format($b->total(), 2, ',', '.').' €' : 'δεν έχει οριστεί' }}</p>
+        @elseif($kind === 'pickup' && ($bal = $b->balance()) > 0)<p class="sched-warn">Είσπραξη υπολοίπου: {{ number_format($bal, 2, ',', '.') }} €</p>@endif
       </div>
       <div class="sched-cust">
         <b>{{ $c->full_name }}</b>

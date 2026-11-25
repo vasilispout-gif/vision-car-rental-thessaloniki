@@ -16,6 +16,7 @@ class SettingsController extends Controller
         'whatsapp' => 'WhatsApp (αριθμός χωρίς +)',
         'email' => 'Email επικοινωνίας',
         'notify_email' => 'Email για ειδοποιήσεις νέων κρατήσεων',
+        'deposit_percent' => 'Προκαταβολή (% του συνόλου)',
         'address' => 'Διεύθυνση',
         'instagram' => 'Instagram (link)',
         'facebook' => 'Facebook (link)',
@@ -25,6 +26,7 @@ class SettingsController extends Controller
     public const TEXTS = [
         'terms_el' => 'Όροι ενοικίασης',
         'privacy_el' => 'Πολιτική απορρήτου',
+        'deposit_instructions' => 'Οδηγίες πληρωμής προκαταβολής (μπαίνουν στο email αιτήματος)',
     ];
 
     public function index()
@@ -41,6 +43,7 @@ class SettingsController extends Controller
         $rules = array_fill_keys(array_keys(self::FIELDS), ['nullable', 'string', 'max:190']);
         $rules['email'] = ['nullable', 'email', 'max:190'];
         $rules['notify_email'] = ['nullable', 'email', 'max:190'];
+        $rules['deposit_percent'] = ['nullable', 'integer', 'min:0', 'max:100'];
         foreach ($request->validate($rules) as $key => $value) {
             Setting::put($key, $value);
         }

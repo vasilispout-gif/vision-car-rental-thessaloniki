@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             'whatsapp' => '306982972504',
             'email' => 'visionmykonos@gmail.com',
             'notify_email' => 'visionmykonos@gmail.com',
+            'deposit_percent' => '30',
             'address' => 'Ορνός, Μύκονος',
             'instagram' => 'https://www.instagram.com/vision_car_rental/',
             'facebook' => 'https://web.facebook.com/visionrentacars/',

@@ -1,10 +1,10 @@
 @extends('admin.layout')
-@section('title', $editing ? 'Αλλαγή '.$booking->reference : 'Νέα κράτηση')
+@section('title', $editing ? 'Αλλαγή '.$booking->reference : 'Νέα προκράτηση')
 @section('content')
 <div class="top">
   <div>
-    <a class="crumb" href="{{ $editing ? route('admin.bookings.show', $booking) : route('admin.bookings.index') }}">← {{ $editing ? $booking->reference : 'Κρατήσεις' }}</a>
-    <h1>{{ $editing ? 'Αλλαγή κράτησης '.$booking->reference : 'Νέα κράτηση' }}</h1>
+    <a class="crumb" href="{{ $editing ? route('admin.bookings.show', $booking) : route('admin.prebookings.index') }}">← {{ $editing ? $booking->reference : 'Προκρατήσεις' }}</a>
+    <h1>{{ $editing ? 'Αλλαγή '.$booking->reference : 'Νέα προκράτηση' }}</h1>
   </div>
 </div>
 
@@ -106,9 +106,9 @@
 
       <section class="card"><div class="card-body" style="display:grid;gap:.8rem">
         @unless($editing)
-          <label class="check"><input type="checkbox" name="send_email" value="1" @checked(old('send_email', true))><span>Αποστολή email επιβεβαίωσης στον πελάτη (αν έχει email)</span></label>
+          <label class="check"><input type="checkbox" name="send_email" value="1" @checked(old('send_email', true))><span>Αποστολή email «λάβαμε την προκράτησή σας» στον πελάτη (αν έχει email)</span></label>
         @endunless
-        <button class="btn btn-primary" type="submit">{{ $editing ? 'Αποθήκευση αλλαγών' : 'Καταχώρηση κράτησης' }}</button>
+        <button class="btn btn-primary" type="submit">{{ $editing ? 'Αποθήκευση αλλαγών' : 'Καταχώρηση προκράτησης' }}</button>
         @if($editing)<a class="btn btn-ghost" href="{{ route('admin.bookings.show', $booking) }}">Άκυρο</a>@endif
       </div></section>
     </div>

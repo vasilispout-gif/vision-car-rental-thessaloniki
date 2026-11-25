@@ -43,7 +43,7 @@ class AdminBookingFormTest extends TestCase
 
     public function test_staff_creates_phone_booking_without_email(): void
     {
-        $this->actingAs($this->staff)->get('/admin/bookings/create')->assertOk()->assertSee('Νέα κράτηση');
+        $this->actingAs($this->staff)->get('/admin/bookings/create')->assertOk()->assertSee('Νέα προκράτηση');
         $res = $this->actingAs($this->staff)->post('/admin/bookings', $this->form());
         $b = Booking::firstOrFail();
         $res->assertRedirect(route('admin.bookings.show', $b));
@@ -110,9 +110,10 @@ class AdminBookingFormTest extends TestCase
     {
         $this->actingAs($this->staff)->post('/admin/bookings', $this->form());
         $b = Booking::first();
-        $this->actingAs($this->staff)->post("/admin/bookings/{$b->id}/status", ['action' => 'paid_office']);
+        $this->actingAs($this->staff)->post("/admin/bookings/{$b->id}/payments", ['pay_amount' => 120, 'method' => 'cash']);
         $this->assertSame('paid', $b->fresh()->status);
         $this->assertSame('office', $b->payments()->value('provider'));
+        $this->assertSame('full', $b->payments()->value('kind'));
     }
 
     public function test_customer_details_can_be_edited(): void

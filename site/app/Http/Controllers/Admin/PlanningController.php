@@ -59,7 +59,7 @@ class PlanningController extends Controller
     public function schedule(Request $request)
     {
         $date = $request->filled('date') ? Carbon::parse($request->query('date'))->startOfDay() : today();
-        $with = ['customer', 'vehicle', 'pickupLocation', 'returnLocation', 'extras.extra'];
+        $with = ['customer', 'vehicle', 'pickupLocation', 'returnLocation', 'extras.extra', 'payments'];
 
         $pickups = Booking::with($with)->whereNotIn('status', ['cancelled'])
             ->whereBetween('pickup_at', [$date, $date->copy()->endOfDay()])->orderBy('pickup_at')->get();

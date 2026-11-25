@@ -58,7 +58,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('bookings/{booking}/contract/send', [BookingController::class, 'sendContract'])->name('bookings.contract.send');
 
         // Planning (admin + staff)
-        Route::get('calendar', [PlanningController::class, 'calendar'])->name('calendar');
         Route::get('schedule', [PlanningController::class, 'schedule'])->name('schedule');
 
         // Customers (admin + staff)

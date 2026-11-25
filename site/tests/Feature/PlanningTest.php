@@ -26,7 +26,7 @@ class PlanningTest extends TestCase
         ]);
     }
 
-    public function test_calendar_and_schedule_show_bookings_to_staff(): void
+    public function test_schedule_shows_bookings_to_staff(): void
     {
         $this->seed(FleetSeeder::class);
         $staff = User::create(['name' => 'S', 'email' => 's@v.local', 'password' => 'x', 'role' => 'staff', 'is_active' => true]);
@@ -35,9 +35,6 @@ class PlanningTest extends TestCase
         $this->booking('mini', today()->subDays(3)->setTime(9, 0), today()->setTime(18, 0), 'active', 'Returner');
         $this->booking('panda', today()->setTime(11, 0), today()->addDay()->setTime(11, 0), 'cancelled', 'Cancelled');
 
-        $this->actingAs($staff)->get('/admin/calendar')->assertOk()
-            ->assertSee('Pickupson')->assertSee('Overlapper')->assertSee('Returner')->assertDontSee('Cancelled');
-        $this->actingAs($staff)->get('/admin/calendar?days=31&start='.today()->addMonth()->toDateString())->assertOk()->assertDontSee('Pickupson');
 
         $this->actingAs($staff)->get('/admin/schedule')->assertOk()
             ->assertSeeInOrder(['Παραδόσεις', 'Pickupson', 'Επιστροφές', 'Returner'])->assertDontSee('Cancelled');

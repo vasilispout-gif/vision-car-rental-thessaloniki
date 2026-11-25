@@ -27,7 +27,7 @@ class AuthController extends Controller
         $request->session()->regenerate();
         $request->user()->forceFill(['last_login_at' => now()])->save();
 
-        return redirect()->intended(route('admin.prebookings.index'));
+        return redirect()->intended(route('admin.schedule'));
     }
 
     public function logout(Request $request)

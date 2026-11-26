@@ -64,8 +64,9 @@ const at = (dateStr, time) => { const [y,m,dd]=dateStr.split('-').map(Number); c
 const loc = id => LOCS.find(l=>l.id===id) || {};
 const place = (id, addr, full) => id==='custom' && addr ? addr : (full ? loc(id).name : loc(id).short);
 const carById = id => CARS.find(c=>c.id===id);
-const img = (c, i=0) => c.imgs[i] || c.imgs[0] || M+'soon.jpg';
-const photo = (c, extra='', i=0) => `<img src="${img(c,i)}" alt="${esc(c.name)}" loading="lazy" style="object-position:${c.pos||'50% 55%'}"${extra}>${c.soon?'<span class="soon">Φωτογραφία σύντομα</span>':''}`;
+const img = (c, i=0) => c.imgs[i] || c.imgs[0] || M+'soon.webp';
+const thumb = (c, i=0) => (c.th && (c.th[i] || c.th[0])) || img(c,i);
+const photo = (c, extra='', i=0, big=false) => `<img src="${big?img(c,i):thumb(c,i)}" alt="${esc(c.name)}" loading="lazy" style="object-position:${c.pos||'50% 55%'}"${extra}>${c.soon?'<span class="soon">Φωτογραφία σύντομα</span>':''}`;
 const dw = n => n===1 ? 'ημέρα' : 'ημέρες';
 const TYPE_NAME = {car:'Αυτοκίνητο', atv:'ATV / Buggy', moto:'Scooter'};
 const TODAY = new Date(); TODAY.setHours(0,0,0,0);
@@ -220,7 +221,7 @@ function renderHome(){
 }
 function initStatic(){
   $('#reel-list').innerHTML = REELS.map((r,i)=>`<button type="button" class="reel" data-reel="${i}" aria-label="Βίντεο: ${esc(r.cap)}">
-    <img src="${VID}${r.id}.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none" poster="${VID}${r.id}.jpg" data-src="${VID}${r.id}.mp4"></video>
+    <img src="${VID}${r.id}.webp" alt="" loading="lazy"><video muted loop playsinline preload="none" poster="${VID}${r.id}.webp" data-src="${VID}${r.id}-loop.mp4"></video>
     <span class="play">${icon('play','style="width:22px;height:22px"')}</span><span class="cap">${esc(r.cap)}</span></button>`).join('');
   const canHover = matchMedia('(hover:hover)').matches;
   document.querySelectorAll('.reel').forEach(el=>{
@@ -240,18 +241,24 @@ const isMobile = () => matchMedia('(max-width:860px)').matches;
 function initSlider(){
   const root=$('#slider'), wrap=$('#slides'), tabs=$('#slide-tabs'), pauseBtn=$('#sl-pause');
   wrap.innerHTML = SLIDES.map((s,i)=>`<article class="slide" id="slide-${s.id}" role="tabpanel" aria-roledescription="slide" aria-labelledby="tab-${s.id}">
-    <picture class="${s.video?'desk-only':''}"><source media="(max-width:860px)" srcset="${M}${s.mob}.jpg"><img class="slide-img" src="${M}${s.desk}.jpg" alt="" ${i?'loading="lazy"':''}></picture>
-    ${s.video?`<video class="slide-img mob-only" muted loop playsinline preload="none" poster="${M}${s.mob}.jpg" data-src="${VID}${s.video}.mp4"></video>`:''}
+    <picture class="${s.video?'desk-only':''}"><source media="(max-width:860px)" ${i?'data-':''}srcset="${M}${s.mob}.webp"><img class="slide-img" ${i?'data-':''}src="${M}${s.desk}.webp" alt="" ${i?'':'fetchpriority="high"'}></picture>
+    ${s.video?`<video class="slide-img mob-only" muted loop playsinline preload="none" ${i?'data-':''}poster="${M}${s.mob}.webp" data-src="${VID}${s.video}-loop.mp4"></video>`:''}
     <div class="wrap slide-inner"><div class="slide-copy"><p class="eyebrow">${s.eyebrow}</p>${i===0?`<h1 class="disp slide-title">${s.title}</h1>`:`<h2 class="disp slide-title">${s.title}</h2>`}<p class="slide-text">${s.text}</p>
       <div class="slide-cta">${s.cta.map(c=>`<button type="button" class="btn ${c.primary?'btn-primary':'btn-line'}" ${c.qv?`data-qv="${c.qv}"`:c.type?`data-type="${c.type}"`:`data-go="${c.go}"`}${c.pick?` data-pick-loc="${c.pick}"`:''}${c.cat?` data-cat="${c.cat}"`:''}${c.chauffeur?' data-chauffeur="1"':''}>${c.t}</button>`).join('')}</div></div>
-      ${s.phone?`<div class="phone" aria-hidden="true"><video muted loop playsinline preload="none" poster="${VID}${s.phone}.jpg" data-src="${VID}${s.phone}.mp4"></video><span class="ig">${icon('play','style="width:14px;height:14px"')}@vision_car_rental</span></div>`:''}
+      ${s.phone?`<div class="phone" aria-hidden="true"><video muted loop playsinline preload="none" ${i?'data-':''}poster="${VID}${s.phone}.webp" data-src="${VID}${s.phone}-loop.mp4"></video><span class="ig">${icon('play','style="width:14px;height:14px"')}@vision_car_rental</span></div>`:''}
     </div></article>`).join('');
   tabs.innerHTML = SLIDES.map(s=>`<button type="button" class="slide-tab" role="tab" id="tab-${s.id}" aria-controls="slide-${s.id}" aria-selected="false" tabindex="-1"><span class="bar"><i></i></span><span class="t">${s.tab}</span></button>`).join('');
   const slides=[...wrap.children], tbs=[...tabs.children];
   let cur=0, userPaused=matchMedia('(prefers-reduced-motion: reduce)').matches, holdPaused=false;
   function videosOf(el){ return [...el.querySelectorAll('video')].filter(v=> v.closest('.phone') ? !isMobile() : v.classList.contains('mob-only') ? isMobile() : true); }
+  // Photos of the other slides load only when that slide (or the one before it) is shown.
+  function hydrate(el){ el.querySelectorAll('[data-srcset]').forEach(x=>{ x.srcset=x.dataset.srcset; x.removeAttribute('data-srcset'); });
+    el.querySelectorAll('img[data-src]').forEach(x=>{ x.src=x.dataset.src; x.removeAttribute('data-src'); });
+    el.querySelectorAll('video[data-poster]').forEach(x=>{ x.poster=x.dataset.poster; x.removeAttribute('data-poster'); }); }
   function show(i){
     cur=(i+SLIDES.length)%SLIDES.length;
+    hydrate(slides[cur]);
+    if(!userPaused) setTimeout(()=>hydrate(slides[(cur+1)%slides.length]), 2500);
     slides.forEach((el,j)=>{ const on=j===cur; el.classList.toggle('is-active',on); el.setAttribute('aria-hidden',String(!on)); el.inert=!on;
       el.querySelectorAll('video').forEach(v=>v.pause());
       if(on){ el.querySelectorAll('.slide-img').forEach(im=>{ im.style.animation='none'; void im.offsetWidth; im.style.animation=''; });
@@ -287,9 +294,9 @@ let qv = { car:null, days:3, back:null, i:0 };
 function openQV(id){
   qv.car=carById(id); qv.days=Math.min(21,trip().days); qv.back=document.activeElement; qv.i=0; const c=qv.car;
   $('#qv-body').innerHTML = `<div class="qv-grid">
-    <div class="gallery"><div class="ph">${photo(c,' id="qv-img"')}
+    <div class="gallery"><div class="ph">${photo(c,' id="qv-img"',0,true)}
       ${c.imgs.length>1?`<button type="button" class="round g-nav g-prev" id="g-prev" aria-label="Προηγούμενη φωτογραφία"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="round g-nav g-next" id="g-next" aria-label="Επόμενη φωτογραφία"><svg class="icon" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`:''}</div>
-      ${c.imgs.length>1?`<div class="thumbs" id="thumbs">${c.imgs.map((k,i)=>`<button type="button" data-i="${i}" aria-label="Φωτογραφία ${i+1}" aria-current="${i===0}"><img src="${k}" alt="" loading="lazy"></button>`).join('')}</div>`:''}</div>
+      ${c.imgs.length>1?`<div class="thumbs" id="thumbs">${c.imgs.map((k,i)=>`<button type="button" data-i="${i}" aria-label="Φωτογραφία ${i+1}" aria-current="${i===0}"><img src="${(c.th&&c.th[i])||k}" alt="" loading="lazy"></button>`).join('')}</div>`:''}</div>
     <div class="qv-info">
       <p class="eyebrow">${TYPE_NAME[c.type]} · ${c.catName}</p>
       <h2 id="qv-title">${esc(c.name)}</h2>
@@ -334,8 +341,8 @@ function openLB(kind, i){ lb={kind,i}; modalBack=document.activeElement; renderL
 function renderLB(){
   const list = lb.kind==='reel' ? REELS : GALLERY; lb.i=(lb.i+list.length)%list.length;
   const m=$('#lb-media');
-  if(lb.kind==='reel'){ const r=REELS[lb.i]; m.innerHTML=`<video src="${VID}${r.id}.mp4" poster="${VID}${r.id}.jpg" controls autoplay playsinline loop></video><p class="lb-cap">${esc(r.cap)} · <a href="https://www.instagram.com/vision_car_rental/" target="_blank" rel="noopener">@vision_car_rental</a></p>`; }
-  else { const [n,alt]=GALLERY[lb.i]; m.innerHTML=`<img src="${M}g-${n}.jpg" alt="${esc(alt)}"><p class="lb-cap">${esc(alt)} · ${lb.i+1} / ${GALLERY.length}</p>`; }
+  if(lb.kind==='reel'){ const r=REELS[lb.i]; m.innerHTML=`<video src="${VID}${r.id}.mp4" poster="${VID}${r.id}.webp" controls autoplay playsinline loop></video><p class="lb-cap">${esc(r.cap)} · <a href="https://www.instagram.com/vision_car_rental/" target="_blank" rel="noopener">@vision_car_rental</a></p>`; }
+  else { const [n,alt]=GALLERY[lb.i]; m.innerHTML=`<img src="${M}g-${n}.webp" alt="${esc(alt)}"><p class="lb-cap">${esc(alt)} · ${lb.i+1} / ${GALLERY.length}</p>`; }
 }
 function initModals(){
   $('#qv-close').onclick=()=>closeQV();
@@ -538,7 +545,7 @@ function renderDone(){
   if(!b){ location.hash='home'; return; }
   const car = carById(b.carId); const t = b.trip; const q = b.q;
   $('#flow-main').innerHTML = `
-    <div class="done-hero"><img src="${M}h-windmill.jpg" alt=""><div>
+    <div class="done-hero"><img src="${M}h-windmill.webp" alt=""><div>
       <p class="eyebrow">Λάβαμε την προκράτησή σας</p>
       <h1 class="disp">Ευχαριστούμε, ${esc(b.first)}.</h1>
       <p>Κρατάμε το όχημα για εσάς. Σύντομα θα λάβετε στο <b style="color:#fff">${esc(b.email)}</b> email με ${q.req?'την τελική τιμή και ':''}την προκαταβολή που επιβεβαιώνει την κράτηση.</p>

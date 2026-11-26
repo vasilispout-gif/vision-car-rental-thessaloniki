@@ -42,6 +42,7 @@ class SiteController extends Controller
                     'trans' => $v->transmission,
                     'desc' => (string) $v->description_el,
                     'imgs' => $v->photos->map(fn ($p) => asset($p->path))->values(),
+                    'th' => $v->photos->map(fn ($p) => asset(\App\Support\ImageOptimizer::small($p->path)))->values(),
                     'pos' => $v->photo_position ?: '50% 60%',
                     'rate' => $v->daily_rate === null ? null : (float) $v->daily_rate,
                     'from' => $rates->isEmpty() ? null : $rates->min(),

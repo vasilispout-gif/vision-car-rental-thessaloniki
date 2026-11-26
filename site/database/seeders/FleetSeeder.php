@@ -92,7 +92,7 @@ class FleetSeeder extends Seeder
             $vehicle->photos()->delete();
             for ($p = 1; $p <= $photos; $p++) {
                 $vehicle->photos()->create([
-                    'path' => "images/fleet/".($photoSlug[$slug] ?? $slug)."-{$p}.jpg",
+                    'path' => "images/fleet/".($photoSlug[$slug] ?? $slug)."-{$p}.webp",
                     'alt' => $name,
                     'sort_order' => $p - 1,
                 ]);

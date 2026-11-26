@@ -1,5 +1,8 @@
 @extends('site.layout')
 @push('head')
+{{-- First hero photo: start downloading it before the script builds the slider (faster first paint). --}}
+<link rel="preload" as="image" type="image/webp" href="{{ asset('images/site/h-sunset.webp') }}" media="(min-width: 861px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="{{ asset('images/site/m-windmill.webp') }}" media="(max-width: 860px)" fetchpriority="high">
 <script type="application/ld+json">{!! json_encode([
   '@context' => 'https://schema.org', '@type' => 'AutoRental', 'name' => $s['business_name'],
   'telephone' => $s['phone'], 'email' => $s['email'], 'url' => url('/'), 'image' => asset('images/site/h-sunset.jpg'),
@@ -11,7 +14,7 @@
 <div id="public">
   <header class="site-header">
     <div class="wrap">
-      <a class="logo-link" href="#home" aria-label="Vision, αρχική"><img class="logo" src="{{ asset('images/logo.png') }}" alt="Vision Ενοικιάσεις Αυτοκινήτων"></a>
+      <a class="logo-link" href="#home" aria-label="Vision, αρχική"><img class="logo" src="{{ asset('images/logo.webp') }}" alt="Vision Ενοικιάσεις Αυτοκινήτων" width="338" height="111"></a>
       <nav class="main-nav" aria-label="Κύριο μενού">
         <a href="#fleet">Στόλος</a><a href="#services">Υπηρεσίες</a><a href="#faq">Ερωτήσεις</a><a href="#contact">Επικοινωνία</a>
       </nav>
@@ -73,9 +76,9 @@
         <div class="section-head"><div><p class="eyebrow">Vision Mykonos</p><h2 class="disp section-title">Τι θα οδηγήσετε;</h2></div>
           <p class="section-lead">Από Range Rover και Jeep μέχρι ATV, buggy και scooter. Επιλέξτε τον τρόπο που θα ζήσετε το νησί.</p></div>
         <div class="types">
-          <button type="button" class="type" data-type="car"><img src="{{ asset('images/site') }}/t-cars.jpg" alt="" loading="lazy"><div class="type-body"><div><h3>Αυτοκίνητα</h3><p>SUV, 4x4, cabrio, μικρά και VIP Van</p></div><span class="arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
-          <button type="button" class="type" data-type="atv"><img src="{{ asset('images/site') }}/t-atv.jpg" alt="" loading="lazy" style="object-position:50% 40%"><div class="type-body"><div><h3>ATV &amp; Buggy</h3><p>CFMOTO και Polaris RZR για κάθε παραλία</p></div><span class="arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
-          <button type="button" class="type" data-type="moto"><img src="{{ asset('images/site') }}/t-moto.jpg" alt="" loading="lazy"><div class="type-body"><div><h3>Scooter</h3><p>Εύκολο παρκάρισμα στη Χώρα</p></div><span class="arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
+          <button type="button" class="type" data-type="car"><img src="{{ asset('images/site') }}/t-cars.webp" alt="" loading="lazy"><div class="type-body"><div><h3>Αυτοκίνητα</h3><p>SUV, 4x4, cabrio, μικρά και VIP Van</p></div><span class="arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
+          <button type="button" class="type" data-type="atv"><img src="{{ asset('images/site') }}/t-atv.webp" alt="" loading="lazy" style="object-position:50% 40%"><div class="type-body"><div><h3>ATV &amp; Buggy</h3><p>CFMOTO και Polaris RZR για κάθε παραλία</p></div><span class="arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
+          <button type="button" class="type" data-type="moto"><img src="{{ asset('images/site') }}/t-moto.webp" alt="" loading="lazy"><div class="type-body"><div><h3>Scooter</h3><p>Εύκολο παρκάρισμα στη Χώρα</p></div><span class="arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
         </div>
       </div>
     </section>
@@ -134,9 +137,9 @@
         <div class="section-head"><div><p class="eyebrow">Υπηρεσίες</p><h2 class="disp section-title">Car rentals · ATVs · Transfers</h2></div>
           <p class="section-lead">Ό,τι χρειάζεστε για να κινηθείτε στη Μύκονο, από την άφιξη μέχρι την αναχώρηση.</p></div>
         <div class="svc-grid">
-          <article class="svc"><img src="{{ asset('images/site') }}/s-cars.jpg" alt="Range Rover και Jeep στον φάρο του Αρμενιστή" loading="lazy"><div class="svc-body"><h3>Ενοικίαση αυτοκινήτων</h3><p>Από μικρά αυτοκίνητα για τη Χώρα μέχρι Range Rover, Jeep και cabrio για τις πιο όμορφες διαδρομές.</p><button type="button" class="btn btn-primary btn-sm" data-type="car">Δείτε τα αυτοκίνητα</button></div></article>
-          <article class="svc"><img src="{{ asset('images/site') }}/s-atv.jpg" alt="Ζευγάρι σε ATV CFMOTO στην παραλία" loading="lazy" style="object-position:50% 35%"><div class="svc-body"><h3>ATV &amp; Buggy</h3><p>Η πιο διασκεδαστική επιλογή για τις παραλίες και τους χωματόδρομους του νησιού. Κράνη μαζί.</p><button type="button" class="btn btn-line btn-sm" data-type="atv">Δείτε τα ATV</button></div></article>
-          <article class="svc"><img src="{{ asset('images/site') }}/s-transfer.jpg" alt="Οδηγός της Vision δίπλα σε Mercedes V-Class στο αεροδρόμιο" loading="lazy" style="object-position:50% 30%"><div class="svc-body"><h3>Transfers</h3><p>Μεταφορές με Mercedes V-Class και Range Rover από το αεροδρόμιο και τα λιμάνια, με επαγγελματία οδηγό.</p><button type="button" class="btn btn-line btn-sm" data-go="book" data-pick-loc="airport" data-chauffeur="1">Κλείστε transfer</button></div></article>
+          <article class="svc"><img src="{{ asset('images/site') }}/s-cars.webp" alt="Range Rover και Jeep στον φάρο του Αρμενιστή" loading="lazy"><div class="svc-body"><h3>Ενοικίαση αυτοκινήτων</h3><p>Από μικρά αυτοκίνητα για τη Χώρα μέχρι Range Rover, Jeep και cabrio για τις πιο όμορφες διαδρομές.</p><button type="button" class="btn btn-primary btn-sm" data-type="car">Δείτε τα αυτοκίνητα</button></div></article>
+          <article class="svc"><img src="{{ asset('images/site') }}/s-atv.webp" alt="Ζευγάρι σε ATV CFMOTO στην παραλία" loading="lazy" style="object-position:50% 35%"><div class="svc-body"><h3>ATV &amp; Buggy</h3><p>Η πιο διασκεδαστική επιλογή για τις παραλίες και τους χωματόδρομους του νησιού. Κράνη μαζί.</p><button type="button" class="btn btn-line btn-sm" data-type="atv">Δείτε τα ATV</button></div></article>
+          <article class="svc"><img src="{{ asset('images/site') }}/s-transfer.webp" alt="Οδηγός της Vision δίπλα σε Mercedes V-Class στο αεροδρόμιο" loading="lazy" style="object-position:50% 30%"><div class="svc-body"><h3>Transfers</h3><p>Μεταφορές με Mercedes V-Class και Range Rover από το αεροδρόμιο και τα λιμάνια, με επαγγελματία οδηγό.</p><button type="button" class="btn btn-line btn-sm" data-go="book" data-pick-loc="airport" data-chauffeur="1">Κλείστε transfer</button></div></article>
         </div>
       </div>
     </section>
@@ -163,7 +166,7 @@
 
     <section class="section">
       <div class="wrap shop">
-        <div class="ph"><img src="{{ asset('images/site') }}/shop.jpg" alt="Το κατάστημα της Vision στον Ορνό με scooter και ATV" loading="lazy"></div>
+        <div class="ph"><img src="{{ asset('images/site') }}/shop.webp" alt="Το κατάστημα της Vision στον Ορνό με scooter και ATV" loading="lazy"></div>
         <div>
           <p class="eyebrow">Το κατάστημά μας</p>
           <h2 class="disp section-title">Στον Ορνό, δίπλα στη θάλασσα</h2>
@@ -187,7 +190,7 @@
     </section>
 
     <section class="cta-band">
-      <img src="{{ asset('images/site') }}/h-sunset.jpg" alt="" loading="lazy">
+      <img src="{{ asset('images/site') }}/h-sunset.webp" alt="" loading="lazy">
       <div class="wrap"><h2 class="disp">Η Μύκονος σας περιμένει.</h2><a class="btn btn-primary" href="#book">Ελέγξτε διαθεσιμότητα</a></div>
     </section>
   </main>
@@ -204,7 +207,7 @@
   <footer class="site-footer" id="contact">
     <div class="wrap cols">
       <div>
-        <img class="logo" src="{{ asset('images/logo.png') }}" alt="Vision Ενοικιάσεις Αυτοκινήτων" style="height:44px">
+        <img class="logo" src="{{ asset('images/logo.webp') }}" alt="Vision Ενοικιάσεις Αυτοκινήτων" style="height:44px">
         <p style="margin-top:1rem;max-width:22rem">Car rentals, ATVs &amp; transfers στη Μύκονο. Παράδοση σε αεροδρόμιο, λιμάνια, ξενοδοχεία και βίλες.</p>
       </div>
       <div><h4>Επικοινωνία</h4><ul>

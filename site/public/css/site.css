@@ -461,3 +461,12 @@ legend{font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppe
 .crumb-back{color:var(--muted);text-decoration:none;font-size:.9rem}
 .crumb-back:hover{color:var(--ink)}
 button:disabled{opacity:.6;cursor:progress}
+
+/* Touch screens: every tap target at least ~44px tall (Google mobile usability). */
+@media (pointer:coarse){
+  .btn-sm{min-height:44px;padding:.6rem .95rem}
+  .chip{min-height:44px}
+  .lang button{min-height:36px;min-width:42px}
+  .slide-tab{padding-top:.9rem;padding-bottom:.6rem;margin-top:-.5rem}
+  .site-footer li a,.site-footer p a,.foot-bottom a{display:inline-block;padding-block:.55rem}
+}

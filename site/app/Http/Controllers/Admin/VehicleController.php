@@ -8,6 +8,7 @@ use App\Models\SeasonalRate;
 use App\Models\Vehicle;
 use App\Models\VehicleBlock;
 use App\Models\VehiclePhoto;
+use App\Support\ImageOptimizer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
@@ -82,6 +83,12 @@ class VehicleController extends Controller
         foreach ($request->file('photos') as $file) {
             $name = $vehicle->slug.'-'.Str::lower(Str::random(8)).'.'.$file->extension();
             $file->move(public_path(self::PHOTO_DIR), $name);
+            // Web-ready WebP (large + small for cards); phone photos shrink from MBs to ~150 KB.
+            try {
+                $name = basename(ImageOptimizer::toWebp(public_path(self::PHOTO_DIR.'/'.$name)));
+            } catch (\Throwable $e) {
+                report($e); // keep the original if the server cannot convert it
+            }
             $vehicle->photos()->create(['path' => self::PHOTO_DIR.'/'.$name, 'alt' => $vehicle->name, 'sort_order' => $next++]);
         }
 
@@ -114,7 +121,7 @@ class VehicleController extends Controller
     {
         abort_unless($photo->vehicle_id === $vehicle->id, 404);
         if (str_starts_with($photo->path, self::PHOTO_DIR.'/') && ! VehiclePhoto::where('path', $photo->path)->where('id', '!=', $photo->id)->exists()) {
-            File::delete(public_path($photo->path));
+            File::delete([public_path($photo->path), public_path(preg_replace('/\.webp$/i', '-sm.webp', $photo->path))]);
         }
         $photo->delete();
 

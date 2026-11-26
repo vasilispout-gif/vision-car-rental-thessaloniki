@@ -3,7 +3,7 @@
 @section('body')
 <header class="site-header">
   <div class="wrap">
-    <a class="logo-link" href="{{ route('home') }}" aria-label="Vision, αρχική"><img class="logo" src="{{ asset('images/logo.png') }}" alt="Vision Ενοικιάσεις Αυτοκινήτων"></a>
+    <a class="logo-link" href="{{ route('home') }}" aria-label="Vision, αρχική"><img class="logo" src="{{ asset('images/logo.webp') }}" alt="Vision Ενοικιάσεις Αυτοκινήτων"></a>
     <a class="btn btn-primary btn-sm header-cta" href="{{ route('home') }}#book">Κράτηση</a>
   </div>
 </header>

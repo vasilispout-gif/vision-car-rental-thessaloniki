@@ -2,7 +2,9 @@
 @section('title', 'Πελατολόγιο')
 @section('content')
 <div class="top"><h1>Πελατολόγιο</h1>
-  <a class="btn btn-ghost" href="{{ route('admin.customers.export', request()->only('q', 'marketing')) }}">Εξαγωγή σε Excel (CSV)</a></div>
+  <div class="actions" style="display:flex;gap:.6rem;flex-wrap:wrap">
+    @can('admin')<a class="btn btn-primary" href="{{ route('admin.customers.import') }}">Εισαγωγή από Excel</a>@endcan
+    <a class="btn btn-ghost" href="{{ route('admin.customers.export', request()->only('q', 'marketing')) }}">Εξαγωγή σε Excel (CSV)</a></div></div>
 <div class="kpis">
   <div class="kpi"><small>Πελάτες</small><b class="num">{{ $total }}</b></div>
   <a class="kpi" href="{{ route('admin.customers.index', ['marketing' => 1]) }}"><small>Δέχονται προσφορές</small><b class="num">{{ $consenting }}</b></a>
@@ -26,7 +28,7 @@
         <td>{!! $c->marketing_consent ? '<span class="pill st-yes">Ναι</span>' : '<span class="pill st-no">Όχι</span>' !!}</td>
       </tr>
     @empty
-      <tr><td colspan="7" class="empty">Δεν βρέθηκαν πελάτες. Δημιουργούνται αυτόματα με κάθε κράτηση από το site.</td></tr>
+      <tr><td colspan="7" class="empty">Δεν βρέθηκαν πελάτες. Δημιουργούνται αυτόματα με κάθε κράτηση από το site, ή περάστε το υπάρχον πελατολόγιο με «Εισαγωγή από Excel».</td></tr>
     @endforelse
     </tbody></table></div>
   @include('admin.partials.pager', ['paginator' => $customers])

@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\BookingController;
 use App\Http\Controllers\Admin\BookingFormController;
 use App\Http\Controllers\Admin\CustomerController;
+use App\Http\Controllers\Admin\CustomerImportController;
 use App\Http\Controllers\Admin\PlanningController;
 use App\Http\Controllers\Admin\PricingController;
 use App\Http\Controllers\Admin\SettingsController;
@@ -63,8 +64,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Customers (admin + staff)
         Route::get('customers', [CustomerController::class, 'index'])->name('customers.index');
         Route::get('customers/export', [CustomerController::class, 'export'])->name('customers.export');
-        Route::get('customers/{customer}', [CustomerController::class, 'show'])->name('customers.show');
-        Route::patch('customers/{customer}', [CustomerController::class, 'update'])->name('customers.update');
+        Route::get('customers/{customer}', [CustomerController::class, 'show'])->name('customers.show')->whereNumber('customer');
+        Route::patch('customers/{customer}', [CustomerController::class, 'update'])->name('customers.update')->whereNumber('customer');
 
         // Own account
         Route::get('account', [AccountController::class, 'edit'])->name('account.edit');
@@ -72,6 +73,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // Admin only
         Route::middleware('can:admin')->group(function () {
+            Route::get('customers/import', [CustomerImportController::class, 'create'])->name('customers.import');
+            Route::post('customers/import', [CustomerImportController::class, 'upload'])->name('customers.import.upload');
+            Route::get('customers/import/{token}', [CustomerImportController::class, 'map'])->name('customers.import.map');
+            Route::post('customers/import/{token}', [CustomerImportController::class, 'run'])->name('customers.import.run');
             Route::get('fleet', [VehicleController::class, 'index'])->name('fleet.index');
             Route::get('pricing', [PricingController::class, 'index'])->name('pricing.index');
             Route::put('pricing', [PricingController::class, 'save'])->name('pricing.save');

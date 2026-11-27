@@ -39,17 +39,7 @@
 @endpush
 @section('body')
 <div id="public">
-  <header class="site-header">
-    <div class="wrap">
-      <a class="logo-link" href="#home" aria-label="Vision, αρχική"><img class="logo" src="{{ asset('images/logo.webp') }}" alt="Vision Ενοικιάσεις Αυτοκινήτων" width="338" height="111"></a>
-      <nav class="main-nav" aria-label="Κύριο μενού">
-        <a href="#fleet">Στόλος</a><a href="#services">Υπηρεσίες</a><a href="#faq">Ερωτήσεις</a><a href="#contact">Επικοινωνία</a>
-      </nav>
-      <a class="hdr-phone" href="tel:{{ $phoneTel }}"><span>Κρατήσεις 24/7</span><b>{{ $s['phone'] }}</b></a>
-      <div class="lang" role="group" aria-label="Γλώσσα"><button type="button" aria-pressed="true">ΕΛ</button><button type="button" aria-pressed="false" id="lang-en">EN</button></div>
-      <a class="btn btn-primary btn-sm header-cta" href="#book">Κράτηση</a>
-    </div>
-  </header>
+  @include('site.partials.header', ['home' => true])
 
   <main id="view-home">
     <section class="hero" aria-label="Vision Mykonos">
@@ -89,14 +79,7 @@
       </div>
     </section>
 
-    <section class="trust" aria-label="Γιατί Vision">
-      <div class="wrap"><ul>
-        <li><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/><path d="M7 15h3"/></svg><div><b>Κράτηση χωρίς κάρτα</b><span>Πληρώνετε με ασφαλές link Viva Wallet μετά την επιβεβαίωση.</span></div></li>
-        <li><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>Παράδοση όπου βρίσκεστε</b><span>Αεροδρόμιο, λιμάνια, ξενοδοχείο ή βίλα.</span></div></li>
-        <li><svg class="icon" viewBox="0 0 24 24"><path d="M4 15a8 8 0 0 1 16 0v2H4z"/><path d="M12 7v4M4 17h16"/></svg><div><b>Κράνη μαζί</b><span>Σε κάθε ATV, buggy και scooter.</span></div></li>
-        <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><b>Οδική βοήθεια 24/7</b><span>Σε όλη τη διάρκεια της ενοικίασης.</span></div></li>
-      </ul></div>
-    </section>
+    @include('site.partials.trust')
 
     <section class="section intro" id="about">
       <div class="wrap intro-grid">
@@ -106,9 +89,9 @@
           <p class="intro-lead">Αυτοκίνητα, ATV, buggy και scooter με παράδοση στο αεροδρόμιο, στο λιμάνι ή στο ξενοδοχείο σας.</p>
         </div>
         <div class="intro-text">
-          <p>Η Vision είναι εταιρεία ενοικίασης αυτοκινήτων και οχημάτων με κατάστημα στον Ορνό της Μυκόνου. Νοικιάζουμε μικρά αυτοκίνητα, SUV και 4x4, cabrio, ATV, buggy και scooter, και κάνουμε transfers με Mercedes V-Class και Range Rover με επαγγελματία οδηγό. Σας παραδίδουμε το όχημα στο αεροδρόμιο της Μυκόνου, στο νέο λιμάνι, στο ξενοδοχείο ή στη βίλα σας, και το παραλαμβάνουμε από όπου σας βολεύει στο τέλος της ενοικίασης.</p>
+          <p>Η Vision είναι εταιρεία ενοικίασης αυτοκινήτων και οχημάτων με κατάστημα στον Ορνό της Μυκόνου. Νοικιάζουμε <a href="{{ route('category', 'small') }}">μικρά αυτοκίνητα</a>, <a href="{{ route('category', 'crossover-suv') }}">SUV</a> και <a href="{{ route('category', '4x4') }}">4x4</a>, <a href="{{ route('category', 'luxury-convertible') }}">cabrio</a>, <a href="{{ route('category', 'atv') }}">ATV</a>, <a href="{{ route('category', 'buggies') }}">buggy</a> και <a href="{{ route('category', 'scooters') }}">scooter</a>, και κάνουμε transfers με <a href="{{ route('category', 'vip-van') }}">Mercedes V-Class</a> και Range Rover με επαγγελματία οδηγό. Σας παραδίδουμε το όχημα στο αεροδρόμιο της Μυκόνου, στο νέο λιμάνι, στο ξενοδοχείο ή στη βίλα σας, και το παραλαμβάνουμε από όπου σας βολεύει στο τέλος της ενοικίασης.</p>
           <h2>Ποιο όχημα για ποια Μύκονο</h2>
-          <p>Για τη Χώρα, τη Μικρή Βενετία και τα στενά δρομάκια του νησιού, ένα μικρό αυτοκίνητο όπως το Fiat Panda, το Kia Picanto ή το Toyota Aygo παρκάρει εύκολα. Για οικογένειες και παρέες με βαλίτσες, το Kia Stonic, το Peugeot 2008 και το Mercedes Vito έχουν χώρο για όλους. Για τις παραλίες του νότου και τους χωματόδρομους του βόρειου νησιού, τα ATV CFMOTO και το Polaris RZR είναι η πιο διασκεδαστική επιλογή, ενώ για το ηλιοβασίλεμα στον φάρο του Αρμενιστή, το Jeep Wrangler, το Fiat 500 Cabrio και το Mini Cooper Cabrio κάνουν τη διαδρομή μέρος της εμπειρίας. Για scooter στη Μύκονο, το Scooter 125cc είναι ιδανικό για γρήγορες μετακινήσεις και εύκολο παρκάρισμα.</p>
+          <p>Για τη Χώρα, τη Μικρή Βενετία και τα στενά δρομάκια του νησιού, ένα μικρό αυτοκίνητο όπως το Fiat Panda, το Kia Picanto ή το Toyota Aygo παρκάρει εύκολα. Για <a href="{{ route('category', 'large') }}">οικογένειες</a> και παρέες με βαλίτσες, το Kia Stonic, το Peugeot 2008 και το Mercedes Vito έχουν χώρο για όλους. Για τις παραλίες του νότου και τους χωματόδρομους του βόρειου νησιού, τα ATV CFMOTO και το Polaris RZR είναι η πιο διασκεδαστική επιλογή, ενώ για το ηλιοβασίλεμα στον φάρο του Αρμενιστή, το Jeep Wrangler, το Fiat 500 Cabrio και το Mini Cooper Cabrio κάνουν τη διαδρομή μέρος της εμπειρίας. Για <a href="{{ route('category', 'scooters') }}">scooter στη Μύκονο</a>, το Scooter 125cc είναι ιδανικό για γρήγορες μετακινήσεις και εύκολο παρκάρισμα.</p>
           <h2>Κράτηση χωρίς κάρτα, βοήθεια όλο το 24ωρο</h2>
           <p>Κάνετε την κράτηση online σε λίγα λεπτά, χωρίς λογαριασμό και χωρίς πιστωτική κάρτα. Επιβεβαιώνουμε τη διαθεσιμότητα και την τελική τιμή, πληρώνετε μια μικρή προκαταβολή με ασφαλές link Viva Wallet και το υπόλοιπο στην παραλαβή. Σε κάθε ATV, buggy και scooter δίνουμε κράνη, και σε όλη τη διάρκεια της ενοικίασης έχετε οδική βοήθεια 24/7.</p>
         </div>
@@ -133,12 +116,7 @@
           <div class="chips" id="home-chips" role="group" aria-label="Κατηγορία"></div></div>
         <div class="tiles" id="home-tiles">
           @foreach($data['vehicles'] as $v)
-            <article class="tile" data-qv="{{ $v['id'] }}">
-              <div class="ph"><span class="tag-cat">{{ $v['catName'] }}</span>@if(count($v['th']))<img src="{{ $v['th'][0] }}" alt="{{ $v['name'] }} για ενοικίαση στη Μύκονο" loading="lazy" style="object-position:{{ $v['pos'] }}">@endif</div>
-              <div class="tile-body"><h3 class="tile-name">{{ $v['name'] }}</h3>
-                <div class="specs">@if($v['type'] === 'car')<span>{{ $v['seats'] }} θέσεις</span>@if($v['doors'])<span>{{ $v['doors'] }} πόρτες</span>@endif<span>{{ $v['trans'] === 'A' ? 'Αυτόματο' : 'Χειροκίνητο' }}</span>@else<span>έως {{ $v['seats'] }} άτομα</span><span>Κράνη μαζί</span>@endif</div>
-                <div class="tile-foot">@if($v['from'] !== null)<div class="from">από<b class="num">{{ number_format($v['from'], 0, ',', '.') }} €</b>την ημέρα</div>@else<div class="from">Τιμή<b class="req">κατόπιν αιτήματος</b></div>@endif</div></div>
-            </article>
+            @include('site.partials.tile', ['v' => $v])
           @endforeach
         </div>
       </div>
@@ -256,30 +234,9 @@
     <div class="mobile-bar" id="mobile-bar"></div>
   </div>
 
-  <footer class="site-footer" id="contact">
-    <div class="wrap cols">
-      <div>
-        <img class="logo" src="{{ asset('images/logo.webp') }}" alt="Vision Ενοικιάσεις Αυτοκινήτων" style="height:44px">
-        <p style="margin-top:1rem;max-width:22rem">Car rentals, ATVs &amp; transfers στη Μύκονο. Παράδοση σε αεροδρόμιο, λιμάνια, ξενοδοχεία και βίλες.</p>
-      </div>
-      <div><h4>Επικοινωνία</h4><ul>
-        <li><a href="tel:{{ $phoneTel }}">{{ $s['phone'] }}</a></li>
-        <li><a href="mailto:{{ $s['email'] }}">{{ $s['email'] }}</a></li>
-        <li>{{ $s['address'] }}</li>
-        <li>Ανοιχτά 24 ώρες, 7 ημέρες</li></ul></div>
-      <div><h4>Στόλος</h4><ul id="foot-fleet">@foreach(collect($data['vehicles'])->take(6) as $v)<li><a href="#fleet">{{ $v['name'] }}</a></li>@endforeach</ul></div>
-      <div><h4>Ακολουθήστε μας</h4><ul>
-        <li><a href="{{ $s['instagram'] }}" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="{{ $s['facebook'] }}" target="_blank" rel="noopener">Facebook</a></li>
-        <li><a href="https://api.whatsapp.com/send?phone={{ $s['whatsapp'] }}" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
-    </div>
-    <div class="foot-bottom"><div class="wrap"><span>© {{ date('Y') }} Vision Car Rentals · Μύκονος</span><span><a href="{{ route('terms') }}">Όροι ενοικίασης</a> · <a href="{{ route('privacy') }}">Απόρρητο</a> · <a href="#" data-cookie-settings>Cookies</a> · Ασφαλείς πληρωμές μέσω Viva Wallet</span></div></div>
-  </footer>
+  @include('site.partials.footer')
 
-  <a class="wa" href="https://api.whatsapp.com/send?phone={{ $s['whatsapp'] }}" target="_blank" rel="noopener" aria-label="Μήνυμα στο WhatsApp">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
-    <span>WhatsApp</span>
-  </a>
+  @include('site.partials.wa')
 </div>
 
 <div class="modal-back qv-back" id="qv" hidden>

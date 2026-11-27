@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\Category;
 use App\Models\Extra;
 use App\Models\Location;
 use App\Models\Vehicle;
@@ -12,21 +11,9 @@ class FleetSeeder extends Seeder
 {
     public function run(): void
     {
-        $categories = [
-            ['car', 'Αυτοκίνητα', 'Cars'],
-            ['atv', 'ATV & Buggy', 'ATV & Buggy'],
-            ['moto', 'Scooter', 'Scooters'],
-            ['suv', 'SUV & 4x4', 'SUV & 4x4'],
-            ['cabrio', 'Cabrio', 'Convertibles'],
-            ['small', 'Μικρά', 'Small cars'],
-            ['van', 'VIP Van', 'VIP vans'],
-        ];
-        foreach ($categories as $i => [$slug, $el, $en]) {
-            Category::updateOrCreate(['slug' => $slug], ['name_el' => $el, 'name_en' => $en, 'sort_order' => $i]);
-        }
-
         // Ordered smallest to largest, then ATV/buggy and scooter.
-        // [slug, type, name, label_el, label_en, seats, doors, bags, transmission, photos, categories, description_el]
+        // [slug, type, name, label_el, label_en, seats, doors, bags, transmission, photos, (unused), description_el]
+        // Categories come from App\Support\CategoryCatalog (same addresses as the old site).
         $fleet = [
             ['panda', 'car', 'Fiat Panda', 'Μικρό', 'Small', 4, 5, 1, 'M', 3, ['car', 'small'], null],
             ['picanto', 'car', 'Kia Picanto', 'Μικρό', 'Small', 4, 5, 1, 'M', 3, ['car', 'small'], null],
@@ -37,9 +24,9 @@ class FleetSeeder extends Seeder
                 'Ανοιγόμενη οροφή και αυτόματο κιβώτιο, για άνετη οδήγηση στα στενά της Χώρας και βόλτες προς τις παραλίες.'],
             ['mini', 'car', 'Mini Cooper Cabrio', 'Cabrio', 'Convertible', 4, 2, 1, 'A', 5, ['car', 'cabrio'],
                 'Κατεβάστε την οροφή και ανεβείτε προς την Άνω Μερά με θέα το Αιγαίο.'],
-            ['c3', 'car', 'Citroën C3', 'Μικρό', 'Small', 5, 5, 2, 'M', 3, ['car', 'small'], null],
-            ['corsa', 'car', 'Opel Corsa', 'Μικρό', 'Small', 5, 5, 2, 'A', 3, ['car', 'small'], null],
-            ['clio', 'car', 'Renault Clio', 'Μικρό', 'Small', 5, 5, 2, 'M', 4, ['car', 'small'], null],
+            ['c3', 'car', 'Citroën C3', 'Μεσαίο', 'Medium', 5, 5, 2, 'M', 3, ['car', 'small'], null],
+            ['corsa', 'car', 'Opel Corsa', 'Μεσαίο', 'Medium', 5, 5, 2, 'A', 3, ['car', 'small'], null],
+            ['clio', 'car', 'Renault Clio', 'Μεσαίο', 'Medium', 5, 5, 2, 'M', 4, ['car', 'small'], null],
             ['tipo', 'car', 'Fiat Tipo', 'Οικογενειακό', 'Family', 5, 5, 3, 'M', 4, ['car'], null],
             ['p308', 'car', 'Peugeot 308', 'Οικογενειακό', 'Family', 5, 5, 3, 'A', 4, ['car'], null],
             ['stonic', 'car', 'Kia Stonic', 'Compact SUV', 'Compact SUV', 5, 5, 3, 'M', 4, ['car', 'suv'], null],
@@ -66,8 +53,6 @@ class FleetSeeder extends Seeder
         $crop = ['vclass' => '50% 74%', 'panda' => '50% 62%', 'rzr' => '50% 62%', 'atv' => '50% 74%', 'scooter' => '50% 72%',
             'p308' => '50% 55%', 'corsa' => '50% 55%', 'c3' => '50% 55%', 'picanto' => '50% 55%'];
 
-        $catIds = Category::pluck('id', 'slug');
-
         foreach ($fleet as $i => [$slug, $type, $name, $labelEl, $labelEn, $seats, $doors, $bags, $trans, $photos, $cats, $desc]) {
             $vehicle = Vehicle::updateOrCreate(['slug' => $slug], [
                 'type' => $type,
@@ -87,8 +72,6 @@ class FleetSeeder extends Seeder
                 'photo_position' => $crop[$slug] ?? '50% 60%',
             ]);
 
-            $vehicle->categories()->sync($cats ? collect($cats)->map(fn ($c) => $catIds[$c])->all() : []);
-
             $vehicle->photos()->delete();
             for ($p = 1; $p <= $photos; $p++) {
                 $vehicle->photos()->create([
@@ -98,6 +81,8 @@ class FleetSeeder extends Seeder
                 ]);
             }
         }
+
+        \App\Support\CategoryCatalog::sync();
 
         // [slug, name_el, name_en, description_el, pricing, price, max_total, max_qty, vehicle types]
         $extras = [

@@ -17,39 +17,7 @@ class SiteController extends Controller
 
     public function home()
     {
-        $today = today()->toDateString();
-
-        $vehicles = Vehicle::active()
-            ->with(['photos', 'categories', 'seasonalRates' => fn ($q) => $q->where('ends_on', '>=', $today)->orderBy('starts_on')])
-            ->get()
-            ->map(function (Vehicle $v) {
-                $seasons = $v->seasonalRates->map(fn ($r) => [
-                    'from' => $r->starts_on->toDateString(),
-                    'to' => $r->ends_on->toDateString(),
-                    'rate' => (float) $r->daily_rate,
-                ])->values();
-                $rates = $seasons->pluck('rate')->push($v->daily_rate === null ? null : (float) $v->daily_rate)->filter(fn ($r) => $r !== null);
-
-                return [
-                    'id' => $v->slug,
-                    'type' => $v->type,
-                    'name' => $v->name,
-                    'cats' => $v->categories->pluck('slug')->values(),
-                    'catName' => $v->label_el ?: Vehicle::TYPES[$v->type],
-                    'seats' => $v->seats,
-                    'doors' => $v->doors,
-                    'bags' => $v->bags,
-                    'trans' => $v->transmission,
-                    'desc' => (string) $v->description_el,
-                    'imgs' => $v->photos->map(fn ($p) => asset($p->path))->values(),
-                    'th' => $v->photos->map(fn ($p) => asset(\App\Support\ImageOptimizer::small($p->path)))->values(),
-                    'pos' => $v->photo_position ?: '50% 60%',
-                    'rate' => $v->daily_rate === null ? null : (float) $v->daily_rate,
-                    'from' => $rates->isEmpty() ? null : $rates->min(),
-                    'seasons' => $seasons,
-                    'on' => true,
-                ];
-            })->values();
+        $vehicles = $this->vehicleData(Vehicle::active());
 
         $s = $this->settings();
 
@@ -58,7 +26,7 @@ class SiteController extends Controller
             'phoneTel' => preg_replace('/[^\d+]/', '', $s['phone']),
             'data' => [
                 'vehicles' => $vehicles,
-                'categories' => Category::orderBy('sort_order')->get()->map(fn ($c) => ['id' => $c->slug, 'name' => $c->name_el])->values(),
+                'categories' => Category::with('parent')->orderBy('sort_order')->get()->map(fn ($c) => ['id' => $c->slug, 'name' => $c->name_el, 'parent' => $c->parent?->slug, 'url' => $c->url()])->values(),
                 'locations' => Location::where('is_active', true)->orderBy('sort_order')->get()->map(fn ($l) => [
                     'id' => $l->slug, 'name' => $l->name_el, 'short' => $l->short_el ?: $l->name_el, 'note' => (string) $l->note_el,
                     'icon' => self::LOCATION_ICONS[$l->slug] ?? 'pin', 'fee' => (float) $l->fee,
@@ -105,6 +73,63 @@ class SiteController extends Controller
         return response()->json(['unavailable' => $unavailable]);
     }
 
+    /** Vehicles as the site's script and cards need them. */
+    private function vehicleData($query): array
+    {
+        $today = today()->toDateString();
+
+        return $query
+            ->with(['photos', 'categories', 'seasonalRates' => fn ($q) => $q->where('ends_on', '>=', $today)->orderBy('starts_on')])
+            ->get()
+            ->map(function (Vehicle $v) {
+                $seasons = $v->seasonalRates->map(fn ($r) => [
+                    'from' => $r->starts_on->toDateString(),
+                    'to' => $r->ends_on->toDateString(),
+                    'rate' => (float) $r->daily_rate,
+                ])->values();
+                $rates = $seasons->pluck('rate')->push($v->daily_rate === null ? null : (float) $v->daily_rate)->filter(fn ($r) => $r !== null);
+
+                return [
+                    'id' => $v->slug,
+                    'type' => $v->type,
+                    'name' => $v->name,
+                    'cats' => $v->categories->pluck('slug')->values(),
+                    'catName' => $v->label_el ?: Vehicle::TYPES[$v->type],
+                    'seats' => $v->seats,
+                    'doors' => $v->doors,
+                    'bags' => $v->bags,
+                    'trans' => $v->transmission,
+                    'desc' => (string) $v->description_el,
+                    'imgs' => $v->photos->map(fn ($p) => asset($p->path))->values(),
+                    'th' => $v->photos->map(fn ($p) => asset(\App\Support\ImageOptimizer::small($p->path)))->values(),
+                    'pos' => $v->photo_position ?: '50% 60%',
+                    'rate' => $v->daily_rate === null ? null : (float) $v->daily_rate,
+                    'from' => $rates->isEmpty() ? null : $rates->min(),
+                    'seasons' => $seasons,
+                    'on' => true,
+                ];
+            })->values()->all();
+
+    }
+
+    /** Category pages: /c/cars, /c/small, ... the same addresses as the old site. */
+    public function category(string $slug)
+    {
+        $category = Category::where('slug', $slug)->with(['parent', 'children'])->firstOrFail();
+        $ids = $category->children->pluck('id')->push($category->id);
+        $vehicles = $this->vehicleData(Vehicle::active()
+            ->whereHas('categories', fn ($q) => $q->whereIn('categories.id', $ids))
+            ->orderBy('sort_order'));
+
+        return view('site.category', [
+            's' => $this->settings(),
+            'category' => $category,
+            'vehicles' => $vehicles,
+            'siblings' => Category::where('parent_id', $category->parent_id ?? $category->id)->orderBy('sort_order')->get(),
+            'top' => Category::whereNull('parent_id')->orderBy('sort_order')->get(),
+        ]);
+    }
+
     public function page(string $page)
     {
         $titles = ['terms' => 'Όροι ενοικίασης', 'privacy' => 'Πολιτική απορρήτου'];
@@ -120,6 +145,9 @@ class SiteController extends Controller
     public function sitemap()
     {
         $pages = [['loc' => route('home'), 'lastmod' => Vehicle::max('updated_at'), 'priority' => '1.0']];
+        foreach (Category::orderBy('sort_order')->get() as $c) {
+            $pages[] = ['loc' => $c->url(), 'lastmod' => max($c->updated_at, Vehicle::max('updated_at')), 'priority' => $c->parent_id ? '0.7' : '0.8'];
+        }
         foreach (['terms' => 'terms_el', 'privacy' => 'privacy_el'] as $route => $key) {
             if (Setting::get($key)) {
                 $pages[] = ['loc' => route($route), 'lastmod' => Setting::where('key', $key)->value('updated_at'), 'priority' => '0.3'];

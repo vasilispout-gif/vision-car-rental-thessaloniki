@@ -28,7 +28,7 @@
         <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/><path d="M9 15l2 2 4-4"/></svg>Κρατήσεις
       </a>
       @can('admin')
-      <a href="{{ route('admin.fleet.index') }}" class="{{ request()->routeIs('admin.fleet.*', 'admin.pricing.*') ? 'on' : '' }}">
+      <a href="{{ route('admin.fleet.index') }}" class="{{ request()->routeIs('admin.fleet.*', 'admin.pricing.*', 'admin.categories.*') ? 'on' : '' }}">
         <svg class="icon" viewBox="0 0 24 24"><path d="M5 16l1.5-5A2 2 0 0 1 8.4 9.5h7.2a2 2 0 0 1 1.9 1.5L19 16"/><path d="M3 16h18v3H3z"/></svg>Στόλος &amp; τιμές
         @if($dueCount)<span class="count" title="Υπενθυμίσεις ΚΤΕΟ / ασφάλειας / σέρβις" style="background:var(--warn)">{{ $dueCount }}</span>@endif
       </a>

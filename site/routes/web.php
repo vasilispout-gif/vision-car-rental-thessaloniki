@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AccountController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\BookingController;
 use App\Http\Controllers\Admin\BookingFormController;
+use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\CustomerImportController;
 use App\Http\Controllers\Admin\PlanningController;
@@ -26,6 +27,19 @@ Route::get('availability', [SiteController::class, 'availability'])->middleware(
 Route::post('booking', [BookingRequestController::class, 'store'])->middleware('throttle:booking')->name('booking.store');
 Route::get('oroi', fn () => app(SiteController::class)->page('terms'))->name('terms');
 Route::get('aporrito', fn () => app(SiteController::class)->page('privacy'))->name('privacy');
+Route::get('c/{slug}', [SiteController::class, 'category'])->where('slug', '[a-z0-9-]+')->name('category');
+// Addresses of the old visionrentacar.gr, so links and Google results keep working.
+// 301 = moved for good; 302 = temporary, until that page exists on the new site (transfers, blog, English).
+foreach ([
+    'vehicles' => ['c/cars', 301], 'el' => ['', 301], 'contact' => ['#contact', 301], 'faqs' => ['#faq', 301],
+    'our-company' => ['#about', 301], 'extras' => ['#services', 301],
+    'terms' => ['oroi', 301], 'car-rental-terms' => ['oroi', 301], 'cancellation-policy' => ['oroi', 301],
+    'payment-methods' => ['oroi', 301], 'transactions-security' => ['oroi', 301], 'privacy' => ['aporrito', 301],
+    'transfer-mykonos' => ['c/vip-van', 302], 'tour-mykonos' => ['c/vip-van', 302], 'en' => ['', 302],
+] as $old => [$to, $code]) {
+    Route::redirect($old, '/'.$to, $code);
+}
+Route::get('blog/{post}', fn () => redirect('/', 302))->where('post', '[a-z0-9-]+');
 Route::get('sitemap.xml', [SiteController::class, 'sitemap'])->name('sitemap');
 Route::get('robots.txt', [SiteController::class, 'robots'])->name('robots');
 
@@ -80,6 +94,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::get('customers/import/{token}', [CustomerImportController::class, 'map'])->name('customers.import.map');
             Route::post('customers/import/{token}', [CustomerImportController::class, 'run'])->name('customers.import.run');
             Route::get('fleet', [VehicleController::class, 'index'])->name('fleet.index');
+            Route::get('categories', [CategoryController::class, 'index'])->name('categories.index');
+            Route::get('categories/{category}/edit', [CategoryController::class, 'edit'])->name('categories.edit');
+            Route::put('categories/{category}', [CategoryController::class, 'update'])->name('categories.update');
             Route::get('pricing', [PricingController::class, 'index'])->name('pricing.index');
             Route::put('pricing', [PricingController::class, 'save'])->name('pricing.save');
             Route::post('pricing/periods', [PricingController::class, 'storePeriod'])->name('pricing.periods.store');

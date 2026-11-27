@@ -1,6 +1,6 @@
 @php
-  $pageTitle = trim($__env->yieldContent('title', 'Ενοικίαση Αυτοκινήτων Μύκονος | Vision Car Rentals'));
-  $pageDesc = trim($__env->yieldContent('description', 'Ενοικίαση αυτοκινήτων, ATV, buggy και scooter στη Μύκονο. Παράδοση στο αεροδρόμιο, στο λιμάνι και στο ξενοδοχείο σας, 24/7. Κράτηση online χωρίς κάρτα.'));
+  $pageTitle = html_entity_decode(trim($__env->yieldContent('title', 'Ενοικίαση Αυτοκινήτων Μύκονος | Vision Car Rentals')), ENT_QUOTES, 'UTF-8');  // @section() escapes; avoid &amp;amp;
+  $pageDesc = html_entity_decode(trim($__env->yieldContent('description', 'Ενοικίαση αυτοκινήτων, ATV, buggy και scooter στη Μύκονο. Παράδοση στο αεροδρόμιο, στο λιμάνι και στο ξενοδοχείο σας, 24/7. Κράτηση online χωρίς κάρτα.')), ENT_QUOTES, 'UTF-8');
   $gtm = preg_match('/^GTM-[A-Z0-9]{4,12}$/', (string) ($s['gtm_id'] ?? '')) ? $s['gtm_id'] : null;
   $loadGtm = $gtm && app()->environment('production');
 @endphp

@@ -1,7 +1,7 @@
 @extends('admin.layout')
 @section('title', 'Στόλος & τιμές')
 @section('content')
-<div class="top"><h1>Στόλος &amp; τιμές</h1><div class="actions"><a class="btn btn-ghost" href="{{ route('admin.pricing.index') }}">Τιμοκατάλογος</a><a class="btn btn-primary" href="{{ route('admin.fleet.create') }}">+ Νέο όχημα</a></div></div>
+<div class="top"><h1>Στόλος &amp; τιμές</h1><div class="actions"><a class="btn btn-ghost" href="{{ route('admin.categories.index') }}">Κατηγορίες</a><a class="btn btn-ghost" href="{{ route('admin.pricing.index') }}">Τιμοκατάλογος</a><a class="btn btn-primary" href="{{ route('admin.fleet.create') }}">+ Νέο όχημα</a></div></div>
 @php($due = \App\Models\VehicleUnit::allDue())
 @if($due->isNotEmpty())
 <section class="card">

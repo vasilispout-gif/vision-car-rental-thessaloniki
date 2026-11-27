@@ -6,7 +6,7 @@ document.documentElement.lang = 'el';
 const V = window.VISION;
 const M = V.media, VID = V.video;
 const LOCS = V.locations;
-const CATS = [{id:'all', name:'Όλα'}].concat(V.categories);
+const CATS = V.categories; // {id, name, parent}: "cars" has sub-categories (small, medium, ...)
 const CARS = V.vehicles;
 const EXTRAS = V.extras;
 /* Daily rate for a date: a seasonal rate wins over the base rate; null = on request */
@@ -24,7 +24,7 @@ const SLIDES = [
   {id:'windmills', tab:'Ανεμόμυλοι', desk:'h-windmill', mob:'m-windmill2', eyebrow:'Jeep Wrangler Unlimited',
    title:'Από τους ανεμόμυλους <span class="mark">ως τη θάλασσα.</span>',
    text:'Ανοιχτή οροφή, όλη η παρέα μαζί και οι πιο όμορφες διαδρομές του νησιού.',
-   cta:[{t:'Δείτε το Jeep', qv:'wrangler', primary:true},{t:'Όλα τα SUV', go:'fleet', cat:'suv'}]},
+   cta:[{t:'Δείτε το Jeep', qv:'wrangler', primary:true},{t:'Όλα τα 4x4', go:'fleet', cat:'4x4'}]},
   {id:'atv', tab:'ATV & Buggy', desk:'h-atv', mob:'m-atv', phone:'reel-2', eyebrow:'ATV & Buggy',
    title:'Κάθε παραλία, <span class="mark">κάθε χωματόδρομος.</span>',
    text:'ATV CFMOTO και Polaris RZR για να φτάσετε στις πιο κρυφές παραλίες της Μυκόνου. Κράνη μαζί.',
@@ -129,9 +129,15 @@ function specs(c){
     <span>${icon('bag')}${c.bags} βαλίτσ${c.bags===1?'α':'ες'}</span><span>${icon('gear')}${c.trans==='A'?'Αυτόματο':'Χειροκίνητο'}</span></div>`;
   return `<div class="specs"><span>${icon('seat')}έως ${c.seats} άτομα</span><span>${icon('helmet')}Κράνη μαζί</span><span>${icon('sun')}${c.type==='moto'?'Ιδανικό για τη Χώρα':'Για παραλίες & χωματόδρομους'}</span></div>`;
 }
-const inCat = (c, cat) => cat==='all' || c.cats.includes(cat);
+const inCat = (c, cat) => cat==='all' || (cat.startsWith('type:') ? c.type===cat.slice(5) : c.cats.includes(cat));
 function chips(el, current, onPick){
-  el.innerHTML = CATS.map(c=>`<button type="button" class="chip" data-cat="${c.id}" aria-pressed="${c.id===current}">${c.name}</button>`).join('');
+  const parentOf = id => (CATS.find(c=>c.id===id)||{}).parent || null;
+  const on = id => id===current || parentOf(current)===id || (current==='type:atv' && (id==='atv'||id==='buggies'));
+  const chip = (id, name, pressed) => `<button type="button" class="chip" data-cat="${id}" aria-pressed="${pressed}">${esc(name)}</button>`;
+  const top = [{id:'all', name:'Όλα'}].concat(CATS.filter(c=>!c.parent));
+  const open = top.find(t=>t.id!=='all' && CATS.some(c=>c.parent===t.id) && on(t.id));
+  el.innerHTML = top.map(t=>chip(t.id, t.name, on(t.id))).join('')
+    + (open ? `<div class="chips-sub">${chip(open.id, 'Όλα τα '+open.name.toLowerCase(), current===open.id)}${CATS.filter(c=>c.parent===open.id).map(c=>chip(c.id, c.name, current===c.id)).join('')}</div>` : '');
   el.onclick = e => { const b=e.target.closest('.chip'); if(b) onPick(b.dataset.cat); };
 }
 const priceFoot = c => c.from!=null ? `<div class="from">από<b class="num">${eur(c.from)}</b>την ημέρα</div>` : `<div class="from">Τιμή<b class="req">κατόπιν αιτήματος</b></div>`;
@@ -216,7 +222,6 @@ function renderHome(){
     </article>`).join('') : `<p class="empty">Δεν υπάρχουν διαθέσιμα οχήματα σε αυτή την κατηγορία.</p>`;
   $('#home-tiles').onclick = e => { const t=e.target.closest('[data-qv]'); if(t) openQV(t.dataset.qv); };
   $('#locs').innerHTML = LOCS.map(l=>`<div class="loc">${icon(l.icon)}<h3>${esc(l.name)}</h3><p>${esc(l.note)}</p></div>`).join('');
-  $('#foot-fleet').innerHTML = CARS.filter(c=>c.on).slice(0,6).map(c=>`<li><a href="#fleet" data-qv-link="${c.id}">${esc(c.name)}</a></li>`).join('');
   renderFinder();
 }
 function initStatic(){
@@ -281,7 +286,7 @@ function initSlider(){
 }
 function go(el){
   if(el.dataset.qv){ openQV(el.dataset.qv); return; }
-  if(el.dataset.type){ state.homeCat=el.dataset.type; if(location.hash==='#fleet') route(); else location.hash='fleet'; return; }
+  if(el.dataset.type){ state.homeCat={car:'cars', moto:'scooters', atv:'type:atv'}[el.dataset.type] || 'all'; if(location.hash==='#fleet') route(); else location.hash='fleet'; return; }
   const h=el.dataset.go;
   if(el.dataset.pickLoc){ state.s.pick=el.dataset.pickLoc; state.s.ret='same'; }
   if(el.dataset.cat){ state.homeCat=el.dataset.cat; }
@@ -612,4 +617,6 @@ $('#lang-en').addEventListener('click', ()=>toast('Η αγγλική έκδοσ�
 initSearch(); initStatic(); initSlider(); initModals(); initFinder();
 window.addEventListener('hashchange', route);
 route();
+// Links from the category pages: /?v=wrangler opens that vehicle.
+(()=>{ const v=new URLSearchParams(location.search).get('v'); if(v && CARS.some(c=>c.id===v && c.on)) openQV(v); })();
 })();

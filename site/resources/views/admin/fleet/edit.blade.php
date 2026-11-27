@@ -25,7 +25,8 @@
     <div class="field"><label class="lbl" for="sort_order">Σειρά εμφάνισης</label><input class="control num" id="sort_order" name="sort_order" type="number" min="0" value="{{ old('sort_order', $vehicle->sort_order) }}"><span class="hint">Μικρότερος αριθμός = πιο ψηλά</span></div>
     <div class="field full"><span class="lbl">Κατηγορίες</span><div class="chips">
       @php($selected = old('categories', $vehicle->exists ? $vehicle->categories->pluck('id')->all() : []))
-      @foreach($categories as $c)<label class="check" style="margin-right:1rem"><input type="checkbox" name="categories[]" value="{{ $c->id }}" @checked(in_array($c->id, $selected))> {{ $c->name_el }}</label>@endforeach
+      @foreach($categories as $c)<label class="check" style="margin-right:1rem">@if($c->parent_id)<span class="muted">↳</span>@endif<input type="checkbox" name="categories[]" value="{{ $c->id }}" @checked(in_array($c->id, $selected))> {{ $c->name_el }}</label>@endforeach
+      <p class="hint" style="width:100%;margin-top:.4rem">Ένα αυτοκίνητο μπαίνει στα «Αυτοκίνητα» και σε όσες υποκατηγορίες ταιριάζουν (↳). Κάθε κατηγορία έχει δική της σελίδα στο site: <a class="btn-link" href="{{ route('admin.categories.index') }}">Κατηγορίες</a>.</p>
     </div></div>
     <div class="field full"><label class="lbl" for="description_el">Περιγραφή (ελληνικά)</label><textarea class="control" id="description_el" name="description_el">{{ old('description_el', $vehicle->description_el) }}</textarea></div>
     <div class="field full"><label class="lbl" for="description_en">Περιγραφή (αγγλικά)</label><textarea class="control" id="description_en" name="description_en">{{ old('description_en', $vehicle->description_en) }}</textarea></div>

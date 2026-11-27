@@ -470,3 +470,14 @@ button:disabled{opacity:.6;cursor:progress}
   .slide-tab{padding-top:.9rem;padding-bottom:.6rem;margin-top:-.5rem}
   .site-footer li a,.site-footer p a,.foot-bottom a{display:inline-block;padding-block:.55rem}
 }
+
+/* Intro text (main heading of the page, read by search engines) */
+.intro{border-bottom:1px solid var(--line)}
+.intro-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2rem 4rem;align-items:start}
+.intro .section-title{margin-top:.5rem}
+.intro-lead{margin-top:1rem;font-size:1.1rem;color:var(--muted);max-width:28rem}
+.intro-text{display:grid;gap:.9rem;color:var(--muted);max-width:44rem}
+.intro-text h2{color:var(--ink);font-size:1.15rem;font-weight:700;margin-top:.6rem}
+.intro-text p{line-height:1.7}
+@media (min-width:861px){.intro-grid>div:first-child{position:sticky;top:6rem}}
+@media (max-width:860px){.intro-grid{grid-template-columns:1fr;gap:1.25rem}}

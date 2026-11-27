@@ -243,7 +243,7 @@ function initSlider(){
   wrap.innerHTML = SLIDES.map((s,i)=>`<article class="slide" id="slide-${s.id}" role="tabpanel" aria-roledescription="slide" aria-labelledby="tab-${s.id}">
     <picture class="${s.video?'desk-only':''}"><source media="(max-width:860px)" ${i?'data-':''}srcset="${M}${s.mob}.webp"><img class="slide-img" ${i?'data-':''}src="${M}${s.desk}.webp" alt="" ${i?'':'fetchpriority="high"'}></picture>
     ${s.video?`<video class="slide-img mob-only" muted loop playsinline preload="none" ${i?'data-':''}poster="${M}${s.mob}.webp" data-src="${VID}${s.video}-loop.mp4"></video>`:''}
-    <div class="wrap slide-inner"><div class="slide-copy"><p class="eyebrow">${s.eyebrow}</p>${i===0?`<h1 class="disp slide-title">${s.title}</h1>`:`<h2 class="disp slide-title">${s.title}</h2>`}<p class="slide-text">${s.text}</p>
+    <div class="wrap slide-inner"><div class="slide-copy"><p class="eyebrow">${s.eyebrow}</p><h2 class="disp slide-title">${s.title}</h2><p class="slide-text">${s.text}</p>
       <div class="slide-cta">${s.cta.map(c=>`<button type="button" class="btn ${c.primary?'btn-primary':'btn-line'}" ${c.qv?`data-qv="${c.qv}"`:c.type?`data-type="${c.type}"`:`data-go="${c.go}"`}${c.pick?` data-pick-loc="${c.pick}"`:''}${c.cat?` data-cat="${c.cat}"`:''}${c.chauffeur?' data-chauffeur="1"':''}>${c.t}</button>`).join('')}</div></div>
       ${s.phone?`<div class="phone" aria-hidden="true"><video muted loop playsinline preload="none" ${i?'data-':''}poster="${VID}${s.phone}.webp" data-src="${VID}${s.phone}-loop.mp4"></video><span class="ig">${icon('play','style="width:14px;height:14px"')}@vision_car_rental</span></div>`:''}
     </div></article>`).join('');

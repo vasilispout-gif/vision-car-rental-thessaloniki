@@ -71,14 +71,31 @@
       </ul></div>
     </section>
 
+    <section class="section intro" id="about">
+      <div class="wrap intro-grid">
+        <div>
+          <p class="eyebrow">Car rental Mykonos · ATV · Scooter · Transfers</p>
+          <h1 class="disp section-title">Ενοικίαση αυτοκινήτων στη Μύκονο</h1>
+          <p class="intro-lead">Αυτοκίνητα, ATV, buggy και scooter με παράδοση στο αεροδρόμιο, στο λιμάνι ή στο ξενοδοχείο σας.</p>
+        </div>
+        <div class="intro-text">
+          <p>Η Vision είναι εταιρεία ενοικίασης αυτοκινήτων και οχημάτων με κατάστημα στον Ορνό της Μυκόνου. Νοικιάζουμε μικρά αυτοκίνητα, SUV και 4x4, cabrio, ATV, buggy και scooter, και κάνουμε transfers με Mercedes V-Class και Range Rover με επαγγελματία οδηγό. Σας παραδίδουμε το όχημα στο αεροδρόμιο της Μυκόνου, στο νέο λιμάνι, στο ξενοδοχείο ή στη βίλα σας, και το παραλαμβάνουμε από όπου σας βολεύει στο τέλος της ενοικίασης.</p>
+          <h2>Ποιο όχημα για ποια Μύκονο</h2>
+          <p>Για τη Χώρα, τη Μικρή Βενετία και τα στενά δρομάκια του νησιού, ένα μικρό αυτοκίνητο όπως το Fiat Panda, το Kia Picanto ή το Toyota Aygo παρκάρει εύκολα. Για οικογένειες και παρέες με βαλίτσες, το Kia Stonic, το Peugeot 2008 και το Mercedes Vito έχουν χώρο για όλους. Για τις παραλίες του νότου και τους χωματόδρομους του βόρειου νησιού, τα ATV CFMOTO και το Polaris RZR είναι η πιο διασκεδαστική επιλογή, ενώ για το ηλιοβασίλεμα στον φάρο του Αρμενιστή, το Jeep Wrangler, το Fiat 500 Cabrio και το Mini Cooper Cabrio κάνουν τη διαδρομή μέρος της εμπειρίας. Για scooter στη Μύκονο, το Scooter 125cc είναι ιδανικό για γρήγορες μετακινήσεις και εύκολο παρκάρισμα.</p>
+          <h2>Κράτηση χωρίς κάρτα, βοήθεια όλο το 24ωρο</h2>
+          <p>Κάνετε την κράτηση online σε λίγα λεπτά, χωρίς λογαριασμό και χωρίς πιστωτική κάρτα. Επιβεβαιώνουμε τη διαθεσιμότητα και την τελική τιμή, πληρώνετε μια μικρή προκαταβολή με ασφαλές link Viva Wallet και το υπόλοιπο στην παραλαβή. Σε κάθε ATV, buggy και scooter δίνουμε κράνη, και σε όλη τη διάρκεια της ενοικίασης έχετε οδική βοήθεια 24/7.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="types" style="padding-bottom:0">
       <div class="wrap">
         <div class="section-head"><div><p class="eyebrow">Vision Mykonos</p><h2 class="disp section-title">Τι θα οδηγήσετε;</h2></div>
           <p class="section-lead">Από Range Rover και Jeep μέχρι ATV, buggy και scooter. Επιλέξτε τον τρόπο που θα ζήσετε το νησί.</p></div>
         <div class="types">
-          <button type="button" class="type" data-type="car"><img src="{{ asset('images/site') }}/t-cars.webp" alt="" loading="lazy"><div class="type-body"><div><h3>Αυτοκίνητα</h3><p>SUV, 4x4, cabrio, μικρά και VIP Van</p></div><span class="arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
-          <button type="button" class="type" data-type="atv"><img src="{{ asset('images/site') }}/t-atv.webp" alt="" loading="lazy" style="object-position:50% 40%"><div class="type-body"><div><h3>ATV &amp; Buggy</h3><p>CFMOTO και Polaris RZR για κάθε παραλία</p></div><span class="arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
-          <button type="button" class="type" data-type="moto"><img src="{{ asset('images/site') }}/t-moto.webp" alt="" loading="lazy"><div class="type-body"><div><h3>Scooter</h3><p>Εύκολο παρκάρισμα στη Χώρα</p></div><span class="arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
+          <button type="button" class="type" data-type="car"><img src="{{ asset('images/site') }}/t-cars.webp" alt="Ενοικίαση αυτοκινήτων στη Μύκονο" loading="lazy"><div class="type-body"><div><h3>Αυτοκίνητα</h3><p>SUV, 4x4, cabrio, μικρά και VIP Van</p></div><span class="arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
+          <button type="button" class="type" data-type="atv"><img src="{{ asset('images/site') }}/t-atv.webp" alt="ATV και buggy στη Μύκονο" loading="lazy" style="object-position:50% 40%"><div class="type-body"><div><h3>ATV &amp; Buggy</h3><p>CFMOTO και Polaris RZR για κάθε παραλία</p></div><span class="arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
+          <button type="button" class="type" data-type="moto"><img src="{{ asset('images/site') }}/t-moto.webp" alt="Scooter στη Μύκονο" loading="lazy"><div class="type-body"><div><h3>Scooter</h3><p>Εύκολο παρκάρισμα στη Χώρα</p></div><span class="arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
         </div>
       </div>
     </section>
@@ -87,7 +104,16 @@
       <div class="wrap">
         <div class="section-head"><div><p class="eyebrow">Ο στόλος μας</p><h2 class="disp section-title">Επιλέξτε όχημα</h2></div>
           <div class="chips" id="home-chips" role="group" aria-label="Κατηγορία"></div></div>
-        <div class="tiles" id="home-tiles"></div>
+        <div class="tiles" id="home-tiles">
+          @foreach($data['vehicles'] as $v)
+            <article class="tile" data-qv="{{ $v['id'] }}">
+              <div class="ph"><span class="tag-cat">{{ $v['catName'] }}</span>@if(count($v['th']))<img src="{{ $v['th'][0] }}" alt="{{ $v['name'] }} για ενοικίαση στη Μύκονο" loading="lazy" style="object-position:{{ $v['pos'] }}">@endif</div>
+              <div class="tile-body"><h3 class="tile-name">{{ $v['name'] }}</h3>
+                <div class="specs">@if($v['type'] === 'car')<span>{{ $v['seats'] }} θέσεις</span>@if($v['doors'])<span>{{ $v['doors'] }} πόρτες</span>@endif<span>{{ $v['trans'] === 'A' ? 'Αυτόματο' : 'Χειροκίνητο' }}</span>@else<span>έως {{ $v['seats'] }} άτομα</span><span>Κράνη μαζί</span>@endif</div>
+                <div class="tile-foot">@if($v['from'] !== null)<div class="from">από<b class="num">{{ number_format($v['from'], 0, ',', '.') }} €</b>την ημέρα</div>@else<div class="from">Τιμή<b class="req">κατόπιν αιτήματος</b></div>@endif</div></div>
+            </article>
+          @endforeach
+        </div>
       </div>
     </section>
 
@@ -160,7 +186,9 @@
       <div class="wrap">
         <div class="section-head"><div><p class="eyebrow">Σημεία παράδοσης</p><h2 class="disp section-title">Εκεί που φτάνετε</h2></div>
           <p class="section-lead">Παραδίδουμε και παραλαμβάνουμε το όχημα όπου σας βολεύει σε όλη τη Μύκονο.</p></div>
-        <div class="locs" id="locs"></div>
+        <div class="locs" id="locs">
+          @foreach($data['locations'] as $l)<div class="loc"><h3>{{ $l['name'] }}</h3><p>{{ $l['note'] }}</p></div>@endforeach
+        </div>
       </div>
     </section>
 
@@ -214,7 +242,7 @@
         <li><a href="tel:{{ $phoneTel }}">{{ $s['phone'] }}</a></li>
         <li><a href="mailto:{{ $s['email'] }}">{{ $s['email'] }}</a></li>
         <li>{{ $s['address'] }}</li></ul></div>
-      <div><h4>Στόλος</h4><ul id="foot-fleet"></ul></div>
+      <div><h4>Στόλος</h4><ul id="foot-fleet">@foreach(collect($data['vehicles'])->take(6) as $v)<li><a href="#fleet">{{ $v['name'] }}</a></li>@endforeach</ul></div>
       <div><h4>Ακολουθήστε μας</h4><ul>
         <li><a href="{{ $s['instagram'] }}" target="_blank" rel="noopener">Instagram</a></li>
         <li><a href="{{ $s['facebook'] }}" target="_blank" rel="noopener">Facebook</a></li>

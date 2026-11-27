@@ -3,12 +3,39 @@
 {{-- First hero photo: start downloading it before the script builds the slider (faster first paint). --}}
 <link rel="preload" as="image" type="image/webp" href="{{ asset('images/site/h-sunset.webp') }}" media="(min-width: 861px)" fetchpriority="high">
 <link rel="preload" as="image" type="image/webp" href="{{ asset('images/site/m-windmill.webp') }}" media="(max-width: 860px)" fetchpriority="high">
-<script type="application/ld+json">{!! json_encode([
-  '@context' => 'https://schema.org', '@type' => 'AutoRental', 'name' => $s['business_name'],
-  'telephone' => $s['phone'], 'email' => $s['email'], 'url' => url('/'), 'image' => asset('images/site/h-sunset.jpg'),
-  'address' => ['@type' => 'PostalAddress', 'streetAddress' => $s['address'], 'addressLocality' => 'Mykonos', 'postalCode' => '84600', 'addressCountry' => 'GR'],
-  'sameAs' => array_values(array_filter([$s['instagram'] ?? null, $s['facebook'] ?? null])),
-], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+@php
+  $faq = [
+    ['Πώς πληρώνω την κράτηση;', 'Κάνετε την προκράτηση χωρίς κάρτα. Επιβεβαιώνουμε τη διαθεσιμότητα και την τελική τιμή και σας στέλνουμε email για την προκαταβολή, με ασφαλή πληρωμή μέσω Viva Wallet (κάρτα, Apple Pay ή Google Pay). Το υπόλοιπο εξοφλείται στην παραλαβή.'],
+    ['Τι δίπλωμα χρειάζομαι για ATV, buggy ή scooter;', 'Για αυτοκίνητα, ATV και buggy χρειάζεστε δίπλωμα αυτοκινήτου σε ισχύ. Για scooter χρειάζεστε δίπλωμα μοτοσικλέτας. Τις ακριβείς προϋποθέσεις για κάθε όχημα τις επιβεβαιώνουμε με την κράτηση.'],
+    ['Περιλαμβάνονται κράνη;', 'Ναι. Κάθε ATV, buggy και scooter παραδίδεται με κράνος για τον οδηγό, και αν το ζητήσετε, και για τον συνοδηγό.'],
+    ['Πού μπορώ να παραλάβω το όχημα;', 'Στο κατάστημά μας στον Ορνό, στο αεροδρόμιο της Μυκόνου, στο νέο λιμάνι ή σε όποια τοποθεσία μας δώσετε: ξενοδοχείο, βίλα, παραλία ή διεύθυνση. Τη βρίσκετε με αναζήτηση στη φόρμα κράτησης.'],
+    ['Είστε ανοιχτά όλο το 24ωρο;', 'Ναι. Το κατάστημά μας στον Ορνό λειτουργεί 24 ώρες το 24ωρο και η οδική βοήθεια είναι διαθέσιμη 24/7 σε όλη τη διάρκεια της ενοικίασης. Παραδίδουμε και παραλαμβάνουμε οχήματα και για πρωινές ή βραδινές πτήσεις και πλοία.'],
+    ['Κάνετε transfers από το αεροδρόμιο;', 'Ναι. Με Mercedes V-Class ή Range Rover και επαγγελματία οδηγό, από το αεροδρόμιο και τα λιμάνια προς όλο το νησί. Επιλέξτε «Οδηγός (σοφέρ)» στα πρόσθετα ή στείλτε μας μήνυμα στο WhatsApp.'],
+  ];
+  $schema = [
+    '@context' => 'https://schema.org',
+    '@graph' => [
+      [
+        '@type' => 'AutoRental', '@id' => url('/').'#business',
+        'name' => 'Vision Car Rentals Mykonos', 'alternateName' => [$s['business_name'], 'Vision Rent a Car Mykonos'],
+        'description' => 'Ενοικίαση αυτοκινήτων, ATV, buggy και scooter και transfers στη Μύκονο, με παράδοση στο αεροδρόμιο, στο λιμάνι και στο ξενοδοχείο.',
+        'url' => url('/'), 'telephone' => $s['phone'], 'email' => $s['email'],
+        'logo' => asset('images/logo.png'),
+        'image' => [asset('images/site/og.jpg'), asset('images/site/shop.webp')],
+        'address' => ['@type' => 'PostalAddress', 'streetAddress' => 'Ορνός', 'addressLocality' => 'Μύκονος', 'postalCode' => '84600', 'addressRegion' => 'Νότιο Αιγαίο', 'addressCountry' => 'GR'],
+        'geo' => ['@type' => 'GeoCoordinates', 'latitude' => 37.4245, 'longitude' => 25.3216],
+        'openingHoursSpecification' => [['@type' => 'OpeningHoursSpecification',
+          'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], 'opens' => '00:00', 'closes' => '23:59']],
+        'areaServed' => ['@type' => 'Place', 'name' => 'Μύκονος'],
+        'currenciesAccepted' => 'EUR',
+        'sameAs' => array_values(array_filter([$s['instagram'] ?? null, $s['facebook'] ?? null])),
+      ],
+      ['@type' => 'WebSite', '@id' => url('/').'#website', 'url' => url('/'), 'name' => 'Vision Car Rentals Mykonos', 'inLanguage' => 'el', 'publisher' => ['@id' => url('/').'#business']],
+      ['@type' => 'FAQPage', 'mainEntity' => array_map(fn ($q) => ['@type' => 'Question', 'name' => $q[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $q[1]]], $faq)],
+    ],
+  ];
+@endphp
+<script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
 @endpush
 @section('body')
 <div id="public">
@@ -208,11 +235,8 @@
       <div class="wrap">
         <div class="section-head"><div><p class="eyebrow">Συχνές ερωτήσεις</p><h2 class="disp section-title">Πριν κλείσετε</h2></div></div>
         <div class="faq">
-          <details open><summary>Πώς πληρώνω την κράτηση;</summary><p>Κάνετε την προκράτηση χωρίς κάρτα. Επιβεβαιώνουμε τη διαθεσιμότητα και την τελική τιμή και σας στέλνουμε email για την προκαταβολή, με ασφαλή πληρωμή μέσω Viva Wallet (κάρτα, Apple Pay ή Google Pay). Το υπόλοιπο εξοφλείται στην παραλαβή.</p></details>
-          <details><summary>Τι δίπλωμα χρειάζομαι για ATV, buggy ή scooter;</summary><p>Για αυτοκίνητα, ATV και buggy χρειάζεστε δίπλωμα αυτοκινήτου σε ισχύ. Για scooter χρειάζεστε δίπλωμα μοτοσικλέτας. Τις ακριβείς προϋποθέσεις για κάθε όχημα τις επιβεβαιώνουμε με την κράτηση.</p></details>
-          <details><summary>Περιλαμβάνονται κράνη;</summary><p>Ναι. Κάθε ATV, buggy και scooter παραδίδεται με κράνος για τον οδηγό, και αν το ζητήσετε, και για τον συνοδηγό.</p></details>
-          <details><summary>Πού μπορώ να παραλάβω το όχημα;</summary><p>Στο κατάστημά μας στον Ορνό, στο αεροδρόμιο της Μυκόνου, στο νέο λιμάνι ή σε όποια τοποθεσία μας δώσετε: ξενοδοχείο, βίλα, παραλία ή διεύθυνση. Τη βρίσκετε με αναζήτηση στη φόρμα κράτησης.</p></details>
-          <details><summary>Κάνετε transfers από το αεροδρόμιο;</summary><p>Ναι. Με Mercedes V-Class ή Range Rover και επαγγελματία οδηγό, από το αεροδρόμιο και τα λιμάνια προς όλο το νησί. Επιλέξτε «Οδηγός (σοφέρ)» στα πρόσθετα ή στείλτε μας μήνυμα στο WhatsApp.</p></details>
+          @foreach($faq as $i => [$q, $a])<details @if($i === 0) open @endif><summary>{{ $q }}</summary><p>{{ $a }}</p></details>
+          @endforeach
         </div>
       </div>
     </section>
@@ -241,14 +265,15 @@
       <div><h4>Επικοινωνία</h4><ul>
         <li><a href="tel:{{ $phoneTel }}">{{ $s['phone'] }}</a></li>
         <li><a href="mailto:{{ $s['email'] }}">{{ $s['email'] }}</a></li>
-        <li>{{ $s['address'] }}</li></ul></div>
+        <li>{{ $s['address'] }}</li>
+        <li>Ανοιχτά 24 ώρες, 7 ημέρες</li></ul></div>
       <div><h4>Στόλος</h4><ul id="foot-fleet">@foreach(collect($data['vehicles'])->take(6) as $v)<li><a href="#fleet">{{ $v['name'] }}</a></li>@endforeach</ul></div>
       <div><h4>Ακολουθήστε μας</h4><ul>
         <li><a href="{{ $s['instagram'] }}" target="_blank" rel="noopener">Instagram</a></li>
         <li><a href="{{ $s['facebook'] }}" target="_blank" rel="noopener">Facebook</a></li>
         <li><a href="https://api.whatsapp.com/send?phone={{ $s['whatsapp'] }}" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
     </div>
-    <div class="foot-bottom"><div class="wrap"><span>© {{ date('Y') }} Vision Car Rentals · Μύκονος</span><span><a href="{{ route('terms') }}">Όροι ενοικίασης</a> · <a href="{{ route('privacy') }}">Απόρρητο</a> · Ασφαλείς πληρωμές μέσω Viva Wallet</span></div></div>
+    <div class="foot-bottom"><div class="wrap"><span>© {{ date('Y') }} Vision Car Rentals · Μύκονος</span><span><a href="{{ route('terms') }}">Όροι ενοικίασης</a> · <a href="{{ route('privacy') }}">Απόρρητο</a> · <a href="#" data-cookie-settings>Cookies</a> · Ασφαλείς πληρωμές μέσω Viva Wallet</span></div></div>
   </footer>
 
   <a class="wa" href="https://api.whatsapp.com/send?phone={{ $s['whatsapp'] }}" target="_blank" rel="noopener" aria-label="Μήνυμα στο WhatsApp">

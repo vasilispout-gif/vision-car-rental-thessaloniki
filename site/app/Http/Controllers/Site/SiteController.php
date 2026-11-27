@@ -116,6 +116,32 @@ class SiteController extends Controller
         ]);
     }
 
+    /** Pages for search engines. Legal pages are listed only once they have text. */
+    public function sitemap()
+    {
+        $pages = [['loc' => route('home'), 'lastmod' => Vehicle::max('updated_at'), 'priority' => '1.0']];
+        foreach (['terms' => 'terms_el', 'privacy' => 'privacy_el'] as $route => $key) {
+            if (Setting::get($key)) {
+                $pages[] = ['loc' => route($route), 'lastmod' => Setting::where('key', $key)->value('updated_at'), 'priority' => '0.3'];
+            }
+        }
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>'."\n".'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'."\n";
+        foreach ($pages as $p) {
+            $xml .= '  <url><loc>'.e($p['loc']).'</loc>'.($p['lastmod'] ? '<lastmod>'.Carbon::parse($p['lastmod'])->toDateString().'</lastmod>' : '').'<priority>'.$p['priority'].'</priority></url>'."\n";
+        }
+
+        return response($xml.'</urlset>'."\n", 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
+    }
+
+    public function robots()
+    {
+        $body = app()->environment('production')
+            ? "User-agent: *\nDisallow: /admin\nDisallow: /availability\nDisallow: /booking\n\nSitemap: ".route('sitemap')."\n"
+            : "User-agent: *\nDisallow: /\n"; // test copies stay out of Google
+
+        return response($body, 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
+    }
+
     /** @return array<string, string> */
     private function settings(): array
     {
@@ -124,7 +150,7 @@ class SiteController extends Controller
             'phone' => '+30 698 297 2504',
             'whatsapp' => '306982972504',
             'email' => 'visionmykonos@gmail.com',
-            'address' => 'Ορνός, Μύκονος',
+            'address' => 'Ορνός, 84600 Μύκονος',
             'instagram' => 'https://www.instagram.com/vision_car_rental/',
             'facebook' => 'https://web.facebook.com/visionrentacars/',
         ], array_filter(Setting::pluck('value', 'key')->all(), fn ($v) => $v !== null && $v !== ''));

@@ -26,6 +26,11 @@ class AppServiceProvider extends ServiceProvider
     {
         \Carbon\Carbon::setLocale(config('app.locale'));
 
+        // On the live server every link, canonical and sitemap URL is https.
+        if ($this->app->environment('production') && str_starts_with((string) config('app.url'), 'https://')) {
+            \Illuminate\Support\Facades\URL::forceScheme('https');
+        }
+
         Gate::define('admin', fn (User $user) => $user->isAdmin());
 
         // 5 login attempts per minute per email + IP

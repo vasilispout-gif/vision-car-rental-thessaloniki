@@ -20,6 +20,7 @@ class SettingsController extends Controller
         'address' => 'Διεύθυνση',
         'instagram' => 'Instagram (link)',
         'facebook' => 'Facebook (link)',
+        'gtm_id' => 'Google Tag Manager (κωδικός GTM-…)',
     ];
 
     /** Long texts shown on their own pages of the site. */

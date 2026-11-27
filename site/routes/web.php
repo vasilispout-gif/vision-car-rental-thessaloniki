@@ -26,6 +26,8 @@ Route::get('availability', [SiteController::class, 'availability'])->middleware(
 Route::post('booking', [BookingRequestController::class, 'store'])->middleware('throttle:booking')->name('booking.store');
 Route::get('oroi', fn () => app(SiteController::class)->page('terms'))->name('terms');
 Route::get('aporrito', fn () => app(SiteController::class)->page('privacy'))->name('privacy');
+Route::get('sitemap.xml', [SiteController::class, 'sitemap'])->name('sitemap');
+Route::get('robots.txt', [SiteController::class, 'robots'])->name('robots');
 
 /*
 |--------------------------------------------------------------------------

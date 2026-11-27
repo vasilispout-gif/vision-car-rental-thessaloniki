@@ -532,6 +532,9 @@ async function createBooking(){
       msg.hidden = false; msg.scrollIntoView({block:'center', behavior:'smooth'}); return;
     }
     state.done = { ref:d.reference, first:c.first, email:c.email, carId:car.id, trip:t, q:quote(car) };
+    // Conversion for Google Tag Manager / Google Ads (no personal data).
+    (window.dataLayer=window.dataLayer||[]).push({event:'booking_request', booking_ref:d.reference, vehicle:car.name, vehicle_type:car.type,
+      rental_days:state.done.q.days, value:state.done.q.total ?? undefined, currency:'EUR'});
     state.extras = noExtras(); state.c.notes = ''; state.availKey = '';
     location.hash = 'done';
   } catch(err){

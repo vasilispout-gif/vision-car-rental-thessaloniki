@@ -481,3 +481,14 @@ button:disabled{opacity:.6;cursor:progress}
 .intro-text p{line-height:1.7}
 @media (min-width:861px){.intro-grid>div:first-child{position:sticky;top:6rem}}
 @media (max-width:860px){.intro-grid{grid-template-columns:1fr;gap:1.25rem}}
+
+/* Cookie consent */
+.consent{position:fixed;z-index:60;left:1rem;right:1rem;bottom:1rem;margin-inline:auto;max-width:44rem;display:flex;gap:1rem 1.25rem;align-items:center;flex-wrap:wrap;
+  background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-md);padding:1rem 1.1rem;box-shadow:0 12px 40px rgba(0,0,0,.45);font-size:.9rem}
+.consent[hidden]{display:none}
+.consent p{flex:1 1 20rem;color:var(--muted);line-height:1.55}
+.consent p b{color:var(--ink)}
+.consent a{color:var(--accent-text)}
+.consent-btns{display:flex;gap:.6rem;flex-wrap:wrap}
+@media (max-width:560px){.consent{left:.6rem;right:.6rem;bottom:.6rem}.consent-btns{width:100%}.consent-btns .btn{flex:1}}
+@media (min-width:861px){.consent{right:auto;margin:0;max-width:27rem;flex-direction:column;align-items:stretch}.consent p{flex:none}.consent-btns .btn{flex:1}}

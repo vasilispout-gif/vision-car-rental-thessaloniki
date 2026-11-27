@@ -1,17 +1,40 @@
+@php
+  $pageTitle = trim($__env->yieldContent('title', 'Ενοικίαση Αυτοκινήτων Μύκονος | Vision Car Rentals'));
+  $pageDesc = trim($__env->yieldContent('description', 'Ενοικίαση αυτοκινήτων, ATV, buggy και scooter στη Μύκονο. Παράδοση στο αεροδρόμιο, στο λιμάνι και στο ξενοδοχείο σας, 24/7. Κράτηση online χωρίς κάρτα.'));
+  $gtm = preg_match('/^GTM-[A-Z0-9]{4,12}$/', (string) ($s['gtm_id'] ?? '')) ? $s['gtm_id'] : null;
+  $loadGtm = $gtm && app()->environment('production');
+@endphp
 <!doctype html>
 <html lang="el">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>@yield('title', 'Vision Car Rentals Μύκονος · Αυτοκίνητα, ATV & Transfers')</title>
-<meta name="description" content="@yield('description', 'Ενοικίαση αυτοκινήτων, ATV, buggy και scooter στη Μύκονο. Παράδοση στο αεροδρόμιο, στα λιμάνια και στη βίλα σας. Κράτηση online χωρίς κάρτα.')">
+{{-- Consent Mode v2: nothing is stored for ads/analytics until the visitor accepts. Must run before Tag Manager. --}}
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+try{if(localStorage.getItem('vision-consent')==='all')gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}catch(e){}</script>
+@if($loadGtm)
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','{{ $gtm }}');</script>
+@endif
+<title>{{ $pageTitle }}</title>
+<meta name="description" content="{{ $pageDesc }}">
+<meta name="robots" content="@yield('robots', 'index,follow,max-image-preview:large')">
+<link rel="canonical" href="@yield('canonical', url()->current())">
 <meta name="theme-color" content="#050506">
 <meta property="og:type" content="website">
-<meta property="og:title" content="@yield('title', 'Vision Car Rentals Μύκονος')">
-<meta property="og:description" content="@yield('description', 'Αυτοκίνητα, ATV, buggy και scooter με παράδοση όπου βρίσκεστε στη Μύκονο.')">
-<meta property="og:image" content="{{ asset('images/site/h-sunset.jpg') }}">
-<link rel="canonical" href="{{ url()->current() }}">
-<link rel="icon" href="{{ asset('images/logo.png') }}">
+<meta property="og:site_name" content="Vision Car Rentals Mykonos">
+<meta property="og:locale" content="el_GR">
+<meta property="og:url" content="@yield('canonical', url()->current())">
+<meta property="og:title" content="{{ $pageTitle }}">
+<meta property="og:description" content="{{ $pageDesc }}">
+<meta property="og:image" content="{{ asset('images/site/og.jpg') }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ενοικίαση αυτοκινήτων Vision στη Μύκονο, ηλιοβασίλεμα">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="{{ asset('images/favicon-64.png') }}">
+<link rel="icon" type="image/png" sizes="192x192" href="{{ asset('images/favicon-192.png') }}">
+<link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
 <link rel="preload" href="{{ asset('fonts/roboto-flex-greek-wdth-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ asset('fonts/commissioner-greek-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ asset('fonts/fonts.css') }}?v={{ filemtime(public_path('fonts/fonts.css')) }}">
@@ -19,7 +42,24 @@
 @stack('head')
 </head>
 <body>
+@if($loadGtm)
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ $gtm }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+@endif
 @yield('body')
+
+<div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Cookies" hidden>
+  <p><b>Cookies.</b> Χρησιμοποιούμε cookies για να μετράμε την επισκεψιμότητα και την απόδοση των διαφημίσεών μας. Τα απαραίτητα για τη λειτουργία του site είναι πάντα ενεργά.
+    <a href="{{ route('privacy') }}">Πολιτική απορρήτου</a></p>
+  <div class="consent-btns">
+    <button type="button" class="btn btn-ghost btn-sm" data-consent="necessary">Μόνο τα απαραίτητα</button>
+    <button type="button" class="btn btn-primary btn-sm" data-consent="all">Αποδοχή όλων</button>
+  </div>
+</div>
+<script>(function(){var b=document.getElementById('consent'),k='vision-consent',v=null;try{v=localStorage.getItem(k)}catch(e){}
+if(!v)b.hidden=false;
+b.addEventListener('click',function(e){var t=e.target.closest('[data-consent]');if(!t)return;var c=t.dataset.consent;try{localStorage.setItem(k,c)}catch(e){}
+var g=c==='all'?'granted':'denied';gtag('consent','update',{ad_storage:g,ad_user_data:g,ad_personalization:g,analytics_storage:g});dataLayer.push({event:'consent_update',consent:c});b.hidden=true;});
+document.addEventListener('click',function(e){if(e.target.closest('[data-cookie-settings]')){e.preventDefault();b.hidden=false;}});})();</script>
 @stack('scripts')
 </body>
 </html>

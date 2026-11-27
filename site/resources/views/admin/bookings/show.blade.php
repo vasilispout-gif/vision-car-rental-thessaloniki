@@ -25,6 +25,7 @@
               {{ $x->quantity > 1 ? $x->quantity.' × ' : '' }}{{ $x->extra->name_el }} <span class="muted">({{ $x->line_total === null ? 'κατόπιν αιτήματος' : number_format($x->line_total, 2, ',', '.').' €' }})</span><br>
             @empty — @endforelse</dd>
           @if($booking->customer_notes)<dt>Σχόλια πελάτη</dt><dd>{{ $booking->customer_notes }}</dd>@endif
+          <dt>Όροι ενοικίασης</dt><dd>@if($booking->terms_accepted_at)<span class="pill st-yes">Αποδέχτηκε</span> {{ $booking->terms_accepted_at->format('d/m/Y H:i') }} · IP {{ $booking->terms_accepted_ip }} · έκδοση #{{ $booking->terms_version_id }}@else<span class="muted">Κράτηση από το γραφείο: ο πελάτης υπογράφει τους όρους στο μισθωτήριο.</span>@endif</dd>
           <dt>Εκτίμηση</dt><dd>{{ $booking->estimated_total ? number_format($booking->estimated_total, 2, ',', '.').' €' : 'Κατόπιν αιτήματος' }}</dd>
         </dl>
       </div>

@@ -496,7 +496,7 @@ function renderDetails(){
         </div></section>
       <section class="panel" style="display:grid;gap:.8rem">
         <label class="check"><input type="checkbox" id="f-lic" ${c.lic?'checked':''}><span>Ο οδηγός έχει δίπλωμα σε ισχύ για ${car.type==='moto'?'μοτοσικλέτα':'αυτοκίνητο'}.</span></label>
-        <label class="check"><input type="checkbox" id="f-terms" ${c.terms?'checked':''}><span>Αποδέχομαι τους <a href="${V.termsUrl}" target="_blank">όρους ενοικίασης</a> και την <a href="${V.privacyUrl}" target="_blank">πολιτική απορρήτου</a>.</span></label>
+        <label class="check"><input type="checkbox" id="f-terms" ${c.terms?'checked':''}><span>Διάβασα και αποδέχομαι τους <a href="${V.termsUrl}" target="_blank">όρους και προϋποθέσεις ενοικίασης</a> (προϋποθέσεις οδηγού, ακύρωση, ασφάλεια, εγγύηση) και την <a href="${V.privacyUrl}" target="_blank">πολιτική απορρήτου</a>.</span></label>
         <label class="check"><input type="checkbox" id="f-mkt" ${c.mkt?'checked':''}><span>Θέλω να λαμβάνω προσφορές από τη Vision με email. <span class="muted">Μπορείτε να διαγραφείτε οποιαδήποτε στιγμή.</span></span></label>
       </section>
     </form>`;

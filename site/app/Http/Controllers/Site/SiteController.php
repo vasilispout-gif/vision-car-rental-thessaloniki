@@ -132,13 +132,20 @@ class SiteController extends Controller
 
     public function page(string $page)
     {
-        $titles = ['terms' => 'Όροι ενοικίασης', 'privacy' => 'Πολιτική απορρήτου'];
-
-        return view('site.page', [
+        $titles = ['terms' => 'Όροι και προϋποθέσεις ενοικίασης', 'privacy' => 'Πολιτική απορρήτου'];
+        $view = [
             's' => $this->settings(),
             'title' => $titles[$page],
             'body' => Setting::get($page.'_el'),
-        ]);
+            'updated' => Setting::where('key', $page.'_el')->value('updated_at'),
+        ];
+        if ($page === 'terms') {
+            $text = \App\Support\Terms::current();
+            $view += ['html' => \App\Support\Terms::html($text), 'toc' => \App\Support\Terms::toc($text)];
+            $view['body'] = $text;
+        }
+
+        return view('site.page', $view);
     }
 
     /** Pages for search engines. Legal pages are listed only once they have text. */

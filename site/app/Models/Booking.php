@@ -49,6 +49,7 @@ class Booking extends Model
         'pickup_at' => 'datetime',
         'return_at' => 'datetime',
         'confirmed_at' => 'datetime',
+        'terms_accepted_at' => 'datetime',
         'contract_sent_at' => 'datetime',
         'deposit_requested_at' => 'datetime',
         'deposit_amount' => 'decimal:2',
@@ -84,7 +85,7 @@ class Booking extends Model
 
     public function events(): HasMany
     {
-        return $this->hasMany(BookingEvent::class)->latest('created_at');
+        return $this->hasMany(BookingEvent::class)->latest('created_at')->latest('id');  // newest first, stable within the same second
     }
 
     public function payments(): HasMany
@@ -163,5 +164,11 @@ class Booking extends Model
         }
 
         return $addr ? 'https://www.google.com/maps/search/?api=1&query='.rawurlencode($addr.', Mykonos, Greece') : null;
+    }
+
+    /** The exact rental terms the customer accepted with this booking. */
+    public function termsVersion(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(TermsVersion::class);
     }
 }

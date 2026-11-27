@@ -74,11 +74,12 @@ class SeoTest extends TestCase
 
         $xml = $this->get('/sitemap.xml')->assertOk()->assertHeader('Content-Type', 'application/xml; charset=UTF-8')->getContent();
         $this->assertStringContainsString('<loc>'.route('home').'</loc>', $xml);
-        $this->assertStringNotContainsString('/oroi', $xml);       // no text yet → not listed
-        $this->get('/oroi')->assertSee('<meta name="robots" content="noindex,follow">', false);
+        $this->assertStringContainsString('<loc>'.route('terms').'</loc>', $xml);
+        $this->assertStringNotContainsString('/aporrito', $xml);   // no text yet → not listed
+        $this->get('/aporrito')->assertSee('<meta name="robots" content="noindex,follow">', false);
 
-        Setting::put('terms_el', 'Όροι…');
-        $this->assertStringContainsString('<loc>'.route('terms').'</loc>', $this->get('/sitemap.xml')->getContent());
-        $this->get('/oroi')->assertSee('<meta name="robots" content="index,follow,max-image-preview:large">', false);
+        Setting::put('privacy_el', 'Απόρρητο…');
+        $this->assertStringContainsString('<loc>'.route('privacy').'</loc>', $this->get('/sitemap.xml')->getContent());
+        $this->get('/aporrito')->assertSee('<meta name="robots" content="index,follow,max-image-preview:large">', false);
     }
 }

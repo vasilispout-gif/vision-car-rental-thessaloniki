@@ -33,7 +33,11 @@
   .money tr.total td { font-weight: bold; border-top: 2px solid #1b1c1e; }
   .money tr.due td { font-weight: bold; background: #fff6cc; font-size: 12px; }
   .blank { display: inline-block; min-width: 160px; border-bottom: 1px dotted #888; height: 12px; }
-  .terms { font-size: 9.5px; color: #333; white-space: pre-line; }
+  .terms { font-size: 9px; color: #333; line-height: 1.4; }
+  .terms h2 { font-size: 10px; margin: 8px 0 3px; color: #111; border: 0; padding: 0; text-transform: none; letter-spacing: 0; }
+  .terms p { margin: 0 0 4px; }
+  .terms ul { margin: 0 0 4px; padding-left: 14px; }
+  .terms li { margin: 0 0 2px; }
   .sign { width: 100%; border-collapse: collapse; margin-top: 26px; }
   .sign td { width: 50%; padding-top: 34px; text-align: center; font-size: 10px; color: #444; }
   .sign span { display: block; border-top: 1px solid #1b1c1e; margin: 0 18px; padding-top: 4px; }
@@ -109,8 +113,10 @@
   <div class="note">Κατά την παραλαβή απαιτούνται: δίπλωμα οδήγησης σε ισχύ και ταυτότητα ή διαβατήριο του οδηγού. Τυχόν πρόσθετοι οδηγοί πρέπει να είναι παρόντες με το δίπλωμά τους.</div>
 
   <h2>Όροι &amp; προϋποθέσεις</h2>
-  <div class="terms">{{ $terms ?: 'Οι όροι ενοικίασης θα συμπληρωθούν από τις Ρυθμίσεις του admin.' }}</div>
+  @if($b->terms_accepted_at)<div class="note">Ο μισθωτής αποδέχτηκε ηλεκτρονικά τους παρακάτω όρους με την κράτηση, στις {{ $b->terms_accepted_at->timezone(config('app.timezone'))->format('d/m/Y H:i') }}.</div>@endif
+  <div class="terms">{!! \App\Support\Terms::html($terms) !!}</div>
 
+  <p class="note" style="margin-top:14px"><b>Με την υπογραφή του, ο μισθωτής δηλώνει ότι διάβασε, κατανόησε και αποδέχεται όλους τους παραπάνω όρους και προϋποθέσεις, ότι τα στοιχεία που έδωσε είναι αληθή και ότι παρέλαβε το όχημα στην κατάσταση που περιγράφεται στο μισθωτήριο.</b></p>
   <table class="sign"><tr>
     <td><span>Ο μισθωτής · {{ $c->full_name }}</span></td>
     <td><span>Για τη Vision</span></td>

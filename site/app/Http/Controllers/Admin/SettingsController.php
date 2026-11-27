@@ -21,11 +21,17 @@ class SettingsController extends Controller
         'instagram' => 'Instagram (link)',
         'facebook' => 'Facebook (link)',
         'gtm_id' => 'Google Tag Manager (κωδικός GTM-…)',
+        'company_legal_name' => 'Επωνυμία εταιρείας (όπως στην εφορία)',
+        'company_vat' => 'ΑΦΜ',
+        'company_gemi' => 'Αρ. ΓΕΜΗ',
+        'company_mhte' => 'Αρ. ΜΗΤΕ / Ειδικού Σήματος ΕΟΤ',
+        'insurance_excess' => 'Απαλλαγή ασφάλειας ανά ζημιά (π.χ. 800 € ή «500–1.500 € ανάλογα με το όχημα»)',
+        'security_deposit' => 'Εγγύηση στην παραλαβή (π.χ. 300 €)',
     ];
 
     /** Long texts shown on their own pages of the site. */
     public const TEXTS = [
-        'terms_el' => 'Όροι ενοικίασης',
+        'terms_el' => 'Όροι και προϋποθέσεις ενοικίασης',
         'privacy_el' => 'Πολιτική απορρήτου',
         'deposit_instructions' => 'Οδηγίες πληρωμής προκαταβολής (μπαίνουν στο email αιτήματος)',
     ];

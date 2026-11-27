@@ -50,7 +50,7 @@ class BookingRequestController extends Controller
             'marketing' => ['boolean'],
         ], [
             'licence.accepted' => 'Η ενοικίαση απαιτεί οδηγό με δίπλωμα σε ισχύ.',
-            'terms.accepted' => 'Για να σταλεί η κράτηση, αποδεχτείτε τους όρους ενοικίασης.',
+            'terms.accepted' => 'Για να σταλεί η κράτηση, αποδεχτείτε τους όρους και προϋποθέσεις ενοικίασης.',
             'email.email' => 'Ελέγξτε το email σας.',
             'phone.regex' => 'Ελέγξτε τον αριθμό του κινητού σας.',
         ]);
@@ -137,6 +137,10 @@ class BookingRequestController extends Controller
                             'days' => $quote['days'],
                             'travel_ref' => $data['travel_ref'] ?? null,
                             'customer_notes' => $data['notes'] ?? null,
+                            // Proof of acceptance: which terms text, when, from where.
+                            'terms_version_id' => \App\Support\Terms::currentVersion()->id,
+                            'terms_accepted_at' => now(),
+                            'terms_accepted_ip' => $request->ip(),
                             'estimated_total' => $quote['total'],
                             'locale' => 'el',
                             'source' => 'website',

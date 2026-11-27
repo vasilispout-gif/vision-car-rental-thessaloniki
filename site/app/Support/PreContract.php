@@ -11,13 +11,14 @@ class PreContract
 {
     public static function data(Booking $booking): array
     {
-        $booking->loadMissing(['customer', 'vehicle', 'pickupLocation', 'returnLocation', 'extras.extra', 'payments']);
+        $booking->loadMissing(['customer', 'vehicle', 'pickupLocation', 'returnLocation', 'extras.extra', 'payments', 'termsVersion']);
 
         return [
             'b' => $booking,
             'c' => $booking->customer,
             's' => Setting::pluck('value', 'key'),
-            'terms' => Setting::get('terms_el'),
+            // The version the customer accepted when booking; office bookings get today's text.
+            'terms' => $booking->termsVersion?->body ?? Terms::current(),
         ];
     }
 

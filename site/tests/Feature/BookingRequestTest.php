@@ -63,7 +63,7 @@ class BookingRequestTest extends TestCase
         $this->assertCount(2, $b->extras);
         $this->assertSame('anna@example.com', $b->customer->email);
         $this->assertTrue($b->customer->marketing_consent);
-        $this->assertSame('created', $b->events->first()->type);
+        $this->assertSame('created', $b->events->last()->type);   // the first thing in the booking's history
     }
 
     public function test_emails_go_to_customer_and_office(): void
@@ -148,7 +148,7 @@ class BookingRequestTest extends TestCase
 
     public function test_validation_rules(): void
     {
-        $this->postJson('/booking', $this->payload(['terms' => false]))->assertStatus(422)->assertJsonPath('message', 'Για να σταλεί η κράτηση, αποδεχτείτε τους όρους ενοικίασης.');
+        $this->postJson('/booking', $this->payload(['terms' => false]))->assertStatus(422)->assertJsonPath('message', 'Για να σταλεί η κράτηση, αποδεχτείτε τους όρους και προϋποθέσεις ενοικίασης.');
         $this->postJson('/booking', $this->payload(['email' => 'nope']))->assertStatus(422);
         $this->postJson('/booking', $this->payload(['pickup_location' => 'custom']))->assertStatus(422);
         $past = now()->subDay();

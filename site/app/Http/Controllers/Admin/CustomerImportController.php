@@ -79,7 +79,7 @@ class CustomerImportController extends Controller
         // Preview of the first rows as they would be saved.
         $preview = [];
         foreach (array_slice($data['rows'], 1, 8) as $row) {
-            $preview[] = CustomerImporter::normalise($row, $map, $surnameFirst);
+            $preview[] = CustomerImporter::normalise($row, $map, $surnameFirst, $headers);
         }
 
         return view('admin.customers.import-map', [
@@ -102,8 +102,9 @@ class CustomerImportController extends Controller
         $surnameFirst = $request->boolean('surname_first');
 
         $chosen = array_filter($map);
-        if (count($chosen) !== count(array_unique($chosen))) {
-            return back()->withInput()->withErrors(['map' => 'Κάθε στοιχείο μπορεί να αντιστοιχιστεί σε μία μόνο στήλη.']);
+        $single = array_filter($chosen, fn ($f) => $f !== 'notes');
+        if (count($single) !== count(array_unique($single))) {
+            return back()->withInput()->withErrors(['map' => 'Κάθε στοιχείο μπορεί να αντιστοιχιστεί σε μία μόνο στήλη (εκτός από τις Σημειώσεις, που μπορούν να πάρουν πολλές).']);
         }
         if (! array_intersect($chosen, ['full_name', 'first_name', 'last_name'])) {
             return back()->withInput()->withErrors(['map' => 'Διαλέξτε ποια στήλη έχει το όνομα του πελάτη.']);
@@ -115,7 +116,7 @@ class CustomerImportController extends Controller
             return back()->withInput();
         }
 
-        $result = CustomerImporter::import(array_slice($data['rows'], 1), $map, $surnameFirst);
+        $result = CustomerImporter::import(array_slice($data['rows'], 1), $map, $surnameFirst, true, $data['rows'][0]);
         File::delete($this->file($token));
 
         return redirect()->route('admin.customers.import')->with('import', $result + ['file' => $data['name']]);

@@ -117,6 +117,20 @@ class CustomerImportTest extends TestCase
         $this->actingAs($staff)->get('/admin/customers')->assertOk()->assertDontSee('/admin/customers/import"', false);
     }
 
+    public function test_several_columns_go_into_notes_with_their_titles(): void
+    {
+        $headers = ['Ονοματεπώνυμο', 'Τηλέφωνο', 'Ξενοδοχείο (τελευταίο)', 'Τελευταία ενοικίαση', 'Ενοικιάσεις', 'Συγκατάθεση marketing'];
+        $map = CustomerImporter::guess($headers);
+        $this->assertSame(['full_name', 'phone', 'notes', 'notes', 'notes', 'marketing_consent'], $map);
+
+        $r = CustomerImporter::import([['Anna Bianchi', '+39 333 7654321', 'Cavo Tagoo', '14/08/2025', '2', 'Όχι']], $map, false, true, $headers);
+        $this->assertSame(1, $r['created']);
+        $c = Customer::first();
+        $this->assertSame('Ξενοδοχείο (τελευταίο): Cavo Tagoo · Τελευταία ενοικίαση: 14/08/2025 · Ενοικιάσεις: 2', $c->notes);
+        $this->assertSame(['+39', '3337654321'], [$c->phone_prefix, $c->phone]);
+        $this->assertFalse($c->marketing_consent);
+    }
+
     public function test_old_xls_is_refused_with_instructions(): void
     {
         $this->actingAs($this->admin)->post('/admin/customers/import', ['file' => UploadedFile::fake()->createWithContent('old.xls', 'xx')])

@@ -48,7 +48,7 @@ class CustomerImporter
         'licence_country' => ['χωρα διπλωματος', 'licence country', 'license country'],
         'licence_expires_on' => ['ληξη διπλωματος', 'ληξη', 'expiry', 'expires', 'expiration'],
         'marketing_consent' => ['προσφορες', 'newsletter', 'marketing', 'συγκαταθεση', 'consent'],
-        'notes' => ['σημειωσεις', 'σχολια', 'notes', 'comments', 'remarks', 'παρατηρησεις'],
+        'notes' => ['σημειωσεις', 'σχολια', 'notes', 'comments', 'remarks', 'παρατηρησεις', 'ξενοδοχειο', 'hotel', 'ενοικιασ', 'rental', 'κρατησ', 'booking', 'τελευταια', 'last'],
     ];
 
     /** Country calling codes, longest first when matching. */
@@ -64,7 +64,7 @@ class CustomerImporter
             $best = '';
             $bestLen = 0;
             foreach (self::HINTS as $field => $words) {
-                if (isset($used[$field])) {
+                if (isset($used[$field]) && $field !== 'notes') {
                     continue;
                 }
                 foreach ($words as $w) {
@@ -90,13 +90,24 @@ class CustomerImporter
     }
 
     /** Turn one row into customer attributes (not saved). Returns [attributes, error|null]. */
-    public static function normalise(array $row, array $map, bool $surnameFirst = false): array
+    public static function normalise(array $row, array $map, bool $surnameFirst = false, array $headers = []): array
     {
         $v = [];
+        $noteCols = count(array_keys($map, 'notes', true));
         foreach ($map as $col => $field) {
             if ($field && isset($row[$col]) && trim((string) $row[$col]) !== '') {
                 $val = trim(preg_replace('/\s+/u', ' ', (string) $row[$col]));
-                $v[$field] = isset($v[$field]) && $field === 'notes' ? $v[$field].' · '.$val : $val;
+                if ($field === 'notes') {
+                    // Several columns into the notes: keep each column's title ("Ξενοδοχείο: …").
+                    if (str_starts_with($val, 'xls-date:')) {
+                        $val = ($d = self::date($val)) ? date('d/m/Y', strtotime($d)) : $val;
+                    }
+                    $title = trim((string) ($headers[$col] ?? ''));
+                    $val = $noteCols > 1 && $title !== '' ? $title.': '.$val : $val;
+                    $v['notes'] = isset($v['notes']) ? $v['notes'].' · '.$val : $val;
+                } else {
+                    $v[$field] = $val;
+                }
             }
         }
 
@@ -164,15 +175,15 @@ class CustomerImporter
      * Save all rows. Returns counts and the skipped rows (line number + reason).
      * @return array{created:int, updated:int, unchanged:int, skipped:array<int, array{line:int, reason:string, name:string}>}
      */
-    public static function import(array $rows, array $map, bool $surnameFirst = false, bool $hasHeader = true): array
+    public static function import(array $rows, array $map, bool $surnameFirst = false, bool $hasHeader = true, array $headers = []): array
     {
         $result = ['created' => 0, 'updated' => 0, 'unchanged' => 0, 'skipped' => []];
         $seenInFile = [];
 
-        DB::transaction(function () use ($rows, $map, $surnameFirst, $hasHeader, &$result, &$seenInFile) {
+        DB::transaction(function () use ($rows, $map, $surnameFirst, $hasHeader, $headers, &$result, &$seenInFile) {
             foreach ($rows as $i => $row) {
                 $line = $i + 1 + ($hasHeader ? 1 : 0);
-                [$a, $error] = self::normalise($row, $map, $surnameFirst);
+                [$a, $error] = self::normalise($row, $map, $surnameFirst, $headers);
                 $name = trim(($a['first_name'] ?? '').' '.($a['last_name'] ?? ''));
                 if ($error) {
                     $result['skipped'][] = ['line' => $line, 'reason' => $error, 'name' => $name ?: ($a['email'] ?? $a['phone'] ?? '—')];

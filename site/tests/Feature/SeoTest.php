@@ -31,6 +31,8 @@ class SeoTest extends TestCase
         $this->assertStringContainsString('<h3 class="tile-name">Jeep Wrangler Unlimited</h3>', $html);
         $this->assertStringContainsString('<h3>Αεροδρόμιο Μυκόνου</h3>', $html);
 
+        // Blade must not treat "@context" as one of its own commands (it did in an earlier version).
+        $this->assertStringContainsString('<script type="application/ld+json">{"@context":"https://schema.org"', $html);
         preg_match('#<script type="application/ld\+json">(.*?)</script>#s', $html, $m);
         $graph = json_decode($m[1], true)['@graph'];
         $business = $graph[0];

@@ -117,18 +117,29 @@ class CustomerImportTest extends TestCase
         $this->actingAs($staff)->get('/admin/customers')->assertOk()->assertDontSee('/admin/customers/import"', false);
     }
 
-    public function test_several_columns_go_into_notes_with_their_titles(): void
+    public function test_hotel_last_rental_and_count_become_customer_fields(): void
     {
         $headers = ['Ονοματεπώνυμο', 'Τηλέφωνο', 'Ξενοδοχείο (τελευταίο)', 'Τελευταία ενοικίαση', 'Ενοικιάσεις', 'Συγκατάθεση marketing'];
         $map = CustomerImporter::guess($headers);
-        $this->assertSame(['full_name', 'phone', 'notes', 'notes', 'notes', 'marketing_consent'], $map);
+        $this->assertSame(['full_name', 'phone', 'hotel', 'last_rental_on', 'previous_rentals', 'marketing_consent'], $map);
 
         $r = CustomerImporter::import([['Anna Bianchi', '+39 333 7654321', 'Cavo Tagoo', '14/08/2025', '2', 'Όχι']], $map, false, true, $headers);
         $this->assertSame(1, $r['created']);
         $c = Customer::first();
-        $this->assertSame('Ξενοδοχείο (τελευταίο): Cavo Tagoo · Τελευταία ενοικίαση: 14/08/2025 · Ενοικιάσεις: 2', $c->notes);
+        $this->assertSame(['Cavo Tagoo', '2025-08-14', 2], [$c->hotel, $c->last_rental_on->toDateString(), $c->previous_rentals]);
+        $this->assertNull($c->notes);
         $this->assertSame(['+39', '3337654321'], [$c->phone_prefix, $c->phone]);
-        $this->assertFalse($c->marketing_consent);
+        $this->assertSame(2, $c->totalRentals());
+        $this->assertSame('2025-08-14', $c->lastRental()->toDateString());
+
+        $admin = $this->admin;
+        $this->actingAs($admin)->get('/admin/customers')->assertSee('Cavo Tagoo')->assertSee('14/08/2025');
+        $this->actingAs($admin)->get('/admin/customers?q=tagoo')->assertSee('Anna');
+        $this->actingAs($admin)->get("/admin/customers/{$c->id}")->assertSee('value="Cavo Tagoo"', false)->assertSee('value="2025-08-14"', false);
+
+        // Several columns can still go into the notes, each with its title.
+        $r = CustomerImporter::import([['Bo Li', '+44 7700 900999', 'X', 'Y']], ['full_name', 'phone', 'notes', 'notes'], false, true, ['Όνομα', 'Τηλ', 'Α', 'Β']);
+        $this->assertSame('Α: X · Β: Y', Customer::where('last_name', 'Li')->value('notes'));
     }
 
     public function test_old_xls_is_refused_with_instructions(): void

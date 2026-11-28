@@ -23,9 +23,10 @@ class CustomerController extends Controller
                 ->orWhere('phone', 'like', "%{$q}%")
                 ->when(preg_match('/^\+\d{1,4}$/', $q), fn ($w) => $w->orWhere('phone_prefix', $q))   // "+33" = all French numbers
                 ->when(strlen(preg_replace('/\D/', '', $q)) >= 4, fn ($w) => $w->orWhere('phone_key', 'like', '%'.preg_replace('/\D/', '', $q).'%'))
+                ->orWhere('hotel', 'like', "%{$q}%")
                 ->orWhere('country', 'like', "%{$q}%")))
             ->when($request->boolean('marketing'), fn ($c) => $c->where('marketing_consent', true))
-            ->orderByDesc('last_pickup');
+            ->orderByDesc('last_pickup')->orderByDesc('last_rental_on')->orderBy('last_name');
     }
 
     public function index(Request $request)
@@ -60,6 +61,9 @@ class CustomerController extends Controller
             'licence_country' => ['nullable', 'string', 'max:60'],
             'licence_expires_on' => ['nullable', 'date'],
             'address' => ['nullable', 'string', 'max:255'],
+            'hotel' => ['nullable', 'string', 'max:150'],
+            'last_rental_on' => ['nullable', 'date', 'before_or_equal:today'],
+            'previous_rentals' => ['nullable', 'integer', 'min:0', 'max:65000'],
             'notes' => ['nullable', 'string', 'max:2000'],
         ]);
         // The mobile number is the customer's ID: it cannot belong to two customers.
@@ -90,11 +94,11 @@ class CustomerController extends Controller
         return response()->streamDownload(function () use ($rows) {
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF");
-            fputcsv($out, ['Όνομα', 'Επώνυμο', 'Email', 'Κινητό', 'Χώρα', 'Κρατήσεις', 'Πληρωμές (€)', 'Προσφορές', 'Πελάτης από'], ';');
+            fputcsv($out, ['Κινητό (ID)', 'Όνομα', 'Επώνυμο', 'Email', 'Χώρα', 'Ξενοδοχείο', 'Τελευταία ενοικίαση', 'Ενοικιάσεις', 'Πληρωμές (€)', 'Προσφορές', 'Πελάτης από'], ';');
             foreach ($rows as $c) {
                 fputcsv($out, [
-                    $c->first_name, $c->last_name, $c->email, trim($c->phone_prefix.' '.$c->phone), $c->country,
-                    $c->bookings_count, number_format((float) $c->paid_total, 2, ',', ''),
+                    $c->phone_id, $c->first_name, $c->last_name, $c->email, $c->country,
+                    $c->hotel, $c->lastRental()?->format('d/m/Y'), $c->totalRentals(), number_format((float) $c->paid_total, 2, ',', ''),
                     $c->marketing_consent ? 'Ναι' : 'Όχι', $c->created_at?->format('d/m/Y'),
                 ], ';');
             }

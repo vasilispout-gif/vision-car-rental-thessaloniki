@@ -23,6 +23,9 @@ class CustomerImporter
         'phone_prefix' => 'Κωδικός χώρας τηλεφώνου',
         'country' => 'Χώρα',
         'address' => 'Διεύθυνση',
+        'hotel' => 'Ξενοδοχείο / κατάλυμα',
+        'last_rental_on' => 'Τελευταία ενοικίαση (ημερομηνία)',
+        'previous_rentals' => 'Ενοικιάσεις (πόσες φορές)',
         'date_of_birth' => 'Ημερομηνία γέννησης',
         'id_number' => 'Αρ. ταυτότητας / διαβατηρίου',
         'licence_number' => 'Αρ. διπλώματος',
@@ -42,13 +45,16 @@ class CustomerImporter
         'phone_prefix' => ['κωδικος χωρας', 'prefix', 'country code', 'dial code'],
         'country' => ['χωρα', 'country', 'εθνικοτητα', 'nationality'],
         'address' => ['διευθυνση', 'address', 'οδος'],
+        'hotel' => ['ξενοδοχειο', 'hotel', 'καταλυμα', 'accommodation', 'villa', 'βιλα'],
+        'last_rental_on' => ['τελευταια ενοικιαση', 'last rental', 'ημερομηνια ενοικιασης', 'rental date', 'τελευταια κρατηση'],
+        'previous_rentals' => ['ενοικιασεις', 'rentals', 'αριθμος ενοικιασεων', 'κρατησεις', 'bookings'],
         'date_of_birth' => ['ημερομηνια γεννησης', 'γεννηση', 'birth', 'dob', 'birthday'],
         'id_number' => ['ταυτοτητα', 'διαβατηριο', 'αδτ', 'passport', 'id number', 'id'],
         'licence_number' => ['διπλωμα', 'αρ διπλωματος', 'licence', 'license', 'driving'],
         'licence_country' => ['χωρα διπλωματος', 'licence country', 'license country'],
         'licence_expires_on' => ['ληξη διπλωματος', 'ληξη', 'expiry', 'expires', 'expiration'],
         'marketing_consent' => ['προσφορες', 'newsletter', 'marketing', 'συγκαταθεση', 'consent'],
-        'notes' => ['σημειωσεις', 'σχολια', 'notes', 'comments', 'remarks', 'παρατηρησεις', 'ξενοδοχειο', 'hotel', 'ενοικιασ', 'rental', 'κρατησ', 'booking', 'τελευταια', 'last'],
+        'notes' => ['σημειωσεις', 'σχολια', 'notes', 'comments', 'remarks', 'παρατηρησεις'],
     ];
 
     /** Country calling codes, longest first when matching. */
@@ -126,7 +132,7 @@ class CustomerImporter
         unset($v['full_name']);
 
         $a = [];
-        foreach (['first_name' => 80, 'last_name' => 80, 'country' => 80, 'address' => 255, 'id_number' => 40, 'licence_number' => 40, 'licence_country' => 60, 'notes' => 2000] as $f => $max) {
+        foreach (['first_name' => 80, 'last_name' => 80, 'country' => 80, 'address' => 255, 'hotel' => 150, 'id_number' => 40, 'licence_number' => 40, 'licence_country' => 60, 'notes' => 2000] as $f => $max) {
             if (! empty($v[$f])) {
                 $a[$f] = Str::limit($v[$f], $max, '');
             }
@@ -149,7 +155,11 @@ class CustomerImporter
             }
         }
 
-        foreach (['date_of_birth', 'licence_expires_on'] as $f) {
+        if (isset($v['previous_rentals']) && preg_match('/^\d+/', $v['previous_rentals'], $n)) {
+            $a['previous_rentals'] = min(65000, (int) $n[0]);
+        }
+
+        foreach (['date_of_birth', 'licence_expires_on', 'last_rental_on'] as $f) {
             if (! empty($v[$f]) && ($d = self::date($v[$f]))) {
                 $a[$f] = $d;
             }

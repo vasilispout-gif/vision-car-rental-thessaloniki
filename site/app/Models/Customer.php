@@ -9,7 +9,7 @@ class Customer extends Model
 {
     protected $guarded = [];
 
-    protected $casts = ['marketing_consent' => 'boolean', 'marketing_consent_at' => 'datetime', 'date_of_birth' => 'date', 'licence_expires_on' => 'date'];
+    protected $casts = ['marketing_consent' => 'boolean', 'marketing_consent_at' => 'datetime', 'date_of_birth' => 'date', 'licence_expires_on' => 'date', 'last_rental_on' => 'date', 'previous_rentals' => 'integer'];
 
     /** Details the pre-contract needs that the customer has not given yet. */
     public function missingForContract(): array
@@ -61,6 +61,23 @@ class Customer extends Model
                 $c->phone_key = self::phoneKey($c->phone_prefix, $c->phone);
             }
         });
+    }
+
+    /** Latest rental: the newest booking in the system or the date from the old customer list. */
+    public function lastRental(): ?\Carbon\Carbon
+    {
+        $fromBookings = $this->last_pickup ?? $this->bookings()->max('pickup_at');
+        $dates = array_filter([$fromBookings ? \Carbon\Carbon::parse($fromBookings) : null, $this->last_rental_on]);
+
+        return $dates ? max($dates) : null;
+    }
+
+    /** Rentals before the new system plus bookings in it (cancelled ones not counted). */
+    public function totalRentals(): int
+    {
+        $count = $this->bookings_count ?? $this->bookings()->where('status', '!=', 'cancelled')->count();
+
+        return (int) $this->previous_rentals + (int) $count;
     }
 
     /** How the ID is shown: "+30 6941234567". */

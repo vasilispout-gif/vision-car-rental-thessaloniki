@@ -21,6 +21,7 @@ class CustomerController extends Controller
                 ->orWhere('last_name', 'like', "%{$q}%")
                 ->orWhere('email', 'like', "%{$q}%")
                 ->orWhere('phone', 'like', "%{$q}%")
+                ->when(preg_match('/^\+\d{1,4}$/', $q), fn ($w) => $w->orWhere('phone_prefix', $q))   // "+33" = all French numbers
                 ->when(strlen(preg_replace('/\D/', '', $q)) >= 4, fn ($w) => $w->orWhere('phone_key', 'like', '%'.preg_replace('/\D/', '', $q).'%'))
                 ->orWhere('country', 'like', "%{$q}%")))
             ->when($request->boolean('marketing'), fn ($c) => $c->where('marketing_consent', true))

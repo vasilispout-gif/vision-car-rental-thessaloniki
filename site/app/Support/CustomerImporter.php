@@ -162,8 +162,8 @@ class CustomerImporter
         if (empty($a['first_name']) && empty($a['last_name'])) {
             return [$a, 'Χωρίς όνομα'];
         }
-        if (empty($a['email']) && empty($a['phone'])) {
-            return [$a, 'Χωρίς email και τηλέφωνο'];
+        if (! \App\Models\Customer::phoneKey($a['phone_prefix'] ?? null, $a['phone'] ?? null)) {
+            return [$a, 'Χωρίς κινητό (το κινητό είναι η ταυτότητα του πελάτη)'];
         }
         $a['first_name'] ??= '';
         $a['last_name'] ??= '';
@@ -191,7 +191,7 @@ class CustomerImporter
                     continue;
                 }
 
-                $key = $a['email'] ?? 'tel:'.self::phoneKey($a['phone']);
+                $key = \App\Models\Customer::phoneKey($a['phone_prefix'] ?? null, $a['phone']);
                 if (isset($seenInFile[$key])) {
                     $result['skipped'][] = ['line' => $line, 'reason' => 'Διπλή εγγραφή στο αρχείο (ίδια με τη γραμμή '.$seenInFile[$key].')', 'name' => $name];
 
@@ -199,7 +199,7 @@ class CustomerImporter
                 }
                 $seenInFile[$key] = $line;
 
-                $existing = self::findExisting($a);
+                $existing = \App\Models\Customer::identify($a['phone_prefix'] ?? null, $a['phone'], $a['email'] ?? null);
                 if (! $existing) {
                     if (! empty($a['marketing_consent'])) {
                         $a['marketing_consent_at'] = now();
@@ -236,30 +236,6 @@ class CustomerImporter
         });
 
         return $result;
-    }
-
-    private static function findExisting(array $a): ?Customer
-    {
-        if (! empty($a['email']) && ($c = Customer::where('email', $a['email'])->first())) {
-            return $c;
-        }
-        if (! empty($a['phone'])) {
-            $key = self::phoneKey($a['phone']);
-            if (strlen($key) >= 7) {
-                return Customer::whereNotNull('phone')
-                    ->where('phone', 'like', '%'.substr($key, -4))
-                    ->get()
-                    ->first(fn ($c) => self::phoneKey((string) $c->phone) === $key);
-            }
-        }
-
-        return null;
-    }
-
-    /** Last 9 digits: the same number written with or without the country code. */
-    private static function phoneKey(string $phone): string
-    {
-        return substr(preg_replace('/\D/', '', $phone), -9);
     }
 
     /** "+30 694 123 4567", "0030...", "6941234567" → ['+30', '6941234567']. */

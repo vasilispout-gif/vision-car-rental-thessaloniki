@@ -21,6 +21,7 @@ class CustomerController extends Controller
                 ->orWhere('last_name', 'like', "%{$q}%")
                 ->orWhere('email', 'like', "%{$q}%")
                 ->orWhere('phone', 'like', "%{$q}%")
+                ->when(strlen(preg_replace('/\D/', '', $q)) >= 4, fn ($w) => $w->orWhere('phone_key', 'like', '%'.preg_replace('/\D/', '', $q).'%'))
                 ->orWhere('country', 'like', "%{$q}%")))
             ->when($request->boolean('marketing'), fn ($c) => $c->where('marketing_consent', true))
             ->orderByDesc('last_pickup');
@@ -48,7 +49,7 @@ class CustomerController extends Controller
         $data = $request->validate([
             'first_name' => ['required', 'string', 'max:80'],
             'last_name' => ['required', 'string', 'max:80'],
-            'email' => ['nullable', 'email', 'max:190', \Illuminate\Validation\Rule::unique('customers', 'email')->ignore($customer->id)],
+            'email' => ['nullable', 'email', 'max:190'],
             'phone_prefix' => ['nullable', 'string', 'max:6'],
             'phone' => ['nullable', 'string', 'max:30'],
             'country' => ['nullable', 'string', 'max:80'],
@@ -59,7 +60,15 @@ class CustomerController extends Controller
             'licence_expires_on' => ['nullable', 'date'],
             'address' => ['nullable', 'string', 'max:255'],
             'notes' => ['nullable', 'string', 'max:2000'],
-        ], ['email.unique' => 'Υπάρχει ήδη άλλος πελάτης με αυτό το email.']);
+        ]);
+        // The mobile number is the customer's ID: it cannot belong to two customers.
+        $key = Customer::phoneKey($data['phone_prefix'] ?? null, $data['phone'] ?? null);
+        if (! $key) {
+            return back()->withInput()->withErrors(['phone' => 'Το κινητό είναι η ταυτότητα του πελάτη και δεν μπορεί να μείνει κενό.']);
+        }
+        if ($other = Customer::where('phone_key', $key)->whereKeyNot($customer->id)->first()) {
+            return back()->withInput()->withErrors(['phone' => "Το κινητό ανήκει ήδη στον πελάτη {$other->full_name}."]);
+        }
         $data['email'] = isset($data['email']) ? mb_strtolower(trim($data['email'])) : null;
 
         $consent = $request->boolean('marketing_consent');

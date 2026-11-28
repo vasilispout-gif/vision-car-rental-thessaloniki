@@ -128,8 +128,8 @@ class BookingFormController extends Controller
             'first_name.required_without' => 'Συμπληρώστε το όνομα του πελάτη.',
             'last_name.required_without' => 'Συμπληρώστε το επώνυμο του πελάτη.',
         ]);
-        if (! $booking && ! $request->filled('customer_id') && ! $request->filled('email') && ! $request->filled('phone')) {
-            throw ValidationException::withMessages(['phone' => 'Συμπληρώστε κινητό ή email για να μπορείτε να επικοινωνήσετε με τον πελάτη.']);
+        if (! $booking && ! $request->filled('customer_id') && ! Customer::phoneKey($request->input('phone_prefix') ?: '+30', $request->input('phone'))) {
+            throw ValidationException::withMessages(['phone' => 'Συμπληρώστε το κινητό του πελάτη· είναι η ταυτότητά του στο σύστημα.']);
         }
 
         $vehicle = Vehicle::with('seasonalRates')->findOrFail($v['vehicle_id']);
@@ -189,13 +189,8 @@ class BookingFormController extends Controller
         }
         $email = $request->filled('email') ? mb_strtolower(trim($request->input('email'))) : null;
         $phone = trim((string) $request->input('phone'));
-        $customer = $email ? Customer::where('email', $email)->first() : null;
-        if (! $customer && $phone !== '') {
-            $digits = preg_replace('/\D/', '', $phone);
-            $customer = Customer::whereNotNull('phone')->get()
-                ->first(fn ($c) => preg_replace('/\D/', '', $c->phone) === $digits && ($c->phone_prefix ?: '+30') === ($request->input('phone_prefix') ?: '+30'));
-        }
-        $customer ??= new Customer(['locale' => 'el']);
+        // The mobile number is the customer's ID: same number = same customer.
+        $customer = Customer::identify($request->input('phone_prefix') ?: '+30', $phone, $email) ?? new Customer(['locale' => 'el']);
         $customer->fill(array_filter([
             'first_name' => trim((string) $request->input('first_name')),
             'last_name' => trim((string) $request->input('last_name')),

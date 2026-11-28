@@ -1,7 +1,7 @@
 @extends('admin.layout')
 @section('title', $customer->full_name)
 @section('content')
-<div class="top"><div><a class="crumb" href="{{ route('admin.customers.index') }}">← Πελατολόγιο</a><h1>{{ $customer->full_name }}</h1></div><a class="btn btn-primary" href="{{ route('admin.bookings.create', ['customer' => $customer->id]) }}">+ Νέα προκράτηση</a></div>
+<div class="top"><div><a class="crumb" href="{{ route('admin.customers.index') }}">← Πελατολόγιο</a><h1>{{ $customer->full_name }}</h1><p class="muted num" style="margin-top:.2rem">ID πελάτη (κινητό): <b>{{ $customer->phone_id ?: '—' }}</b></p></div><a class="btn btn-primary" href="{{ route('admin.bookings.create', ['customer' => $customer->id]) }}">+ Νέα προκράτηση</a></div>
 <div class="split">
   <section class="card">
     <div class="card-head"><h2>Κρατήσεις ({{ $customer->bookings->count() }})</h2></div>

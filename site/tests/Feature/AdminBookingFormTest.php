@@ -118,11 +118,37 @@ class AdminBookingFormTest extends TestCase
 
     public function test_customer_details_can_be_edited(): void
     {
-        $c = Customer::create(['first_name' => 'A', 'last_name' => 'B', 'phone' => '1']);
-        $this->actingAs($this->staff)->patch("/admin/customers/{$c->id}", ['first_name' => 'Anna', 'last_name' => 'B', 'email' => 'Anna@X.com', 'marketing_consent' => 1])
+        $c = Customer::create(['first_name' => 'A', 'last_name' => 'B', 'phone_prefix' => '+30', 'phone' => '6941000001']);
+        $this->actingAs($this->staff)->patch("/admin/customers/{$c->id}", ['first_name' => 'Anna', 'last_name' => 'B', 'email' => 'Anna@X.com', 'phone_prefix' => '+30', 'phone' => '6941000001', 'marketing_consent' => 1])
             ->assertSessionHasNoErrors();
         $c->refresh();
         $this->assertSame('anna@x.com', $c->email);
         $this->assertTrue($c->marketing_consent);
+    }
+
+    public function test_mobile_number_is_the_customer_id(): void
+    {
+        $a = Customer::create(['first_name' => 'A', 'last_name' => 'A', 'phone_prefix' => '+30', 'phone' => '694 100 0002', 'email' => 'same@x.gr']);
+        $this->assertSame('306941000002', $a->phone_key);
+        // Same number written differently = same customer; the database refuses a second one.
+        $this->assertSame($a->id, Customer::identify('+30', '0030 6941000002')->id);
+        $this->assertSame($a->id, Customer::identify(null, '+306941000002')->id);
+        $this->expectException(\Illuminate\Database\UniqueConstraintViolationException::class);
+        try {
+            // Same email, different mobile = a different customer (email is not the ID).
+            $b = Customer::create(['first_name' => 'B', 'last_name' => 'B', 'phone_prefix' => '+30', 'phone' => '6941000003', 'email' => 'same@x.gr']);
+            $this->assertNotSame($a->id, $b->id);
+
+            // Editing B to A's mobile is refused, and the mobile cannot be emptied.
+            $this->actingAs($this->staff)->patch("/admin/customers/{$b->id}", ['first_name' => 'B', 'last_name' => 'B', 'phone_prefix' => '+30', 'phone' => '6941000002'])
+                ->assertSessionHasErrors(['phone' => 'Το κινητό ανήκει ήδη στον πελάτη A A.']);
+            $this->actingAs($this->staff)->patch("/admin/customers/{$b->id}", ['first_name' => 'B', 'last_name' => 'B', 'phone' => ''])->assertSessionHasErrors('phone');
+
+            // Office booking for a new customer needs a mobile.
+            $this->actingAs($this->staff)->post('/admin/bookings', $this->form(['phone' => '', 'email' => 'x@y.gr']))->assertSessionHasErrors('phone');
+        } catch (\Throwable $e) {
+            $this->fail($e->getMessage());
+        }
+        Customer::create(['first_name' => 'C', 'last_name' => 'C', 'phone' => '+30 694 100 0002']);
     }
 }

@@ -105,10 +105,12 @@ class BookingRequestController extends Controller
                 }
 
                 $email = mb_strtolower(trim($data['email']));
-                $customer = Customer::firstOrNew(['email' => $email]);
+                // The mobile number is the customer's ID: same number = same customer.
+                $customer = Customer::identify($data['phone_prefix'], $data['phone'], $email) ?? new Customer;
                 $customer->fill([
                     'first_name' => trim($data['first_name']),
                     'last_name' => trim($data['last_name']),
+                    'email' => $email,
                     'phone_prefix' => $data['phone_prefix'],
                     'phone' => trim($data['phone']),
                     'country' => $data['country'] ?? $customer->country,

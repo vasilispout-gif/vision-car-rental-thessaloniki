@@ -51,7 +51,7 @@
 
   <div class="actions" style="display:flex;gap:.8rem;align-items:center;flex-wrap:wrap">
     <button class="btn btn-primary" type="submit" name="action" value="import">Εισαγωγή {{ $count }} πελατών</button>
-    <span class="hint">Οι διπλοί πελάτες αναγνωρίζονται από το email ή το κινητό και δεν ξαναγράφονται.</span>
+    <span class="hint">Οι πελάτες αναγνωρίζονται από το κινητό (ID): ίδιο κινητό = ίδιος πελάτης, δεν ξαναγράφεται.</span>
   </div>
 </form>
 @endsection

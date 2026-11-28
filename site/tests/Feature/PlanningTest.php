@@ -20,7 +20,7 @@ class PlanningTest extends TestCase
         $office = Location::where('slug', 'office')->value('id');
 
         return Booking::create([
-            'reference' => Booking::nextReference(), 'customer_id' => Customer::create(['first_name' => 'T', 'last_name' => $last, 'phone' => '6900000000'])->id,
+            'reference' => Booking::nextReference(), 'customer_id' => Customer::create(['first_name' => 'T', 'last_name' => $last, 'phone' => '69'.str_pad((string) mt_rand(0, 99999999), 8, '0', STR_PAD_LEFT)])->id,
             'vehicle_id' => Vehicle::where('slug', $slug)->value('id'), 'pickup_location_id' => $office, 'return_location_id' => $office,
             'pickup_at' => $from, 'return_at' => $to, 'days' => 2, 'status' => $status,
         ]);

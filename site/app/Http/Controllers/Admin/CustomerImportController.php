@@ -109,8 +109,8 @@ class CustomerImportController extends Controller
         if (! array_intersect($chosen, ['full_name', 'first_name', 'last_name'])) {
             return back()->withInput()->withErrors(['map' => 'Διαλέξτε ποια στήλη έχει το όνομα του πελάτη.']);
         }
-        if (! array_intersect($chosen, ['email', 'phone'])) {
-            return back()->withInput()->withErrors(['map' => 'Διαλέξτε ποια στήλη έχει το email ή το τηλέφωνο.']);
+        if (! in_array('phone', $chosen, true)) {
+            return back()->withInput()->withErrors(['map' => 'Διαλέξτε ποια στήλη έχει το κινητό· είναι η ταυτότητα του πελάτη.']);
         }
         if ($request->input('action') === 'preview') {
             return back()->withInput();

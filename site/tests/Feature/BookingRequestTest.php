@@ -189,4 +189,25 @@ class BookingRequestTest extends TestCase
         $car->blocks()->create(['starts_at' => now()->addDays(11), 'ends_at' => now()->addDays(12), 'reason' => 'Service']);
         $this->postJson('/booking', $this->payload())->assertStatus(409);
     }
+
+    public function test_returning_customer_is_found_by_mobile_not_email(): void
+    {
+        $this->postJson('/booking', $this->payload())->assertCreated();
+        $later = now()->addDays(30)->setTime(10, 0);
+        // Same mobile written with 00 instead of +, new email → same customer, email updated.
+        $this->postJson('/booking', $this->payload([
+            'email' => 'anna.new@example.com', 'phone_prefix' => '+49', 'phone' => '1510000 0000',
+            'pickup_at' => $later->format('Y-m-d H:i'), 'return_at' => $later->copy()->addDays(2)->format('Y-m-d H:i'),
+        ]))->assertCreated();
+        $this->assertSame(1, \App\Models\Customer::count());
+        $this->assertSame('anna.new@example.com', \App\Models\Customer::first()->email);
+        $this->assertSame(2, \App\Models\Customer::first()->bookings()->count());
+
+        // Different mobile with the old email → a different customer.
+        $later2 = now()->addDays(40)->setTime(10, 0);
+        $this->postJson('/booking', $this->payload([
+            'phone' => '152 1111 1111', 'pickup_at' => $later2->format('Y-m-d H:i'), 'return_at' => $later2->copy()->addDays(2)->format('Y-m-d H:i'),
+        ]))->assertCreated();
+        $this->assertSame(2, \App\Models\Customer::count());
+    }
 }

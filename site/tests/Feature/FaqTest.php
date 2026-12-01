@@ -45,6 +45,8 @@ class FaqTest extends TestCase
         $this->assertStringContainsString('δωρεάν και η προκαταβολή επιστρέφεται', $html);
         $this->assertStringContainsString('23 ετών με δίπλωμα τουλάχιστον 2 ετών', $html);
         $this->assertStringContainsString('με απαλλαγή (800 €) ανά συμβάν', $html);
+        $this->assertStringContainsString('Γιατί ζητάτε λογαριασμό ρεύματος, νερού ή τηλεφώνου;', $html);
+        $this->assertStringNotContainsString('πιστωτική κάρτα στο όνομα', $html);
         $this->assertStringContainsString('Jeep Wrangler Unlimited', $html);   // [ΑΥΤΟΜΑΤΑ]
         $this->assertStringNotContainsString('[ΤΗΛΕΦΩΝΟ]', $html);
         $this->assertStringContainsString('<a href="'.url('/c/4x4').'">4x4</a>', $html);

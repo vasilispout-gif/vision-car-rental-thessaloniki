@@ -1,6 +1,6 @@
 @extends('site.layout')
 @section('title', 'Συχνές ερωτήσεις για ενοικίαση αυτοκινήτου στη Μύκονο | Vision')
-@section('description', 'Όλα όσα ρωτούν οι πελάτες μας για ενοικίαση αυτοκινήτου, ATV και scooter στη Μύκονο: κράτηση, ακύρωση, δίπλωμα, ηλικία, ασφάλεια, εγγύηση, καύσιμα, παράδοση στο αεροδρόμιο.')
+@section('description', 'Όλα όσα ρωτούν οι πελάτες μας για ενοικίαση αυτοκινήτου, ATV και scooter στη Μύκονο: κράτηση, ακύρωση, δίπλωμα, ηλικία, έγγραφα, ασφάλεια, καύσιμα, παράδοση στο αεροδρόμιο.')
 @php
   $count = array_sum(array_map(fn ($g) => count($g['items']), $groups));
   $schema = ['@context' => 'https://schema.org', '@graph' => [
@@ -29,7 +29,7 @@
 
         <div class="faq-tools">
           <label class="faq-search"><span class="sr-only">Αναζήτηση ερώτησης</span>
-            <input class="control" type="search" id="faq-q" placeholder="Αναζήτηση, π.χ. ακύρωση, δίπλωμα, εγγύηση" autocomplete="off"></label>
+            <input class="control" type="search" id="faq-q" placeholder="Αναζήτηση, π.χ. ακύρωση, δίπλωμα, λογαριασμός" autocomplete="off"></label>
           <nav class="chips" aria-label="Ενότητες">@foreach($groups as $g)<a class="chip" href="#{{ $g['id'] }}">{{ $g['title'] }}</a>@endforeach</nav>
         </div>
         <p class="muted" id="faq-none" hidden>Δεν βρέθηκε ερώτηση. Δοκιμάστε άλλη λέξη ή <a href="https://api.whatsapp.com/send?phone={{ $s['whatsapp'] }}" target="_blank" rel="noopener">ρωτήστε μας στο WhatsApp</a>.</p>

@@ -409,7 +409,7 @@ function totalBlock(q){
 function renderSummary(step){
   const car = carById(state.carId); const side = $('#flow-side'); const bar = $('#mobile-bar');
   if(!car){ side.innerHTML = `<div class="summary"><div class="sum-body"><h3>Η κράτησή σας</h3><p class="muted" style="margin-top:.5rem;font-size:.92rem">Επιλέξτε όχημα για να δείτε τη σύνοψη.</p>
-    <div class="sum-note">${icon('check')}<span>Δεν χρειάζεται κάρτα για την κράτηση.</span></div><div class="sum-note">${icon('check')}<span>Παράδοση όπου βρίσκεστε στη Μύκονο.</span></div></div></div>`;
+    <div class="sum-note">${icon('check')}<span>Χωρίς πιστωτική κάρτα και χωρίς εγγύηση.</span></div><div class="sum-note">${icon('check')}<span>Παράδοση όπου βρίσκεστε στη Μύκονο.</span></div></div></div>`;
     bar.hidden = true; return; }
   const q = quote(car);
   const next = step==='extras' ? {href:'#details', t:'Συνέχεια στα στοιχεία'} : step==='details' ? {form:true, t:'Αποστολή προκράτησης'} : null;
@@ -496,7 +496,7 @@ function renderDetails(){
         </div></section>
       <section class="panel" style="display:grid;gap:.8rem">
         <label class="check"><input type="checkbox" id="f-lic" ${c.lic?'checked':''}><span>Ο οδηγός έχει δίπλωμα σε ισχύ για ${car.type==='moto'?'μοτοσικλέτα':'αυτοκίνητο'}.</span></label>
-        <label class="check"><input type="checkbox" id="f-terms" ${c.terms?'checked':''}><span>Διάβασα και αποδέχομαι τους <a href="${V.termsUrl}" target="_blank">όρους και προϋποθέσεις ενοικίασης</a> (προϋποθέσεις οδηγού, ακύρωση, ασφάλεια, εγγύηση) και την <a href="${V.privacyUrl}" target="_blank">πολιτική απορρήτου</a>.</span></label>
+        <label class="check"><input type="checkbox" id="f-terms" ${c.terms?'checked':''}><span>Διάβασα και αποδέχομαι τους <a href="${V.termsUrl}" target="_blank">όρους και προϋποθέσεις ενοικίασης</a> (προϋποθέσεις οδηγού, έγγραφα παραλαβής, ακύρωση, ασφάλεια) και την <a href="${V.privacyUrl}" target="_blank">πολιτική απορρήτου</a>.</span></label>
         <label class="check"><input type="checkbox" id="f-mkt" ${c.mkt?'checked':''}><span>Θέλω να λαμβάνω προσφορές από τη Vision με email. <span class="muted">Μπορείτε να διαγραφείτε οποιαδήποτε στιγμή.</span></span></label>
       </section>
     </form>`;
@@ -564,7 +564,7 @@ function renderDone(){
         <li class="ok"><span class="dot">${icon('check','style="width:16px;height:16px"')}</span><div><b>Η προκράτηση καταχωρήθηκε</b><p>${esc(car.name)} από ${dFmt.format(t.pick)}.</p></div></li>
         <li class="next"><span class="dot">2</span><div><b>Προκαταβολή</b><p>Θα σας στείλουμε email με ${q.req?'την τελική τιμή και ':'το σύνολο και '}την προκαταβολή, με ασφαλή πληρωμή μέσω Viva Wallet.</p></div></li>
         <li><span class="dot">3</span><div><b>Επιβεβαίωση &amp; προσυμβόλαιο</b><p>Μόλις λάβουμε την προκαταβολή, η κράτηση επιβεβαιώνεται και σας στέλνουμε το προσυμβόλαιο.</p></div></li>
-        <li><span class="dot">4</span><div><b>Παράδοση</b><p>Εξοφλείτε το υπόλοιπο και παραλαμβάνετε: ${esc(place(t.pickLoc,t.pickAddr,true))}, ${dFmt.format(t.pick)} στις ${tFmt(t.pick)}.</p></div></li>
+        <li><span class="dot">4</span><div><b>Παράδοση</b><p>Εξοφλείτε το υπόλοιπο και παραλαμβάνετε: ${esc(place(t.pickLoc,t.pickAddr,true))}, ${dFmt.format(t.pick)} στις ${tFmt(t.pick)}.</p><p><b>Φέρτε μαζί σας:</b> δίπλωμα οδήγησης, ταυτότητα ή διαβατήριο και πρόσφατο λογαριασμό ρεύματος, νερού ή τηλεφώνου με τη διεύθυνση μόνιμης κατοικίας σας. Πιστωτική κάρτα δεν χρειάζεται.</p></div></li>
       </ol>
       <p class="hint" style="margin-top:.6rem">Για οποιαδήποτε αλλαγή, καλέστε μας στο <a href="tel:${esc(V.phoneTel)}">${esc(V.phone)}</a> ή στείλτε μας στο WhatsApp με τον κωδικό της κράτησης.</p>
     </section>`;

@@ -44,7 +44,6 @@ class TermsTest extends TestCase
     public function test_terms_page_has_sections_and_filled_in_amounts(): void
     {
         Setting::put('insurance_excess', '800 €');
-        Setting::put('security_deposit', '300 €');
         Setting::put('company_legal_name', 'ΒΙΖΙΟΝ ΜΟΝΟΠΡΟΣΩΠΗ ΙΚΕ');
         Setting::put('company_vat', '999999999');
 
@@ -56,7 +55,10 @@ class TermsTest extends TestCase
         $this->assertSame(12, substr_count($html, '<h2 id="oros-'));
         $this->assertStringContainsString('<a href="#oros-4">Ακύρωση, αλλαγές και μη εμφάνιση</a>', $html);   // table of contents
         $this->assertStringContainsString('έως το ποσό της απαλλαγής ανά συμβάν (800 €)', $html);
-        $this->assertStringContainsString('δεσμεύεται εγγύηση (300 €)', $html);
+        // No credit card, no deposit: proof of permanent address with a utility bill instead.
+        $this->assertStringContainsString('Δεν ζητάμε πιστωτική κάρτα ούτε εγγύηση.', $html);
+        $this->assertStringContainsString('πρόσφατο λογαριασμό ρεύματος, νερού ή τηλεφώνου στο όνομά του', $html);
+        $this->assertStringNotContainsString('δεσμεύεται εγγύηση', $html);
         $this->assertStringContainsString('Ακύρωση έως 48 ώρες πριν', $html);
         $this->assertStringContainsString('ελάχιστη ηλικία 23 ετών', $html);
         $this->assertStringContainsString('Επωνυμία: ΒΙΖΙΟΝ ΜΟΝΟΠΡΟΣΩΠΗ ΙΚΕ · ΑΦΜ: 999999999', $html);
@@ -99,5 +101,23 @@ class TermsTest extends TestCase
     {
         $html = Terms::html("Εισαγωγή\nσυνέχεια.\n\n## 2. Τίτλος\n- ένα **σημαντικό**\n  - υπο\n- δύο <script>\n\nΤέλος.");
         $this->assertSame('<p>Εισαγωγή συνέχεια.</p><h2 id="oros-2">2. Τίτλος</h2><ul><li>ένα <b>σημαντικό</b></li><ul><li>υπο</li></ul><li>δύο &lt;script&gt;</li></ul><p>Τέλος.</p>', $html);
+    }
+
+    public function test_existing_texts_are_updated_without_losing_admin_edits(): void
+    {
+        // A database from before the change, with an extra sentence added in the admin.
+        $old = "- Κατά την παραλαβή δεσμεύεται εγγύηση ([ΕΓΓΥΗΣΗ]) σε πιστωτική κάρτα στο όνομα του κύριου οδηγού. Η εγγύηση αποδεσμεύεται μετά την επιστροφή του οχήματος χωρίς ζημιές και χωρίς εκκρεμείς χρεώσεις. Η ημερομηνία που θα εμφανιστεί η αποδέσμευση στον λογαριασμό εξαρτάται από την τράπεζα του πελάτη.";
+        Setting::put('terms_el', "## 6. Ασφάλεια, απαλλαγή και εγγύηση\n{$old}\n- Δική μας πρόταση.");
+        Setting::put('security_deposit', '300 €');
+        (require database_path('migrations/2026_12_01_000001_no_card_proof_of_address.php'))->up();
+
+        $text = Setting::get('terms_el');
+        $this->assertStringContainsString('## 6. Ασφάλεια, απαλλαγή και ζημιές', $text);
+        $this->assertStringContainsString('- Δεν ζητάμε πιστωτική κάρτα ούτε εγγύηση. Οι ζημιές', $text);
+        $this->assertStringContainsString('- Δική μας πρόταση.', $text);
+        $this->assertNull(Setting::get('security_deposit'));
+
+        // The pre-contract lists the documents for pickup.
+        $this->assertStringContainsString('λογαριασμός ρεύματος, νερού ή τηλεφώνου', file_get_contents(resource_path('views/contracts/pre-contract.blade.php')));
     }
 }

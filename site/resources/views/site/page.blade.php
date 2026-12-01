@@ -1,6 +1,6 @@
 @extends('site.layout')
 @section('title', $title.' · Vision Car Rentals Μύκονος')
-@section('description', isset($html) ? 'Όροι και προϋποθέσεις ενοικίασης αυτοκινήτων, ATV, buggy και scooter της Vision στη Μύκονο: οδηγός, κράτηση, ακύρωση, ασφάλεια, εγγύηση και επιστροφή.' : $title.' της Vision Car Rentals για ενοικίαση αυτοκινήτων, ATV και scooter στη Μύκονο.')
+@section('description', isset($html) ? 'Όροι και προϋποθέσεις ενοικίασης αυτοκινήτων, ATV, buggy και scooter της Vision στη Μύκονο: οδηγός, έγγραφα, κράτηση, ακύρωση, ασφάλεια και επιστροφή.' : $title.' της Vision Car Rentals για ενοικίαση αυτοκινήτων, ATV και scooter στη Μύκονο.')
 @if(! $body)@section('robots', 'noindex,follow')@endif
 @section('body')
 @include('site.partials.header')

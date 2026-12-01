@@ -26,7 +26,6 @@ class SettingsController extends Controller
         'company_gemi' => 'Αρ. ΓΕΜΗ',
         'company_mhte' => 'Αρ. ΜΗΤΕ / Ειδικού Σήματος ΕΟΤ',
         'insurance_excess' => 'Απαλλαγή ασφάλειας ανά ζημιά (π.χ. 800 € ή «500–1.500 € ανάλογα με το όχημα»)',
-        'security_deposit' => 'Εγγύηση στην παραλαβή (π.χ. 300 €)',
     ];
 
     /** Long texts shown on their own pages of the site. */

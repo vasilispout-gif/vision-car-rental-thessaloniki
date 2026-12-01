@@ -28,6 +28,6 @@ class Category extends Model
 
     public function url(): string
     {
-        return route('category', $this->slug);
+        return lroute('category', $this->slug);
     }
 }

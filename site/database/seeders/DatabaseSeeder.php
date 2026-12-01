@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
             'deposit_percent' => '30',
             'address' => 'Ορνός, 84600 Μύκονος',
             'gtm_id' => 'GTM-NK8WZSWF',
+            'address_en' => 'Ornos, 84600 Mykonos, Greece',
             'map_lat' => '37.4245',
             'map_lng' => '25.3216',
             'instagram' => 'https://www.instagram.com/vision_car_rental/',
@@ -32,6 +33,9 @@ class DatabaseSeeder extends Seeder
         foreach ($settings as $key => $value) {
             Setting::put($key, $value);
         }
+
+        // English texts (vehicles, locations, extras, categories, terms, FAQ) for the /en site.
+        \App\Support\EnglishContent::apply();
 
         // First admin. The password comes from SEED_ADMIN_PASSWORD, or a random one is printed once.
         if (! User::where('email', env('SEED_ADMIN_EMAIL', 'admin@vision.local'))->exists()) {

@@ -15,16 +15,21 @@ use Illuminate\Support\Str;
  */
 class Faq
 {
-    public static function template(): string
+    public static function template(?string $locale = null): string
     {
-        return (string) (Setting::get('faq_el') ?: file_get_contents(resource_path('legal/faq_el.md')));
+        $locale ??= Locale::current();
+        $file = resource_path("legal/faq_{$locale}.md");
+
+        return (string) (Setting::get("faq_{$locale}") ?: (is_file($file) ? file_get_contents($file) : self::template('el')));
     }
 
     /** @return array<int, array{id: string, title: string, items: array<int, array{q: string, a: string, home: bool}>}> */
-    public static function groups(): array
+    public static function groups(?string $locale = null): array
     {
+        $locale ??= Locale::current();
         $automatic = Vehicle::active()->where('transmission', 'A')->orderBy('sort_order')->pluck('name')->unique()->implode(', ');
-        $text = Terms::fill(strtr(self::template(), ['[ΑΥΤΟΜΑΤΑ]' => $automatic ?: 'ρωτήστε μας για τη διαθεσιμότητα']));
+        $none = $locale === 'en' ? 'ask us about availability' : 'ρωτήστε μας για τη διαθεσιμότητα';
+        $text = Terms::fill(strtr(self::template($locale), ['[ΑΥΤΟΜΑΤΑ]' => $automatic ?: $none]), $locale);
 
         $groups = [];
         $g = null;
@@ -61,7 +66,10 @@ class Faq
     /** Answer as HTML: escaped, with [text](/link) turned into links (site links only). */
     public static function html(string $answer): string
     {
-        return preg_replace_callback('/\[([^\]]+)\]\((\/[^)\s]*)\)/u', fn ($m) => '<a href="'.e(url($m[2])).'">'.$m[1].'</a>', e($answer));
+        // Site links follow the language shown: "/c/4x4" becomes "/en/c/4x4" on the English site.
+        $prefix = Locale::isEn() ? '/en' : '';
+
+        return preg_replace_callback('/\[([^\]]+)\]\((\/[^)\s]*)\)/u', fn ($m) => '<a href="'.e(url($prefix.$m[2])).'">'.$m[1].'</a>', e($answer));
     }
 
     /** Answer as plain text (for the schema.org data). */

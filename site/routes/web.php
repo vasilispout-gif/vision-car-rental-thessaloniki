@@ -22,27 +22,37 @@ use Illuminate\Support\Facades\Route;
 | Public site
 |--------------------------------------------------------------------------
 */
-Route::get('/', [SiteController::class, 'home'])->name('home');
+// The pages of the site, in Greek at "/" and in English at "/en/..." (route names "home" and "en.home", ...).
+$pages = function (string $terms, string $privacy) {
+    Route::get('/', [SiteController::class, 'home'])->name('home');
+    Route::get($terms, fn () => app(SiteController::class)->page('terms'))->name('terms');
+    Route::get($privacy, fn () => app(SiteController::class)->page('privacy'))->name('privacy');
+    Route::get('c/{slug}', [SiteController::class, 'category'])->where('slug', '[a-z0-9-]+')->name('category');
+    Route::get('faqs', [SiteController::class, 'faq'])->name('faq');
+    Route::get('contact', [SiteController::class, 'contact'])->name('contact');
+    Route::post('contact', [SiteController::class, 'sendContact'])->middleware('throttle:5,10')->name('contact.send');
+};
+$pages('oroi', 'aporrito');
+Route::prefix('en')->name('en.')->middleware('locale:en')->group(fn () => $pages('terms', 'privacy'));
+
 Route::get('availability', [SiteController::class, 'availability'])->middleware('throttle:60,1')->name('availability');
 Route::post('booking', [BookingRequestController::class, 'store'])->middleware('throttle:booking')->name('booking.store');
-Route::get('oroi', fn () => app(SiteController::class)->page('terms'))->name('terms');
-Route::get('aporrito', fn () => app(SiteController::class)->page('privacy'))->name('privacy');
-Route::get('c/{slug}', [SiteController::class, 'category'])->where('slug', '[a-z0-9-]+')->name('category');
+
 // Addresses of the old visionrentacar.gr, so links and Google results keep working.
-// 301 = moved for good; 302 = temporary, until that page exists on the new site (transfers, blog, English).
+// 301 = moved for good; 302 = temporary, until that page exists on the new site (transfers, blog).
 foreach ([
     'vehicles' => ['c/cars', 301], 'el' => ['', 301], 'epikoinonia' => ['contact', 301], 'faq' => ['faqs', 301],
     'our-company' => ['#about', 301], 'extras' => ['#services', 301],
     'terms' => ['oroi', 301], 'car-rental-terms' => ['oroi', 301], 'cancellation-policy' => ['oroi', 301],
     'payment-methods' => ['oroi', 301], 'transactions-security' => ['oroi', 301], 'privacy' => ['aporrito', 301],
-    'transfer-mykonos' => ['c/vip-van', 302], 'tour-mykonos' => ['c/vip-van', 302], 'en' => ['', 302],
+    'transfer-mykonos' => ['c/vip-van', 302], 'tour-mykonos' => ['c/vip-van', 302],
+    'en/vehicles' => ['en/c/cars', 301], 'en/faq' => ['en/faqs', 301], 'en/car-rental-terms' => ['en/terms', 301],
+    'en/cancellation-policy' => ['en/terms', 301],
 ] as $old => [$to, $code]) {
     Route::redirect($old, '/'.$to, $code);
 }
 Route::get('blog/{post}', fn () => redirect('/', 302))->where('post', '[a-z0-9-]+');
-Route::get('faqs', [SiteController::class, 'faq'])->name('faq');
-Route::get('contact', [SiteController::class, 'contact'])->name('contact');
-Route::post('contact', [SiteController::class, 'sendContact'])->middleware('throttle:5,10')->name('contact.send');
+Route::get('en/blog/{post}', fn () => redirect('/en', 302))->where('post', '[a-z0-9-]+');
 Route::get('sitemap.xml', [SiteController::class, 'sitemap'])->name('sitemap');
 Route::get('robots.txt', [SiteController::class, 'robots'])->name('robots');
 

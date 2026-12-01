@@ -27,6 +27,16 @@ class BookingRequestController extends Controller
             return response()->json(['reference' => 'VSN-'.random_int(30000, 99999)], 201);
         }
 
+        // The language the customer booked in: their messages and emails follow it.
+        $lang = $request->input('lang') === 'en' ? 'en' : 'el';
+        app()->setLocale($lang);
+
+        $messages = [
+            'licence.accepted' => __('Η ενοικίαση απαιτεί οδηγό με δίπλωμα σε ισχύ.'),
+            'terms.accepted' => __('Για να σταλεί η κράτηση, αποδεχτείτε τους όρους και προϋποθέσεις ενοικίασης.'),
+            'email.email' => __('Ελέγξτε το email σας.'),
+            'phone.regex' => __('Ελέγξτε τον αριθμό του κινητού σας.'),
+        ];
         $v = Validator::make($request->all(), [
             'vehicle' => ['required', 'string', 'max:60'],
             'pickup_location' => ['required', 'string', 'max:40'],
@@ -48,16 +58,11 @@ class BookingRequestController extends Controller
             'licence' => ['accepted'],
             'terms' => ['accepted'],
             'marketing' => ['boolean'],
-        ], [
-            'licence.accepted' => 'Η ενοικίαση απαιτεί οδηγό με δίπλωμα σε ισχύ.',
-            'terms.accepted' => 'Για να σταλεί η κράτηση, αποδεχτείτε τους όρους και προϋποθέσεις ενοικίασης.',
-            'email.email' => 'Ελέγξτε το email σας.',
-            'phone.regex' => 'Ελέγξτε τον αριθμό του κινητού σας.',
-        ]);
+        ], $messages);
         if ($v->fails()) {
             $first = $v->errors()->first();
 
-            return $this->fail(str_contains($first, ' ') && preg_match('/\p{Greek}/u', $first) ? $first : 'Ελέγξτε τα στοιχεία της κράτησης και δοκιμάστε ξανά.', 422, $v->errors()->toArray());
+            return $this->fail(in_array($first, $messages, true) ? $first : __('Ελέγξτε τα στοιχεία της κράτησης και δοκιμάστε ξανά.'), 422, $v->errors()->toArray());
         }
         $data = $v->validated();
 
@@ -65,26 +70,26 @@ class BookingRequestController extends Controller
         $pickup = Location::where('is_active', true)->where('slug', $data['pickup_location'])->first();
         $return = Location::where('is_active', true)->where('slug', $data['return_location'])->first();
         if (! $vehicle || ! $pickup || ! $return) {
-            return $this->fail('Το όχημα ή η τοποθεσία δεν είναι πλέον διαθέσιμα. Ανανεώστε τη σελίδα και δοκιμάστε ξανά.', 422);
+            return $this->fail(__('Το όχημα ή η τοποθεσία δεν είναι πλέον διαθέσιμα. Ανανεώστε τη σελίδα και δοκιμάστε ξανά.'), 422);
         }
         if ($pickup->is_custom && blank($data['pickup_address'] ?? null)) {
-            return $this->fail('Γράψτε την τοποθεσία παραλαβής, π.χ. το ξενοδοχείο ή τη βίλα σας.', 422);
+            return $this->fail(__('Γράψτε την τοποθεσία παραλαβής, π.χ. το ξενοδοχείο ή τη βίλα σας.'), 422);
         }
         if ($return->is_custom && blank($data['return_address'] ?? null)) {
-            return $this->fail('Γράψτε την τοποθεσία επιστροφής.', 422);
+            return $this->fail(__('Γράψτε την τοποθεσία επιστροφής.'), 422);
         }
 
         $tz = config('app.timezone');
         $from = Carbon::createFromFormat('Y-m-d H:i', $data['pickup_at'], $tz);
         $to = Carbon::createFromFormat('Y-m-d H:i', $data['return_at'], $tz);
         if ($from->lt(now($tz)->subMinutes(5))) {
-            return $this->fail('Η παραλαβή πρέπει να είναι μελλοντική ημερομηνία.', 422);
+            return $this->fail(__('Η παραλαβή πρέπει να είναι μελλοντική ημερομηνία.'), 422);
         }
         if ($from->diffInMinutes($to, false) < 240) {
-            return $this->fail('Η επιστροφή πρέπει να είναι τουλάχιστον 4 ώρες μετά την παραλαβή.', 422);
+            return $this->fail(__('Η επιστροφή πρέπει να είναι τουλάχιστον 4 ώρες μετά την παραλαβή.'), 422);
         }
         if ($from->gt(now($tz)->addMonths(18))) {
-            return $this->fail('Δεχόμαστε κρατήσεις έως 18 μήνες νωρίτερα.', 422);
+            return $this->fail(__('Δεχόμαστε κρατήσεις έως 18 μήνες νωρίτερα.'), 422);
         }
 
         // Extras that apply to this vehicle, capped at their maximum quantity.
@@ -97,7 +102,7 @@ class BookingRequestController extends Controller
         $quote = Quote::make($vehicle, $from, $to, $pickup, $return, $extras);
 
         try {
-            $booking = DB::transaction(function () use ($data, $vehicle, $pickup, $return, $from, $to, $quote, $extras, $request) {
+            $booking = DB::transaction(function () use ($data, $vehicle, $pickup, $return, $from, $to, $quote, $extras, $request, $lang) {
                 // Lock the vehicle row so two customers cannot take the last unit at the same moment.
                 Vehicle::whereKey($vehicle->id)->lockForUpdate()->first();
                 if ($vehicle->isBookedBetween($from, $to)) {
@@ -114,7 +119,7 @@ class BookingRequestController extends Controller
                     'phone_prefix' => $data['phone_prefix'],
                     'phone' => trim($data['phone']),
                     'country' => $data['country'] ?? $customer->country,
-                    'locale' => 'el',
+                    'locale' => $lang,
                 ]);
                 // Consent is only ever added here; withdrawing it is done by the office on request.
                 if ($request->boolean('marketing') && ! $customer->marketing_consent) {
@@ -140,11 +145,11 @@ class BookingRequestController extends Controller
                             'travel_ref' => $data['travel_ref'] ?? null,
                             'customer_notes' => $data['notes'] ?? null,
                             // Proof of acceptance: which terms text, when, from where.
-                            'terms_version_id' => \App\Support\Terms::currentVersion()->id,
+                            'terms_version_id' => \App\Support\Terms::currentVersion($lang)->id,
                             'terms_accepted_at' => now(),
                             'terms_accepted_ip' => $request->ip(),
                             'estimated_total' => $quote['total'],
-                            'locale' => 'el',
+                            'locale' => $lang,
                             'source' => 'website',
                         ]);
                     } catch (QueryException $e) {
@@ -168,11 +173,11 @@ class BookingRequestController extends Controller
         } catch (\Throwable $e) {
             report($e);
 
-            return $this->fail('Δεν ήταν δυνατή η καταχώρηση. Δοκιμάστε ξανά σε λίγο ή καλέστε μας.', 500);
+            return $this->fail(__('Δεν ήταν δυνατή η καταχώρηση. Δοκιμάστε ξανά σε λίγο ή καλέστε μας.'), 500);
         }
 
         if (! $booking) {
-            return $this->fail("Το {$vehicle->name} μόλις κλείστηκε για αυτές τις ημερομηνίες. Επιλέξτε άλλο όχημα ή άλλες ημερομηνίες.", 409);
+            return $this->fail(__('Το :vehicle μόλις κλείστηκε για αυτές τις ημερομηνίες. Επιλέξτε άλλο όχημα ή άλλες ημερομηνίες.', ['vehicle' => $vehicle->name]), 409);
         }
 
         BookingMailer::newBooking($booking);

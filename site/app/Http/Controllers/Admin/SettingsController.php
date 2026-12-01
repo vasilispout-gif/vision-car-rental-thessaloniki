@@ -19,6 +19,7 @@ class SettingsController extends Controller
         'notify_email' => 'Email για ειδοποιήσεις νέων κρατήσεων',
         'deposit_percent' => 'Προκαταβολή (% του συνόλου)',
         'address' => 'Διεύθυνση',
+        'address_en' => 'Διεύθυνση στα αγγλικά (για την αγγλική έκδοση)',
         'map_lat' => 'Χάρτης: γεωγραφικό πλάτος καταστήματος (π.χ. 37.4245)',
         'map_lng' => 'Χάρτης: γεωγραφικό μήκος καταστήματος (π.χ. 25.3216)',
         'google_maps_url' => 'Χάρτης: link του καταστήματος στο Google Maps (για τις οδηγίες)',
@@ -36,6 +37,9 @@ class SettingsController extends Controller
     public const TEXTS = [
         'terms_el' => 'Όροι και προϋποθέσεις ενοικίασης',
         'faq_el' => 'Συχνές ερωτήσεις',
+        'terms_en' => 'Όροι ενοικίασης στα αγγλικά (Terms and conditions)',
+        'faq_en' => 'Συχνές ερωτήσεις στα αγγλικά (FAQ)',
+        'privacy_en' => 'Πολιτική απορρήτου στα αγγλικά (Privacy policy)',
         'privacy_el' => 'Πολιτική απορρήτου',
         'deposit_instructions' => 'Οδηγίες πληρωμής προκαταβολής (μπαίνουν στο email αιτήματος)',
     ];

@@ -560,3 +560,8 @@ a.ccard:hover{border-color:var(--yellow)}
 .contact-err{margin-bottom:1rem;padding:.8rem 1rem;border-radius:var(--r-sm);background:var(--bad-bg);color:var(--bad);font-size:.92rem}
 @media (max-width:900px){.contact-grid,.contact-lower{grid-template-columns:1fr}.contact-map iframe{min-height:320px}}
 @media (max-width:520px){.contact-cards{grid-template-columns:1fr}.form-2{grid-template-columns:1fr}}
+/* Language switch (links) */
+.lang a{color:var(--on-night-muted);padding:.2rem .6rem;border-radius:99px;text-decoration:none;display:inline-flex;align-items:center}
+.lang a[aria-current="true"]{background:var(--on-night);color:var(--night)}
+.lang a:hover{color:var(--on-night)}
+@media (pointer:coarse){.lang a{min-height:36px;min-width:42px;justify-content:center}}

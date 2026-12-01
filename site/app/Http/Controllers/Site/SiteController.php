@@ -9,6 +9,7 @@ use App\Models\Location;
 use App\Models\Setting;
 use App\Models\Vehicle;
 use Carbon\Carbon;
+use App\Support\Locale;
 use Illuminate\Http\Request;
 
 class SiteController extends Controller
@@ -26,16 +27,16 @@ class SiteController extends Controller
             'phoneTel' => preg_replace('/[^\d+]/', '', $s['phone']),
             'data' => [
                 'vehicles' => $vehicles,
-                'categories' => Category::with('parent')->orderBy('sort_order')->get()->map(fn ($c) => ['id' => $c->slug, 'name' => $c->name_el, 'parent' => $c->parent?->slug, 'url' => $c->url()])->values(),
+                'categories' => Category::with('parent')->orderBy('sort_order')->get()->map(fn ($c) => ['id' => $c->slug, 'name' => Locale::field($c, 'name'), 'parent' => $c->parent?->slug, 'url' => $c->url()])->values(),
                 'locations' => Location::where('is_active', true)->orderBy('sort_order')->get()->map(fn ($l) => [
-                    'id' => $l->slug, 'name' => $l->name_el, 'short' => $l->short_el ?: $l->name_el, 'note' => (string) $l->note_el,
+                    'id' => $l->slug, 'name' => Locale::field($l, 'name'), 'short' => Locale::field($l, 'short') ?: Locale::field($l, 'name'), 'note' => (string) Locale::field($l, 'note'),
                     'icon' => self::LOCATION_ICONS[$l->slug] ?? 'pin', 'fee' => (float) $l->fee,
                 ])->values(),
                 'extras' => Extra::where('is_active', true)->orderBy('sort_order')->get()->map(fn ($x) => [
                     'id' => $x->slug,
                     'types' => $x->vehicle_types ?? [],
-                    'name' => $x->name_el,
-                    'desc' => (string) $x->description_el,
+                    'name' => Locale::field($x, 'name'),
+                    'desc' => (string) Locale::field($x, 'description'),
                     'free' => $x->pricing === 'free',
                     'onReq' => $x->pricing === 'on_request',
                     'flat' => $x->pricing === 'flat' ? (float) $x->price : null,
@@ -47,8 +48,9 @@ class SiteController extends Controller
                 'video' => asset('video').'/',
                 'bookingUrl' => route('booking.store'),
                 'availabilityUrl' => route('availability'),
-                'termsUrl' => route('terms'),
-                'privacyUrl' => route('privacy'),
+                'termsUrl' => lroute('terms'),
+                'privacyUrl' => lroute('privacy'),
+                'lang' => Locale::current(),
                 'csrf' => csrf_token(),
                 'phone' => $s['phone'],
                 'phoneTel' => preg_replace('/[^\d+]/', '', $s['phone']),
@@ -94,12 +96,12 @@ class SiteController extends Controller
                     'type' => $v->type,
                     'name' => $v->name,
                     'cats' => $v->categories->pluck('slug')->values(),
-                    'catName' => $v->label_el ?: Vehicle::TYPES[$v->type],
+                    'catName' => Locale::field($v, 'label') ?: __(Vehicle::TYPES[$v->type]),
                     'seats' => $v->seats,
                     'doors' => $v->doors,
                     'bags' => $v->bags,
                     'trans' => $v->transmission,
-                    'desc' => (string) $v->description_el,
+                    'desc' => (string) Locale::field($v, 'description'),
                     'imgs' => $v->photos->map(fn ($p) => asset($p->path))->values(),
                     'th' => $v->photos->map(fn ($p) => asset(\App\Support\ImageOptimizer::small($p->path)))->values(),
                     'pos' => $v->photo_position ?: '50% 60%',
@@ -140,7 +142,7 @@ class SiteController extends Controller
     {
         // Bots fill the hidden "website" field; pretend success, send nothing.
         if (filled($request->input('website'))) {
-            return redirect()->route('contact')->with('status', 'Ευχαριστούμε! Λάβαμε το μήνυμά σας.');
+            return redirect()->to(lroute('contact'))->with('status', __('Ευχαριστούμε! Λάβαμε το μήνυμά σας.'));
         }
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
@@ -148,12 +150,12 @@ class SiteController extends Controller
             'email' => ['nullable', 'email', 'max:190'],
             'message' => ['required', 'string', 'min:5', 'max:3000'],
         ], [
-            'name.required' => 'Συμπληρώστε το όνομά σας.',
-            'phone.required' => 'Συμπληρώστε το κινητό σας για να σας απαντήσουμε.',
-            'phone.regex' => 'Ελέγξτε τον αριθμό του κινητού σας.',
-            'email.email' => 'Ελέγξτε το email σας.',
-            'message.required' => 'Γράψτε το μήνυμά σας.',
-            'message.min' => 'Γράψτε το μήνυμά σας.',
+            'name.required' => __('Συμπληρώστε το όνομά σας.'),
+            'phone.required' => __('Συμπληρώστε το κινητό σας για να σας απαντήσουμε.'),
+            'phone.regex' => __('Ελέγξτε τον αριθμό του κινητού σας.'),
+            'email.email' => __('Ελέγξτε το email σας.'),
+            'message.required' => __('Γράψτε το μήνυμά σας.'),
+            'message.min' => __('Γράψτε το μήνυμά σας.'),
         ]);
         $to = Setting::get('notify_email') ?: Setting::get('email');
         try {
@@ -161,10 +163,10 @@ class SiteController extends Controller
         } catch (\Throwable $e) {
             report($e);
 
-            return back()->withInput()->withErrors(['message' => 'Το μήνυμα δεν στάλθηκε. Καλέστε μας στο '.Setting::get('phone').' ή στείλτε μας στο WhatsApp.']);
+            return back()->withInput()->withErrors(['message' => __('Το μήνυμα δεν στάλθηκε. Καλέστε μας στο :phone ή στείλτε μας στο WhatsApp.', ['phone' => Setting::get('phone')])]);
         }
 
-        return redirect()->route('contact')->with('status', 'Ευχαριστούμε! Λάβαμε το μήνυμά σας και θα σας απαντήσουμε σύντομα.');
+        return redirect()->to(lroute('contact'))->with('status', __('Ευχαριστούμε! Λάβαμε το μήνυμά σας και θα σας απαντήσουμε σύντομα.'));
     }
 
     /** Frequently asked questions (same address as the old site: /faqs). */
@@ -175,12 +177,13 @@ class SiteController extends Controller
 
     public function page(string $page)
     {
-        $titles = ['terms' => 'Όροι και προϋποθέσεις ενοικίασης', 'privacy' => 'Πολιτική απορρήτου'];
+        $titles = ['terms' => __('Όροι και προϋποθέσεις ενοικίασης'), 'privacy' => __('Πολιτική απορρήτου')];
+        $key = $page.'_'.Locale::current();
         $view = [
             's' => $this->settings(),
             'title' => $titles[$page],
-            'body' => Setting::get($page.'_el'),
-            'updated' => Setting::where('key', $page.'_el')->value('updated_at'),
+            'body' => Setting::get($key),
+            'updated' => Setting::where('key', $key)->value('updated_at'),
         ];
         if ($page === 'terms') {
             $text = \App\Support\Terms::current();
@@ -194,20 +197,32 @@ class SiteController extends Controller
     /** Pages for search engines. Legal pages are listed only once they have text. */
     public function sitemap()
     {
-        $pages = [['loc' => route('home'), 'lastmod' => Vehicle::max('updated_at'), 'priority' => '1.0']];
-        $pages[] = ['loc' => route('contact'), 'lastmod' => Setting::where('key', 'phone')->value('updated_at'), 'priority' => '0.6'];
-        $pages[] = ['loc' => route('faq'), 'lastmod' => Setting::where('key', 'faq_el')->value('updated_at'), 'priority' => '0.6'];
+        // Every page is listed in both languages, each with hreflang links to the other.
+        $vehicles = Vehicle::max('updated_at');
+        $pages = [
+            ['home', [], $vehicles, '1.0'],
+            ['contact', [], Setting::where('key', 'phone')->value('updated_at'), '0.6'],
+            ['faq', [], Setting::where('key', 'faq_el')->value('updated_at'), '0.6'],
+        ];
         foreach (Category::orderBy('sort_order')->get() as $c) {
-            $pages[] = ['loc' => $c->url(), 'lastmod' => max($c->updated_at, Vehicle::max('updated_at')), 'priority' => $c->parent_id ? '0.7' : '0.8'];
+            $pages[] = ['category', ['slug' => $c->slug], max($c->updated_at, $vehicles), $c->parent_id ? '0.7' : '0.8'];
         }
-        foreach (['terms' => 'terms_el', 'privacy' => 'privacy_el'] as $route => $key) {
+        foreach (['terms' => 'terms_el', 'privacy' => 'privacy_el'] as $name => $key) {
             if (Setting::get($key)) {
-                $pages[] = ['loc' => route($route), 'lastmod' => Setting::where('key', $key)->value('updated_at'), 'priority' => '0.3'];
+                $pages[] = [$name, [], Setting::where('key', $key)->value('updated_at'), '0.3'];
             }
         }
-        $xml = '<?xml version="1.0" encoding="UTF-8"?>'."\n".'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'."\n";
-        foreach ($pages as $p) {
-            $xml .= '  <url><loc>'.e($p['loc']).'</loc>'.($p['lastmod'] ? '<lastmod>'.Carbon::parse($p['lastmod'])->toDateString().'</lastmod>' : '').'<priority>'.$p['priority'].'</priority></url>'."\n";
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>'."\n".'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'."\n";
+        foreach ($pages as [$name, $params, $lastmod, $priority]) {
+            $urls = ['el' => route($name, $params), 'en' => route('en.'.$name, $params)];
+            $links = '';
+            foreach ($urls as $hl => $href) {
+                $links .= '<xhtml:link rel="alternate" hreflang="'.$hl.'" href="'.e($href).'"/>';
+            }
+            $links .= '<xhtml:link rel="alternate" hreflang="x-default" href="'.e($urls['el']).'"/>';
+            foreach ($urls as $loc) {
+                $xml .= '  <url><loc>'.e($loc).'</loc>'.($lastmod ? '<lastmod>'.Carbon::parse($lastmod)->toDateString().'</lastmod>' : '').'<priority>'.$priority.'</priority>'.$links.'</url>'."\n";
+            }
         }
 
         return response($xml.'</urlset>'."\n", 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
@@ -225,7 +240,7 @@ class SiteController extends Controller
     /** @return array<string, string> */
     private function settings(): array
     {
-        return array_merge([
+        $s = array_merge([
             'business_name' => 'Vision Car Rentals · ATVs · Transfers',
             'phone' => '+30 698 089 8150',      // Mykonos (main)
             'phone2' => '+30 698 297 2504',
@@ -235,5 +250,16 @@ class SiteController extends Controller
             'instagram' => 'https://www.instagram.com/vision_car_rental/',
             'facebook' => 'https://web.facebook.com/visionrentacars/',
         ], array_filter(Setting::pluck('value', 'key')->all(), fn ($v) => $v !== null && $v !== ''));
+
+        // English site: use the English version of a setting where there is one (address_en …).
+        if (\App\Support\Locale::isEn()) {
+            foreach ($s as $key => $value) {
+                if (! str_ends_with($key, '_en') && filled($s[$key.'_en'] ?? null)) {
+                    $s[$key] = $s[$key.'_en'];
+                }
+            }
+        }
+
+        return $s;
     }
 }

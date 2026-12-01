@@ -1,6 +1,6 @@
 @extends('site.layout')
-@section('title', 'Συχνές ερωτήσεις για ενοικίαση αυτοκινήτου στη Μύκονο | Vision')
-@section('description', 'Όλα όσα ρωτούν οι πελάτες μας για ενοικίαση αυτοκινήτου, ATV και scooter στη Μύκονο: κράτηση, ακύρωση, δίπλωμα, ηλικία, έγγραφα, ασφάλεια, καύσιμα, παράδοση στο αεροδρόμιο.')
+@section('title', __('Συχνές ερωτήσεις για ενοικίαση αυτοκινήτου στη Μύκονο | Vision'))
+@section('description', __('Όλα όσα ρωτούν οι πελάτες μας για ενοικίαση αυτοκινήτου, ATV και scooter στη Μύκονο: κράτηση, ακύρωση, δίπλωμα, ηλικία, έγγραφα, ασφάλεια, καύσιμα, παράδοση στο αεροδρόμιο.'))
 @php
   $count = array_sum(array_map(fn ($g) => count($g['items']), $groups));
   $schema = ['@context' => 'https://schema.org', '@graph' => [
@@ -8,8 +8,8 @@
       '@type' => 'Question', 'name' => $i['q'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => \App\Support\Faq::plain($i['a'])],
     ], $g['items']), $groups))],
     ['@type' => 'BreadcrumbList', 'itemListElement' => [
-      ['@type' => 'ListItem', 'position' => 1, 'name' => 'Αρχική', 'item' => route('home')],
-      ['@type' => 'ListItem', 'position' => 2, 'name' => 'Συχνές ερωτήσεις', 'item' => route('faq')],
+      ['@type' => 'ListItem', 'position' => 1, 'name' => __('Αρχική'), 'item' => lroute('home')],
+      ['@type' => 'ListItem', 'position' => 2, 'name' => __('Συχνές ερωτήσεις'), 'item' => lroute('faq')],
     ]],
   ]];
 @endphp
@@ -22,17 +22,17 @@
   <main>
     <section class="section cat-hero faq-page">
       <div class="wrap">
-        <nav class="crumbs" aria-label="Διαδρομή"><ol><li><a href="{{ route('home') }}">Αρχική</a></li><li><span aria-current="page">Συχνές ερωτήσεις</span></li></ol></nav>
-        <p class="eyebrow">Vision Mykonos · {{ $count }} απαντήσεις</p>
-        <h1 class="disp section-title">Συχνές ερωτήσεις για ενοικίαση αυτοκινήτου στη Μύκονο</h1>
-        <p class="intro-lead">Κράτηση, ακύρωση, δίπλωμα, ασφάλεια, παράδοση στο αεροδρόμιο και οδήγηση στο νησί. Αν δεν βρείτε αυτό που ψάχνετε, γράψτε μας στο WhatsApp. Απαντάμε όλο το 24ωρο.</p>
+        <nav class="crumbs" aria-label="{{ __('Διαδρομή') }}"><ol><li><a href="{{ lroute('home') }}">{{ __('Αρχική') }}</a></li><li><span aria-current="page">{{ __('Συχνές ερωτήσεις') }}</span></li></ol></nav>
+        <p class="eyebrow">Vision Mykonos · {{ __(':n απαντήσεις', ['n' => $count]) }}</p>
+        <h1 class="disp section-title">{{ __('Συχνές ερωτήσεις για ενοικίαση αυτοκινήτου στη Μύκονο') }}</h1>
+        <p class="intro-lead">{{ __('Κράτηση, ακύρωση, δίπλωμα, ασφάλεια, παράδοση στο αεροδρόμιο και οδήγηση στο νησί. Αν δεν βρείτε αυτό που ψάχνετε, γράψτε μας στο WhatsApp. Απαντάμε όλο το 24ωρο.') }}</p>
 
         <div class="faq-tools">
-          <label class="faq-search"><span class="sr-only">Αναζήτηση ερώτησης</span>
-            <input class="control" type="search" id="faq-q" placeholder="Αναζήτηση, π.χ. ακύρωση, δίπλωμα, λογαριασμός" autocomplete="off"></label>
-          <nav class="chips" aria-label="Ενότητες">@foreach($groups as $g)<a class="chip" href="#{{ $g['id'] }}">{{ $g['title'] }}</a>@endforeach</nav>
+          <label class="faq-search"><span class="sr-only">{{ __('Αναζήτηση ερώτησης') }}</span>
+            <input class="control" type="search" id="faq-q" placeholder="{{ __('Αναζήτηση, π.χ. ακύρωση, δίπλωμα, λογαριασμός') }}" autocomplete="off"></label>
+          <nav class="chips" aria-label="{{ __('Ενότητες') }}">@foreach($groups as $g)<a class="chip" href="#{{ $g['id'] }}">{{ $g['title'] }}</a>@endforeach</nav>
         </div>
-        <p class="muted" id="faq-none" hidden>Δεν βρέθηκε ερώτηση. Δοκιμάστε άλλη λέξη ή <a href="https://api.whatsapp.com/send?phone={{ $s['whatsapp'] }}" target="_blank" rel="noopener">ρωτήστε μας στο WhatsApp</a>.</p>
+        <p class="muted" id="faq-none" hidden>{{ __('Δεν βρέθηκε ερώτηση. Δοκιμάστε άλλη λέξη ή') }} <a href="https://api.whatsapp.com/send?phone={{ $s['whatsapp'] }}" target="_blank" rel="noopener">{{ __('ρωτήστε μας στο WhatsApp') }}</a>.</p>
 
         @foreach($groups as $g)
           <section class="faq-group" id="{{ $g['id'] }}">
@@ -46,9 +46,9 @@
         @endforeach
 
         <div class="faq-cta">
-          <div><h2>Δεν βρήκατε την απάντηση;</h2><p class="muted">Είμαστε διαθέσιμοι 24 ώρες το 24ωρο.</p></div>
+          <div><h2>{{ __('Δεν βρήκατε την απάντηση;') }}</h2><p class="muted">{{ __('Είμαστε διαθέσιμοι 24 ώρες το 24ωρο.') }}</p></div>
           <div class="actions">
-            <a class="btn btn-primary" href="https://api.whatsapp.com/send?phone={{ $s['whatsapp'] }}" target="_blank" rel="noopener">Μήνυμα στο WhatsApp</a>
+            <a class="btn btn-primary" href="https://api.whatsapp.com/send?phone={{ $s['whatsapp'] }}" target="_blank" rel="noopener">{{ __('Μήνυμα στο WhatsApp') }}</a>
             <a class="btn btn-ghost" href="tel:{{ preg_replace('/[^\d+]/', '', $s['phone']) }}">{{ $s['phone'] }}</a>
           </div>
         </div>

@@ -1,11 +1,13 @@
 @php
-  $pageTitle = html_entity_decode(trim($__env->yieldContent('title', 'Ενοικίαση Αυτοκινήτων Μύκονος | Vision Car Rentals')), ENT_QUOTES, 'UTF-8');  // @section() escapes; avoid &amp;amp;
-  $pageDesc = html_entity_decode(trim($__env->yieldContent('description', 'Ενοικίαση αυτοκινήτων, ATV, buggy και scooter στη Μύκονο. Παράδοση στο αεροδρόμιο, στο λιμάνι και στο ξενοδοχείο σας, 24/7. Κράτηση online χωρίς κάρτα.')), ENT_QUOTES, 'UTF-8');
+  $pageTitle = html_entity_decode(trim($__env->yieldContent('title', __('Ενοικίαση Αυτοκινήτων Μύκονος | Vision Car Rentals'))), ENT_QUOTES, 'UTF-8');  // @section() escapes; avoid &amp;amp;
+  $pageDesc = html_entity_decode(trim($__env->yieldContent('description', __('Ενοικίαση αυτοκινήτων, ATV, buggy και scooter στη Μύκονο. Παράδοση στο αεροδρόμιο, στο λιμάνι και στο ξενοδοχείο σας, 24/7. Κράτηση online χωρίς κάρτα.'))), ENT_QUOTES, 'UTF-8');
   $gtm = preg_match('/^GTM-[A-Z0-9]{4,12}$/', (string) ($s['gtm_id'] ?? '')) ? $s['gtm_id'] : null;
   $loadGtm = $gtm && app()->environment('production');
+  $alternates = \App\Support\Locale::alternates();
+  $en = \App\Support\Locale::isEn();
 @endphp
 <!doctype html>
-<html lang="el">
+<html lang="{{ $en ? 'en' : 'el' }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -20,17 +22,22 @@ try{if(localStorage.getItem('vision-consent')==='all')gtag('consent','update',{a
 <meta name="description" content="{{ $pageDesc }}">
 <meta name="robots" content="@yield('robots', 'index,follow,max-image-preview:large')">
 <link rel="canonical" href="@yield('canonical', url()->current())">
+@foreach($alternates as $hl => $href)<link rel="alternate" hreflang="{{ $hl }}" href="{{ $href }}">
+@endforeach
+@if($alternates)<link rel="alternate" hreflang="x-default" href="{{ $alternates['el'] }}">
+@endif
 <meta name="theme-color" content="#050506">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vision Car Rentals Mykonos">
-<meta property="og:locale" content="el_GR">
+<meta property="og:locale" content="{{ $en ? 'en_GB' : 'el_GR' }}">
+@if($alternates)<meta property="og:locale:alternate" content="{{ $en ? 'el_GR' : 'en_GB' }}">@endif
 <meta property="og:url" content="@yield('canonical', url()->current())">
 <meta property="og:title" content="{{ $pageTitle }}">
 <meta property="og:description" content="{{ $pageDesc }}">
 <meta property="og:image" content="{{ asset('images/site/og.jpg') }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ενοικίαση αυτοκινήτων Vision στη Μύκονο, ηλιοβασίλεμα">
+<meta property="og:image:alt" content="{{ __('Ενοικίαση αυτοκινήτων Vision στη Μύκονο, ηλιοβασίλεμα') }}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="64x64" href="{{ asset('images/favicon-64.png') }}">
 <link rel="icon" type="image/png" sizes="192x192" href="{{ asset('images/favicon-192.png') }}">
@@ -48,11 +55,11 @@ try{if(localStorage.getItem('vision-consent')==='all')gtag('consent','update',{a
 @yield('body')
 
 <div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Cookies" hidden>
-  <p><b>Cookies.</b> Χρησιμοποιούμε cookies για να μετράμε την επισκεψιμότητα και την απόδοση των διαφημίσεών μας. Τα απαραίτητα για τη λειτουργία του site είναι πάντα ενεργά.
-    <a href="{{ route('privacy') }}">Πολιτική απορρήτου</a></p>
+  <p><b>Cookies.</b> {{ __('Χρησιμοποιούμε cookies για να μετράμε την επισκεψιμότητα και την απόδοση των διαφημίσεών μας. Τα απαραίτητα για τη λειτουργία του site είναι πάντα ενεργά.') }}
+    <a href="{{ lroute('privacy') }}">{{ __('Πολιτική απορρήτου') }}</a></p>
   <div class="consent-btns">
-    <button type="button" class="btn btn-ghost btn-sm" data-consent="necessary">Μόνο τα απαραίτητα</button>
-    <button type="button" class="btn btn-primary btn-sm" data-consent="all">Αποδοχή όλων</button>
+    <button type="button" class="btn btn-ghost btn-sm" data-consent="necessary">{{ __('Μόνο τα απαραίτητα') }}</button>
+    <button type="button" class="btn btn-primary btn-sm" data-consent="all">{{ __('Αποδοχή όλων') }}</button>
   </div>
 </div>
 <script>(function(){var b=document.getElementById('consent'),k='vision-consent',v=null;try{v=localStorage.getItem(k)}catch(e){}

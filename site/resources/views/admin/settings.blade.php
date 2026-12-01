@@ -25,7 +25,7 @@
   </div></div>
   <div class="card-body form-grid">
     @foreach(\App\Http\Controllers\Admin\SettingsController::TEXTS as $key => $label)
-      <div class="field full"><label class="lbl" for="t-{{ $key }}">{{ $label }}</label><textarea class="control" id="t-{{ $key }}" name="{{ $key }}" rows="{{ in_array($key, ['terms_el', 'faq_el']) ? 28 : 10 }}" style="font-family:ui-monospace,monospace;font-size:.86rem">{{ old($key, $values[$key] ?? '') }}</textarea></div>
+      <div class="field full"><label class="lbl" for="t-{{ $key }}">{{ $label }}</label><textarea class="control" id="t-{{ $key }}" name="{{ $key }}" rows="{{ in_array($key, ['terms_el', 'faq_el', 'terms_en', 'faq_en']) ? 28 : 10 }}" style="font-family:ui-monospace,monospace;font-size:.86rem">{{ old($key, $values[$key] ?? '') }}</textarea></div>
     @endforeach
     <div class="full"><button class="btn btn-primary" type="submit">Αποθήκευση κειμένων</button></div>
   </div>

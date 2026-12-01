@@ -15,32 +15,37 @@ use Illuminate\Support\Str;
  */
 class Terms
 {
-    public static function template(): string
+    public static function template(?string $locale = null): string
     {
-        return (string) (Setting::get('terms_el') ?: file_get_contents(resource_path('legal/terms_el.md')));
+        $locale ??= Locale::current();
+        $file = resource_path("legal/terms_{$locale}.md");
+
+        return (string) (Setting::get("terms_{$locale}") ?: (is_file($file) ? file_get_contents($file) : self::template('el')));
     }
 
     /** The text with the placeholders filled in, as the customer reads it today. */
-    public static function current(): string
+    public static function current(?string $locale = null): string
     {
-        return self::fill(self::template());
+        return self::fill(self::template($locale), $locale);
     }
 
     /** Fill [ΑΠΑΛΛΑΓΗ], [ΕΓΓΥΗΣΗ], [ΤΗΛΕΦΩΝΟ] … from the settings (also used by the FAQ). */
-    public static function fill(string $text): string
+    public static function fill(string $text, ?string $locale = null): string
     {
+        $en = ($locale ?? Locale::current()) === 'en';
         $s = Setting::pluck('value', 'key');
         $company = collect([
-            $s['company_legal_name'] ?? null ? 'Επωνυμία: '.$s['company_legal_name'] : 'Vision Car Rentals',
-            ! empty($s['company_vat']) ? 'ΑΦΜ: '.$s['company_vat'] : null,
-            ! empty($s['company_gemi']) ? 'Αρ. ΓΕΜΗ: '.$s['company_gemi'] : null,
-            ! empty($s['company_mhte']) ? 'Αρ. ΜΗΤΕ / Ειδικού Σήματος ΕΟΤ: '.$s['company_mhte'] : null,
+            ! empty($s['company_legal_name']) ? ($en ? 'Company: ' : 'Επωνυμία: ').$s['company_legal_name'] : 'Vision Car Rentals',
+            ! empty($s['company_vat']) ? ($en ? 'VAT no.: ' : 'ΑΦΜ: ').$s['company_vat'] : null,
+            ! empty($s['company_gemi']) ? ($en ? 'GEMI no.: ' : 'Αρ. ΓΕΜΗ: ').$s['company_gemi'] : null,
+            ! empty($s['company_mhte']) ? ($en ? 'GNTO licence (MHTE): ' : 'Αρ. ΜΗΤΕ / Ειδικού Σήματος ΕΟΤ: ').$s['company_mhte'] : null,
         ])->filter()->implode(' · ');
-        $onContract = 'όπως αναγράφεται στο μισθωτήριο για κάθε όχημα';
+        $onContract = $en ? 'as stated in the rental agreement for each vehicle' : 'όπως αναγράφεται στο μισθωτήριο για κάθε όχημα';
+        $address = $en ? (($s['address_en'] ?? null) ?: 'Ornos, 84600 Mykonos, Greece') : ($s['address'] ?? 'Ορνός, 84600 Μύκονος');
 
         return strtr($text, [
             '[ΣΤΟΙΧΕΙΑ_ΕΤΑΙΡΕΙΑΣ]' => $company,
-            '[ΔΙΕΥΘΥΝΣΗ]' => $s['address'] ?? 'Ορνός, 84600 Μύκονος',
+            '[ΔΙΕΥΘΥΝΣΗ]' => $address,
             '[ΤΗΛΕΦΩΝΟ]' => $s['phone'] ?? '',
             '[EMAIL]' => $s['email'] ?? '',
             '[ΠΡΟΚΑΤΑΒΟΛΗ]' => ($s['deposit_percent'] ?? '30').'%',
@@ -50,9 +55,9 @@ class Terms
     }
 
     /** The version a new booking accepts (stored once per distinct text). */
-    public static function currentVersion(): TermsVersion
+    public static function currentVersion(?string $locale = null): TermsVersion
     {
-        $body = self::current();
+        $body = self::current($locale);
 
         return TermsVersion::firstOrCreate(['hash' => hash('sha256', $body)], ['body' => $body]);
     }

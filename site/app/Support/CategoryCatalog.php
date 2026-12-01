@@ -72,6 +72,57 @@ class CategoryCatalog
         ];
     }
 
+    /** English texts: slug => [h1, meta title, meta description, intro]. */
+    public static function english(): array
+    {
+        return [
+            'cars' => ['Car rental in Mykonos',
+                'Car Rental Mykonos | Small, SUV, Convertible, 4x4 | Vision',
+                'Rent a car in Mykonos: small, medium and family cars, SUVs, convertibles, 4x4 and VIP vans. Delivery to the airport, the port and your hotel.',
+                "The Vision fleet in Mykonos covers every need: small cars for the narrow streets of Mykonos Town, medium and family cars for comfortable drives, crossovers and SUVs for groups, convertibles and luxury cars for sunsets, 4x4s for the dirt roads to the most secluded beaches and VIP vans for large groups.\n\nWe deliver your car to Mykonos airport, the new port, your hotel or villa, and collect it wherever suits you. You book online with no credit card, and our store in Ornos is open 24 hours a day."],
+            'small' => ['Small car rental in Mykonos',
+                'Small Car Rental Mykonos | Fiat Panda, Kia Picanto, Aygo | Vision',
+                'Small cars for rent in Mykonos: Fiat Panda, Kia Picanto, Toyota Aygo and Fiat 500. Easy parking in Mykonos Town, delivered where you are.',
+                "Roads in Mykonos are narrow and parking in town and at the popular beaches is hard. A small car is the most practical choice for couples and small groups: it fits everywhere, uses little fuel and takes you easily from Ornos and Platis Gialos up to Ano Mera.\n\nChoose from the Fiat Panda, Kia Picanto, Toyota Aygo and Fiat 500, with manual or automatic gearbox. We bring the car to the airport, the port or your hotel."],
+            'medium' => ['Medium car rental in Mykonos',
+                'Medium Car Rental Mykonos | Citroën C3, Opel Corsa, Clio | Vision',
+                'Medium cars for rent in Mykonos: Citroën C3, Opel Corsa and Renault Clio, with 5 seats and manual or automatic gearbox.',
+                "Medium cars combine compact size for the narrow roads of Mykonos with more room for passengers and luggage. With 5 seats and 5 doors they are ideal for four people who want to explore the whole island in comfort.\n\nOur fleet includes the Citroën C3, the Opel Corsa with automatic gearbox and the Renault Clio. Delivery to the airport, the port or your hotel, and online booking with no credit card."],
+            'large' => ['Family car rental in Mykonos',
+                'Family Car Rental Mykonos | Fiat Tipo, Peugeot 308 | Vision',
+                'Large family cars for rent in Mykonos: Fiat Tipo and Peugeot 308 with a big boot. Child seats on request.',
+                "For families and groups with luggage, a bigger car makes the holiday easier. The Fiat Tipo and the automatic Peugeot 308 have 5 seats and boot space for three suitcases.\n\nYou can add a child seat or booster and an additional driver to your booking. Pick up the car right at the airport or the port, without needing a taxi."],
+            'crossover-suv' => ['SUV rental in Mykonos',
+                'SUV Rental Mykonos | Kia Stonic, Peugeot 2008 | Vision',
+                'Crossover and SUV rental in Mykonos: Kia Stonic and Peugeot 2008. High driving position and room for groups, delivered where you are.',
+                "Crossovers and SUVs give you a high driving position, good visibility on the island's bends and more room for your group and luggage. They are the balanced choice if you want comfort without the size of a large 4x4.\n\nChoose the Kia Stonic or the automatic Peugeot 2008. For rougher roads, see our 4x4s too: the Jeep Wrangler and the Range Rover Sport."],
+            'luxury-convertible' => ['Convertible and luxury car rental in Mykonos',
+                'Convertible & Luxury Car Rental Mykonos | Mini, Fiat 500, Range Rover | Vision',
+                'Rent a convertible or luxury car in Mykonos: Mini Cooper Cabrio, Fiat 500 Cabrio and Range Rover Sport, for sunsets and nights out.',
+                "Mykonos is best enjoyed with the roof down. The Mini Cooper Cabrio and the Fiat 500 Cabrio take you from Mykonos Town to Armenistis lighthouse for the sunset, with views of the Aegean at every bend.\n\nFor nights out, events and transfers in style, the black Range Rover Sport is the most impressive car in our fleet. Delivered to your hotel or villa, at any time that suits you."],
+            '4x4' => ['4x4 and jeep rental in Mykonos',
+                '4x4 & Jeep Rental Mykonos | Jeep Wrangler, Range Rover | Vision',
+                '4x4 rental in Mykonos: open-top Jeep Wrangler Unlimited and Range Rover Sport. For dirt roads and secluded beaches.',
+                "Many of the most beautiful beaches in Mykonos, especially in the north and east of the island, are reached by dirt road. A 4x4 gives you the freedom to explore them safely and comfortably.\n\nThe Jeep Wrangler Unlimited with removable roof is our guests' favourite car, while the Range Rover Sport combines 4x4 ability with luxury. Both are automatic and seat five."],
+            'vip-van' => ['VIP van rental in Mykonos',
+                'VIP Van Mykonos | Mercedes V-Class, Vito | With or without driver | Vision',
+                'Mercedes V-Class and Vito for rent in Mykonos, with or without a driver. For large groups, families and VIP transfers from the airport and port.',
+                "For groups of up to nine, families with lots of luggage or VIP transfers, the Mercedes V-Class and Vito offer comfort, space and style. You can rent and drive them yourself, or book them with a professional driver.\n\nWe arrange transfers from Mykonos airport and ports to the whole island, as well as rides for nights out, weddings and events. Choose \"Chauffeur\" in the extras of your booking."],
+            'atv' => ['ATV (quad) rental in Mykonos',
+                'ATV Rental Mykonos | CFMOTO quad with helmets | Vision',
+                'ATV (quad bike) rental in Mykonos: CFMOTO CForce 450 for two, with helmets and a top box. Delivered to your hotel.',
+                "An ATV (quad) is the most fun way to discover Mykonos. It handles narrow roads, parks easily at the beaches and takes you where the road turns to dirt.\n\nThe CFMOTO CForce 450 seats two and has a top box for your beach things. Helmets are included, for the passenger too. To rent an ATV you need a valid car driving licence."],
+            'buggies' => ['Buggy rental in Mykonos',
+                'Buggy Rental Mykonos | Polaris RZR | Vision',
+                'Buggy rental in Mykonos: Polaris RZR with a roll cage, for two people. For the roughest roads and hidden beaches.',
+                "A buggy combines the freedom of an ATV with the safety and comfort of a car: you sit side by side, with seat belts and a roll cage, and its suspension soaks up the roughest roads on the island.\n\nThe Polaris RZR seats two and comes with helmets. Ideal for reaching the hidden beaches of Mykonos. To rent a buggy you need a valid car driving licence."],
+            'scooters' => ['Scooter rental in Mykonos',
+                'Scooter Rental Mykonos | 125cc with helmets | Vision',
+                'Rent a 125cc scooter in Mykonos with helmets. Easy parking in Mykonos Town and quick trips between the beaches.',
+                "With a scooter you get around fast and park anywhere, even at the busiest times in town and at the beaches of the south coast. It is the most affordable and flexible choice for one or two people.\n\nThe 125cc scooter comes with helmets for rider and passenger. To rent a scooter you need a valid motorcycle licence."],
+        ];
+    }
+
     /** Vehicle slugs whose card label changes with the new categories. */
     public const LABELS = ['c3' => ['Μεσαίο', 'Medium'], 'corsa' => ['Μεσαίο', 'Medium'], 'clio' => ['Μεσαίο', 'Medium']];
 

@@ -3,7 +3,7 @@
 #   GitHub → Settings → Secrets and variables → Actions
 #     Secrets:   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
 #     Variables: FTP_DIR (folder on the server, e.g. /vision/), DEPLOY_ENABLED = true
-# On the server the cron job (php artisan schedule:run) finishes the update (vision:deploy).
+# On the server the cron job (cron.php) unpacks vendor.zip and finishes the update (vision:deploy).
 name: Test and deploy
 
 on:
@@ -49,6 +49,11 @@ jobs:
           coverage: none
       - name: Production packages only
         run: composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist --no-progress
+      - name: Libraries as one file (vendor.zip; unpacked on the server by cron.php)
+        run: |
+          find vendor -exec touch -h -d '2020-01-01 00:00:00' {} +
+          find vendor -print | LC_ALL=C sort | zip -q -X -@ vendor.zip
+          ls -lh vendor.zip
       - name: Version file and empty folders Laravel needs
         run: |
           echo "${GITHUB_SHA::7} $(date -u +%Y-%m-%dT%H:%MZ)" > DEPLOY_VERSION
@@ -70,6 +75,10 @@ jobs:
             **/.git*
             **/.git*/**
             **/node_modules/**
+            vendor/**
+            vendor.unpack/**
+            vendor.old/**
+            storage/cron.lock
             .env
             .env.*
             tests/**

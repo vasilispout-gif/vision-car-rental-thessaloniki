@@ -80,7 +80,7 @@ site μένει online όσο στήνουμε το νέο. Ανεβάζουμε
    - Common Settings: **Once Per Five Minutes** (`*/5 * * * *`)
    - Command (αλλάξτε το `ΛΟΓΑΡΙΑΣΜΟΣ` με το όνομα χρήστη του cPanel):
      ```
-     /opt/cpanel/ea-php83/root/usr/bin/php /home/ΛΟΓΑΡΙΑΣΜΟΣ/vision/artisan schedule:run >/dev/null 2>&1
+     /opt/cpanel/ea-php83/root/usr/bin/php /home/ΛΟΓΑΡΙΑΣΜΟΣ/vision/cron.php >/dev/null 2>&1
      ```
    (Είναι η PHP 8.3 του cPanel. Το σκέτο `php` μπορεί να είναι παλιότερη έκδοση.)
    Αυτό ολοκληρώνει κάθε ενημέρωση και στέλνει τις υπενθυμίσεις ΚΤΕΟ/ασφάλειας.

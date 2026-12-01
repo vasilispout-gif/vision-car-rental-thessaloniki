@@ -22,3 +22,7 @@ yarn-error.log
 /.vscode
 /.zed
 /DEPLOY_VERSION
+/vendor.zip
+/vendor.unpack
+/vendor.old
+/storage/cron.lock

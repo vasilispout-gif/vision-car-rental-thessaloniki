@@ -10,7 +10,7 @@ Artisan::command('inspire', function () {
 /*
 | Fleet reminders (ΚΤΕΟ, insurance, service). Sent on Mondays with the full list,
 | and on other days only when something reaches 30, 7, 1 or 0 days, or is overdue by km.
-| Runs from the same cron job as vision:deploy (see the end of this file).
+| Runs from cron.php at 08:00.
 */
 Artisan::command('vision:reminders {--force : Send even if nothing new is due today}', function () {
     $items = \App\Models\VehicleUnit::allDue();
@@ -84,13 +84,12 @@ Artisan::command('vision:images', function () {
 /*
 | Automatic update after each upload from GitHub (cPanel has no SSH).
 | GitHub uploads the new code together with the file DEPLOY_VERSION; the cron job
-| runs schedule:run every 5 minutes, and this command notices the new version and
+| (cron.php, every 5 minutes) runs this command, which notices the new version and
 | finishes the update: database changes (migrations), caches. Customer, booking and
 | price data are never touched. Safe to run again: nothing happens if the version
 | was already applied. Log: storage/logs/deploy.log
 |
-| cPanel → Cron Jobs → every 5 minutes:
-|   /opt/cpanel/ea-php83/root/usr/bin/php /home/USER/vision/artisan schedule:run >/dev/null 2>&1
+| The cron job itself is described in cron.php.
 */
 Artisan::command('vision:deploy {--force : Run even if this version was already applied}', function () {
     $versionFile = base_path('DEPLOY_VERSION');

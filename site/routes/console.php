@@ -10,7 +10,7 @@ Artisan::command('inspire', function () {
 /*
 | Fleet reminders (ΚΤΕΟ, insurance, service). Sent on Mondays with the full list,
 | and on other days only when something reaches 30, 7, 1 or 0 days, or is overdue by km.
-| On cPanel: Cron Jobs → once a day → php /home/USER/vision/artisan schedule:run
+| Runs from the same cron job as vision:deploy (see the end of this file).
 */
 Artisan::command('vision:reminders {--force : Send even if nothing new is due today}', function () {
     $items = \App\Models\VehicleUnit::allDue();
@@ -80,3 +80,60 @@ Artisan::command('vision:images', function () {
 
     $this->info(sprintf('%d photos: %.1f MB → %.1f MB', $done, $before / 1048576, $after / 1048576));
 })->purpose('Convert site and fleet photos to WebP');
+
+/*
+| Automatic update after each upload from GitHub (cPanel has no SSH).
+| GitHub uploads the new code together with the file DEPLOY_VERSION; the cron job
+| runs schedule:run every 5 minutes, and this command notices the new version and
+| finishes the update: database changes (migrations), caches. Customer, booking and
+| price data are never touched. Safe to run again: nothing happens if the version
+| was already applied. Log: storage/logs/deploy.log
+|
+| cPanel → Cron Jobs → every 5 minutes:
+|   /opt/cpanel/ea-php83/root/usr/bin/php /home/USER/vision/artisan schedule:run >/dev/null 2>&1
+*/
+Artisan::command('vision:deploy {--force : Run even if this version was already applied}', function () {
+    $versionFile = base_path('DEPLOY_VERSION');
+    $doneFile = storage_path('app/deployed-version');
+    $log = fn (string $msg) => file_put_contents(storage_path('logs/deploy.log'), now()->format('Y-m-d H:i:s').'  '.$msg."\n", FILE_APPEND);
+
+    foreach (['app/public', 'app/private', 'framework/cache/data', 'framework/sessions', 'framework/views', 'logs'] as $dir) {
+        if (! is_dir(storage_path($dir))) {
+            mkdir(storage_path($dir), 0775, true);
+        }
+    }
+
+    // First run on a new server: create the encryption key if .env has none.
+    $env = base_path('.env');
+    if (is_file($env) && preg_match('/^APP_KEY=[ \t]*$/m', file_get_contents($env))) {
+        file_put_contents($env, preg_replace('/^APP_KEY=[ \t]*$/m', 'APP_KEY=base64:'.base64_encode(random_bytes(32)), file_get_contents($env)));
+        $log('APP_KEY created');
+        $this->info('APP_KEY created. Run again to finish.');
+
+        return;   // the new key is read on the next run
+    }
+
+    $version = is_file($versionFile) ? trim(file_get_contents($versionFile)) : 'local';
+    $done = is_file($doneFile) ? trim(file_get_contents($doneFile)) : '';
+    if ($version === $done && ! $this->option('force')) {
+        $this->info("Up to date ({$version}).");
+
+        return;
+    }
+
+    try {
+        $this->call('migrate', ['--force' => true]);
+        $this->call('optimize:clear');
+        $this->call('config:cache');
+        $this->call('view:cache');
+        file_put_contents($doneFile, $version);
+        $log("updated to {$version}");
+        $this->info("Updated to {$version}.");
+    } catch (\Throwable $e) {
+        $log("FAILED {$version}: ".$e->getMessage());
+        report($e);
+        $this->error($e->getMessage());
+    }
+})->purpose('Finish an update uploaded from GitHub: migrations and caches');
+
+\Illuminate\Support\Facades\Schedule::command('vision:deploy')->everyMinute()->withoutOverlapping();

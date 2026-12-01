@@ -130,6 +130,43 @@ class SiteController extends Controller
         ]);
     }
 
+    /** Contact page (same address as the old site: /contact). */
+    public function contact()
+    {
+        return view('site.contact', ['s' => $this->settings()]);
+    }
+
+    public function sendContact(\Illuminate\Http\Request $request)
+    {
+        // Bots fill the hidden "website" field; pretend success, send nothing.
+        if (filled($request->input('website'))) {
+            return redirect()->route('contact')->with('status', 'Ευχαριστούμε! Λάβαμε το μήνυμά σας.');
+        }
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'phone' => ['required', 'string', 'max:30', 'regex:/\d{6,}/'],
+            'email' => ['nullable', 'email', 'max:190'],
+            'message' => ['required', 'string', 'min:5', 'max:3000'],
+        ], [
+            'name.required' => 'Συμπληρώστε το όνομά σας.',
+            'phone.required' => 'Συμπληρώστε το κινητό σας για να σας απαντήσουμε.',
+            'phone.regex' => 'Ελέγξτε τον αριθμό του κινητού σας.',
+            'email.email' => 'Ελέγξτε το email σας.',
+            'message.required' => 'Γράψτε το μήνυμά σας.',
+            'message.min' => 'Γράψτε το μήνυμά σας.',
+        ]);
+        $to = Setting::get('notify_email') ?: Setting::get('email');
+        try {
+            \Illuminate\Support\Facades\Mail::to($to)->send(new \App\Mail\ContactMessage($data));
+        } catch (\Throwable $e) {
+            report($e);
+
+            return back()->withInput()->withErrors(['message' => 'Το μήνυμα δεν στάλθηκε. Καλέστε μας στο '.Setting::get('phone').' ή στείλτε μας στο WhatsApp.']);
+        }
+
+        return redirect()->route('contact')->with('status', 'Ευχαριστούμε! Λάβαμε το μήνυμά σας και θα σας απαντήσουμε σύντομα.');
+    }
+
     /** Frequently asked questions (same address as the old site: /faqs). */
     public function faq()
     {
@@ -158,6 +195,7 @@ class SiteController extends Controller
     public function sitemap()
     {
         $pages = [['loc' => route('home'), 'lastmod' => Vehicle::max('updated_at'), 'priority' => '1.0']];
+        $pages[] = ['loc' => route('contact'), 'lastmod' => Setting::where('key', 'phone')->value('updated_at'), 'priority' => '0.6'];
         $pages[] = ['loc' => route('faq'), 'lastmod' => Setting::where('key', 'faq_el')->value('updated_at'), 'priority' => '0.6'];
         foreach (Category::orderBy('sort_order')->get() as $c) {
             $pages[] = ['loc' => $c->url(), 'lastmod' => max($c->updated_at, Vehicle::max('updated_at')), 'priority' => $c->parent_id ? '0.7' : '0.8'];
@@ -189,7 +227,8 @@ class SiteController extends Controller
     {
         return array_merge([
             'business_name' => 'Vision Car Rentals · ATVs · Transfers',
-            'phone' => '+30 698 297 2504',
+            'phone' => '+30 698 089 8150',      // Mykonos (main)
+            'phone2' => '+30 698 297 2504',
             'whatsapp' => '306982972504',
             'email' => 'visionmykonos@gmail.com',
             'address' => 'Ορνός, 84600 Μύκονος',

@@ -21,6 +21,7 @@
         <b style="color:#1b1c1e">{{ $s['business_name'] ?? 'Vision Car Rentals' }}</b><br>
         {{ $s['address'] ?? 'Ορνός, Μύκονος' }}<br>
         <a href="tel:{{ preg_replace('/[^\d+]/', '', $s['phone'] ?? '') }}" style="color:#1b1c1e">{{ $s['phone'] ?? '' }}</a>
+        @if(!empty($s['phone2'])) · <a href="tel:{{ preg_replace('/[^\d+]/', '', $s['phone2']) }}" style="color:#1b1c1e">{{ $s['phone2'] }}</a>@endif
         @if(!empty($s['whatsapp'])) · <a href="https://api.whatsapp.com/send?phone={{ $s['whatsapp'] }}" style="color:#1b1c1e">WhatsApp</a>@endif
         @if(!empty($s['email'])) · <a href="mailto:{{ $s['email'] }}" style="color:#1b1c1e">{{ $s['email'] }}</a>@endif
       </td></tr>

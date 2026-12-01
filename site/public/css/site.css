@@ -533,3 +533,30 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 .faq-cta h2{font-size:1.2rem}
 .faq-more{margin-top:1.5rem}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Contact page (/contact) */
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem;margin-top:2rem;align-items:stretch}
+.contact-cards{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;align-content:start}
+.ccard{display:flex;flex-direction:column;gap:.3rem;padding:1.1rem 1.2rem;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);color:var(--ink);text-decoration:none;min-width:0}
+a.ccard:hover{border-color:var(--yellow)}
+.ccard-main{background:var(--yellow);border-color:var(--yellow);color:var(--on-yellow)}
+.ccard-main .ccard-k,.ccard-main .ccard-a{color:var(--on-yellow);opacity:.8}
+.ccard-k{font-size:.76rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ccard b{font-size:1.2rem;line-height:1.3}
+.ccard-mail{font-size:1rem!important;overflow-wrap:anywhere}
+.ccard-a{font-size:.88rem;color:var(--accent-text);margin-top:auto}
+.ccard-wide{grid-column:1/-1}
+.ccard-btns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.contact-map{display:flex;flex-direction:column;gap:.5rem}
+.contact-map iframe{width:100%;flex:1;min-height:420px;border:1px solid var(--line);border-radius:var(--r-md);filter:grayscale(.25)}
+.contact-lower{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:1.5rem;margin-top:2.5rem;align-items:start}
+.contact-side{display:grid;gap:1rem}
+.form-2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1rem}
+.form-2 .full{grid-column:1/-1}
+.form-2 .field{display:flex;flex-direction:column;gap:.35rem}
+.contact-form textarea{resize:vertical}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.contact-ok{margin-top:1.5rem;padding:.9rem 1.1rem;border-radius:var(--r-md);background:var(--ok-bg);color:var(--ok);font-weight:600}
+.contact-err{margin-bottom:1rem;padding:.8rem 1rem;border-radius:var(--r-sm);background:var(--bad-bg);color:var(--bad);font-size:.92rem}
+@media (max-width:900px){.contact-grid,.contact-lower{grid-template-columns:1fr}.contact-map iframe{min-height:320px}}
+@media (max-width:520px){.contact-cards{grid-template-columns:1fr}.form-2{grid-template-columns:1fr}}

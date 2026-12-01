@@ -15,13 +15,16 @@ class DatabaseSeeder extends Seeder
 
         $settings = [
             'business_name' => 'Vision Car Rentals · ATVs · Transfers',
-            'phone' => '+30 698 297 2504',
+            'phone' => '+30 698 089 8150',      // Mykonos (main)
+            'phone2' => '+30 698 297 2504',
             'whatsapp' => '306982972504',
             'email' => 'visionmykonos@gmail.com',
             'notify_email' => 'visionmykonos@gmail.com',
             'deposit_percent' => '30',
             'address' => 'Ορνός, 84600 Μύκονος',
             'gtm_id' => 'GTM-NK8WZSWF',
+            'map_lat' => '37.4245',
+            'map_lng' => '25.3216',
             'instagram' => 'https://www.instagram.com/vision_car_rental/',
             'facebook' => 'https://web.facebook.com/visionrentacars/',
             'booking_prefix' => 'VSN',

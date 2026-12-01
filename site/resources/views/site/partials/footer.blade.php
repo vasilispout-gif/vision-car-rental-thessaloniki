@@ -6,10 +6,12 @@
       <p style="margin-top:1rem;max-width:22rem">Car rentals, ATVs &amp; transfers στη Μύκονο. Παράδοση σε αεροδρόμιο, λιμάνια, ξενοδοχεία και βίλες.</p>
     </div>
     <div><h4>Επικοινωνία</h4><ul>
-      <li><a href="tel:{{ preg_replace('/[^\d+]/', '', $s['phone']) }}">{{ $s['phone'] }}</a></li>
+      <li><a href="tel:{{ preg_replace('/[^\d+]/', '', $s['phone']) }}">{{ $s['phone'] }}</a> <span class="muted">(Μύκονος)</span></li>
+      @if(! empty($s['phone2']))<li><a href="tel:{{ preg_replace('/[^\d+]/', '', $s['phone2']) }}">{{ $s['phone2'] }}</a></li>@endif
       <li><a href="mailto:{{ $s['email'] }}">{{ $s['email'] }}</a></li>
       <li>{{ $s['address'] }}</li>
-      <li>Ανοιχτά 24 ώρες, 7 ημέρες</li></ul></div>
+      <li>Ανοιχτά 24 ώρες, 7 ημέρες</li>
+      <li><a href="{{ route('contact') }}">Χάρτης και επικοινωνία →</a></li></ul></div>
     <div><h4>Ενοικίαση στη Μύκονο</h4><ul class="foot-cats">
       @foreach($footCats as $c)<li><a href="{{ route('category', $c->slug) }}">{{ $c->name_el }}</a></li>@endforeach
     </ul></div>

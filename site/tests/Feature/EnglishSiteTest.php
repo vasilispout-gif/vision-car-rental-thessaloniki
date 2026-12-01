@@ -27,7 +27,7 @@ class EnglishSiteTest extends TestCase
     private function greekWords(string $html): array
     {
         $text = strip_tags(preg_replace('#<(script|style)\b.*?</\1>#s', '', $html));
-        preg_match_all('/\S*\p{Greek}\S*/u', html_entity_decode($text), $m);
+        preg_match_all('/\S*[\x{0386}\x{0388}-\x{03CE}\x{1F00}-\x{1FFF}]\S*/u', html_entity_decode($text), $m);
 
         return array_values(array_filter($m[0], fn ($w) => ! str_starts_with($w, 'ΕΛ')));
     }

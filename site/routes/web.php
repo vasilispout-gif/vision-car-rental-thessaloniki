@@ -31,7 +31,7 @@ Route::get('c/{slug}', [SiteController::class, 'category'])->where('slug', '[a-z
 // Addresses of the old visionrentacar.gr, so links and Google results keep working.
 // 301 = moved for good; 302 = temporary, until that page exists on the new site (transfers, blog, English).
 foreach ([
-    'vehicles' => ['c/cars', 301], 'el' => ['', 301], 'contact' => ['#contact', 301], 'faqs' => ['#faq', 301],
+    'vehicles' => ['c/cars', 301], 'el' => ['', 301], 'contact' => ['#contact', 301], 'faq' => ['faqs', 301],
     'our-company' => ['#about', 301], 'extras' => ['#services', 301],
     'terms' => ['oroi', 301], 'car-rental-terms' => ['oroi', 301], 'cancellation-policy' => ['oroi', 301],
     'payment-methods' => ['oroi', 301], 'transactions-security' => ['oroi', 301], 'privacy' => ['aporrito', 301],
@@ -40,6 +40,7 @@ foreach ([
     Route::redirect($old, '/'.$to, $code);
 }
 Route::get('blog/{post}', fn () => redirect('/', 302))->where('post', '[a-z0-9-]+');
+Route::get('faqs', [SiteController::class, 'faq'])->name('faq');
 Route::get('sitemap.xml', [SiteController::class, 'sitemap'])->name('sitemap');
 Route::get('robots.txt', [SiteController::class, 'robots'])->name('robots');
 

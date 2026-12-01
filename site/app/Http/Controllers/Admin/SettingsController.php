@@ -32,6 +32,7 @@ class SettingsController extends Controller
     /** Long texts shown on their own pages of the site. */
     public const TEXTS = [
         'terms_el' => 'Όροι και προϋποθέσεις ενοικίασης',
+        'faq_el' => 'Συχνές ερωτήσεις',
         'privacy_el' => 'Πολιτική απορρήτου',
         'deposit_instructions' => 'Οδηγίες πληρωμής προκαταβολής (μπαίνουν στο email αιτήματος)',
     ];

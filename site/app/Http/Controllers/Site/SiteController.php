@@ -130,6 +130,12 @@ class SiteController extends Controller
         ]);
     }
 
+    /** Frequently asked questions (same address as the old site: /faqs). */
+    public function faq()
+    {
+        return view('site.faq', ['s' => $this->settings(), 'groups' => \App\Support\Faq::groups()]);
+    }
+
     public function page(string $page)
     {
         $titles = ['terms' => 'Όροι και προϋποθέσεις ενοικίασης', 'privacy' => 'Πολιτική απορρήτου'];
@@ -152,6 +158,7 @@ class SiteController extends Controller
     public function sitemap()
     {
         $pages = [['loc' => route('home'), 'lastmod' => Vehicle::max('updated_at'), 'priority' => '1.0']];
+        $pages[] = ['loc' => route('faq'), 'lastmod' => Setting::where('key', 'faq_el')->value('updated_at'), 'priority' => '0.6'];
         foreach (Category::orderBy('sort_order')->get() as $c) {
             $pages[] = ['loc' => $c->url(), 'lastmod' => max($c->updated_at, Vehicle::max('updated_at')), 'priority' => $c->parent_id ? '0.7' : '0.8'];
         }

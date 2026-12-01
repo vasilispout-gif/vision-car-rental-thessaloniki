@@ -40,12 +40,11 @@ class SeoTest extends TestCase
         $this->assertSame(['streetAddress' => 'Ορνός', 'addressLocality' => 'Μύκονος', 'postalCode' => '84600'], array_intersect_key($business['address'], array_flip(['streetAddress', 'addressLocality', 'postalCode'])));
         $this->assertSame(['00:00', '23:59'], [$business['openingHoursSpecification'][0]['opens'], $business['openingHoursSpecification'][0]['closes']]);
         $this->assertCount(7, $business['openingHoursSpecification'][0]['dayOfWeek']);
-        $faq = collect($graph)->firstWhere('@type', 'FAQPage');
-        $this->assertGreaterThanOrEqual(5, count($faq['mainEntity']));
-        // Every FAQ answer in the schema is also visible on the page.
-        foreach ($faq['mainEntity'] as $q) {
-            $this->assertStringContainsString('<summary>'.e($q['name']).'</summary>', $html);
+        // The main questions are on the home page; the full list (with its schema) is on /faqs.
+        foreach (\App\Support\Faq::home() as $q) {
+            $this->assertStringContainsString('<summary>'.e($q['q']).'</summary>', $html);
         }
+        $this->assertStringContainsString('href="'.route('faq').'">Όλες οι ερωτήσεις</a>', $html);
         $this->assertStringContainsString('Ορνός, 84600 Μύκονος', $html);
     }
 

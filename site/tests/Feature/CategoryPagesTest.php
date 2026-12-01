@@ -73,7 +73,7 @@ class CategoryPagesTest extends TestCase
 
         $this->app['env'] = 'production';
         $xml = $this->get('/sitemap.xml')->getContent();
-        $this->assertSame(13, substr_count($xml, '<url>'));   // home + 11 categories + terms (privacy has no text yet)
+        $this->assertSame(14, substr_count($xml, '<url>'));   // home + FAQ + 11 categories + terms (privacy has no text yet)
         $this->assertStringContainsString('<loc>'.url('/c/luxury-convertible').'</loc>', $xml);
     }
 

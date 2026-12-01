@@ -4,14 +4,7 @@
 <link rel="preload" as="image" type="image/webp" href="{{ asset('images/site/h-sunset.webp') }}" media="(min-width: 861px)" fetchpriority="high">
 <link rel="preload" as="image" type="image/webp" href="{{ asset('images/site/m-windmill.webp') }}" media="(max-width: 860px)" fetchpriority="high">
 @php
-  $faq = [
-    ['Πώς πληρώνω την κράτηση;', 'Κάνετε την προκράτηση χωρίς κάρτα. Επιβεβαιώνουμε τη διαθεσιμότητα και την τελική τιμή και σας στέλνουμε email για την προκαταβολή, με ασφαλή πληρωμή μέσω Viva Wallet (κάρτα, Apple Pay ή Google Pay). Το υπόλοιπο εξοφλείται στην παραλαβή.'],
-    ['Τι δίπλωμα χρειάζομαι για ATV, buggy ή scooter;', 'Για αυτοκίνητα, ATV και buggy χρειάζεστε δίπλωμα αυτοκινήτου σε ισχύ. Για scooter χρειάζεστε δίπλωμα μοτοσικλέτας. Τις ακριβείς προϋποθέσεις για κάθε όχημα τις επιβεβαιώνουμε με την κράτηση.'],
-    ['Περιλαμβάνονται κράνη;', 'Ναι. Κάθε ATV, buggy και scooter παραδίδεται με κράνος για τον οδηγό, και αν το ζητήσετε, και για τον συνοδηγό.'],
-    ['Πού μπορώ να παραλάβω το όχημα;', 'Στο κατάστημά μας στον Ορνό, στο αεροδρόμιο της Μυκόνου, στο νέο λιμάνι ή σε όποια τοποθεσία μας δώσετε: ξενοδοχείο, βίλα, παραλία ή διεύθυνση. Τη βρίσκετε με αναζήτηση στη φόρμα κράτησης.'],
-    ['Είστε ανοιχτά όλο το 24ωρο;', 'Ναι. Το κατάστημά μας στον Ορνό λειτουργεί 24 ώρες το 24ωρο και η οδική βοήθεια είναι διαθέσιμη 24/7 σε όλη τη διάρκεια της ενοικίασης. Παραδίδουμε και παραλαμβάνουμε οχήματα και για πρωινές ή βραδινές πτήσεις και πλοία.'],
-    ['Κάνετε transfers από το αεροδρόμιο;', 'Ναι. Με Mercedes V-Class ή Range Rover και επαγγελματία οδηγό, από το αεροδρόμιο και τα λιμάνια προς όλο το νησί. Επιλέξτε «Οδηγός (σοφέρ)» στα πρόσθετα ή στείλτε μας μήνυμα στο WhatsApp.'],
-  ];
+  $faq = \App\Support\Faq::home();   // questions marked Q+ in Ρυθμίσεις → Συχνές ερωτήσεις
   $schema = [
     '@context' => 'https://schema.org',
     '@graph' => [
@@ -31,7 +24,6 @@
         'sameAs' => array_values(array_filter([$s['instagram'] ?? null, $s['facebook'] ?? null])),
       ],
       ['@type' => 'WebSite', '@id' => url('/').'#website', 'url' => url('/'), 'name' => 'Vision Car Rentals Mykonos', 'inLanguage' => 'el', 'publisher' => ['@id' => url('/').'#business']],
-      ['@type' => 'FAQPage', 'mainEntity' => array_map(fn ($q) => ['@type' => 'Question', 'name' => $q[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $q[1]]], $faq)],
     ],
   ];
 @endphp
@@ -213,9 +205,10 @@
       <div class="wrap">
         <div class="section-head"><div><p class="eyebrow">Συχνές ερωτήσεις</p><h2 class="disp section-title">Πριν κλείσετε</h2></div></div>
         <div class="faq">
-          @foreach($faq as $i => [$q, $a])<details @if($i === 0) open @endif><summary>{{ $q }}</summary><p>{{ $a }}</p></details>
+          @foreach($faq as $i => $item)<details @if($i === 0) open @endif><summary>{{ $item['q'] }}</summary><p>{!! \App\Support\Faq::html($item['a']) !!}</p></details>
           @endforeach
         </div>
+        <p class="faq-more"><a class="btn btn-ghost" href="{{ route('faq') }}">Όλες οι ερωτήσεις</a></p>
       </div>
     </section>
 

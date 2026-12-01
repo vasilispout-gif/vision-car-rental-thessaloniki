@@ -23,6 +23,12 @@ class Terms
     /** The text with the placeholders filled in, as the customer reads it today. */
     public static function current(): string
     {
+        return self::fill(self::template());
+    }
+
+    /** Fill [ΑΠΑΛΛΑΓΗ], [ΕΓΓΥΗΣΗ], [ΤΗΛΕΦΩΝΟ] … from the settings (also used by the FAQ). */
+    public static function fill(string $text): string
+    {
         $s = Setting::pluck('value', 'key');
         $company = collect([
             $s['company_legal_name'] ?? null ? 'Επωνυμία: '.$s['company_legal_name'] : 'Vision Car Rentals',
@@ -32,7 +38,7 @@ class Terms
         ])->filter()->implode(' · ');
         $onContract = 'όπως αναγράφεται στο μισθωτήριο για κάθε όχημα';
 
-        return strtr(self::template(), [
+        return strtr($text, [
             '[ΣΤΟΙΧΕΙΑ_ΕΤΑΙΡΕΙΑΣ]' => $company,
             '[ΔΙΕΥΘΥΝΣΗ]' => $s['address'] ?? 'Ορνός, 84600 Μύκονος',
             '[ΤΗΛΕΦΩΝΟ]' => $s['phone'] ?? '',

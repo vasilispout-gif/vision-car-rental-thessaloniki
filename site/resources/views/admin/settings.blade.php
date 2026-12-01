@@ -20,11 +20,12 @@
   <div class="card-body" style="padding-bottom:0"><div class="notice">
     <b>Πώς γράφονται οι όροι:</b> γραμμή που αρχίζει με <code>## </code> = τίτλος ενότητας · <code>- </code> = κουκκίδα · <code>&nbsp;&nbsp;- </code> (δύο κενά μπροστά) = υπο-κουκκίδα · κενή γραμμή = νέα παράγραφος.<br>
     Τα <code>[ΑΠΑΛΛΑΓΗ]</code>, <code>[ΕΓΓΥΗΣΗ]</code>, <code>[ΠΡΟΚΑΤΑΒΟΛΗ]</code>, <code>[ΣΤΟΙΧΕΙΑ_ΕΤΑΙΡΕΙΑΣ]</code>, <code>[ΔΙΕΥΘΥΝΣΗ]</code>, <code>[ΤΗΛΕΦΩΝΟ]</code>, <code>[EMAIL]</code> συμπληρώνονται αυτόματα από τα «Στοιχεία επιχείρησης» παραπάνω.<br>
-    Κάθε κράτηση κρατά την έκδοση των όρων που αποδέχτηκε ο πελάτης· αλλαγές εδώ ισχύουν μόνο για νέες κρατήσεις.
+    Κάθε κράτηση κρατά την έκδοση των όρων που αποδέχτηκε ο πελάτης· αλλαγές εδώ ισχύουν μόνο για νέες κρατήσεις.<br>
+    <b>Συχνές ερωτήσεις:</b> <code>## </code> = ενότητα · <code>Q: </code> = ερώτηση (οι επόμενες γραμμές είναι η απάντηση) · <code>Q+: </code> = εμφανίζεται και στην αρχική · <code>[κείμενο](/oroi)</code> = σύνδεσμος · <code>[ΑΥΤΟΜΑΤΑ]</code> = τα αυτόματα αυτοκίνητα του στόλου.
   </div></div>
   <div class="card-body form-grid">
     @foreach(\App\Http\Controllers\Admin\SettingsController::TEXTS as $key => $label)
-      <div class="field full"><label class="lbl" for="t-{{ $key }}">{{ $label }}</label><textarea class="control" id="t-{{ $key }}" name="{{ $key }}" rows="{{ $key === 'terms_el' ? 28 : 10 }}" style="font-family:ui-monospace,monospace;font-size:.86rem">{{ old($key, $values[$key] ?? '') }}</textarea></div>
+      <div class="field full"><label class="lbl" for="t-{{ $key }}">{{ $label }}</label><textarea class="control" id="t-{{ $key }}" name="{{ $key }}" rows="{{ in_array($key, ['terms_el', 'faq_el']) ? 28 : 10 }}" style="font-family:ui-monospace,monospace;font-size:.86rem">{{ old($key, $values[$key] ?? '') }}</textarea></div>
     @endforeach
     <div class="full"><button class="btn btn-primary" type="submit">Αποθήκευση κειμένων</button></div>
   </div>

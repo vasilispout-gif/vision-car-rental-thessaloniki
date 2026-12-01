@@ -522,3 +522,14 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 .legal-rich li{margin:.35rem 0}
 .legal-rich ul ul{margin:.3rem 0 .3rem;list-style:circle}
 .legal-contact{margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid var(--line);color:var(--muted)}
+
+/* FAQ page (/faqs) */
+.faq-tools{display:grid;gap:1rem;margin:2rem 0 1rem}
+.faq-search .control{width:100%;max-width:34rem;font-size:1rem;padding:.8rem 1rem}
+.faq-group{margin-top:2.5rem;scroll-margin-top:90px}
+.faq-group h2{font-size:1.25rem;margin-bottom:.8rem}
+.faq-group .faq{max-width:none}
+.faq-cta{margin-top:3rem;padding:1.5rem;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between}
+.faq-cta h2{font-size:1.2rem}
+.faq-more{margin-top:1.5rem}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

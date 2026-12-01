@@ -5,8 +5,9 @@
 στον server. Μέσα σε 5 λεπτά ο server ολοκληρώνει μόνος του την ενημέρωση
 (νέοι πίνακες στη βάση, καθάρισμα cache). Πελάτες, κρατήσεις και τιμές δεν πειράζονται.
 
-Ξεκινάμε σε **υπο-διεύθυνση δοκιμής** (π.χ. `new.visionrentacar.gr`), ώστε το παλιό
-site να συνεχίσει να δουλεύει μέχρι να είναι όλα έτοιμα. Η Google δεν βλέπει τη δοκιμαστική.
+Το domain `visionrentacar.gr` (Papaki) δείχνει ακόμα στον παλιό server, άρα το παλιό
+site μένει online όσο στήνουμε το νέο. Ανεβάζουμε πρώτα τα πάντα στον νέο server και
+**στο τέλος** αλλάζουμε τους name servers στο Papaki (Φάση 6).
 
 Χρόνος: περίπου 30–40 λεπτά, μία φορά.
 
@@ -14,10 +15,13 @@ site να συνεχίσει να δουλεύει μέχρι να είναι ό
 
 ## Φάση 1 · cPanel: χώρος, PHP, βάση
 
-1. **Subdomains** (ή **Domains → Create a New Domain**)
-   - Domain: `new.visionrentacar.gr`
-   - Document Root: `vision/public`  ← σημαντικό, με το `/public` στο τέλος
-2. **MultiPHP Manager** → τικ στο `new.visionrentacar.gr` → PHP **8.3** → Apply.
+1. **Domains → Create A New Domain**
+   - Domain: `visionrentacar.gr`
+   - **Ξετσεκάρετε** το «Share document root (/home/…/public_html) with …»
+   - Document Root: σβήστε ό,τι συμπληρώσει και γράψτε `vision/public`
+     (πρέπει να γίνει `/home/ΛΟΓΑΡΙΑΣΜΟΣ/vision/public`)
+   - Αν εμφανιστεί προειδοποίηση ότι το domain δεν δείχνει ακόμα στον server, είναι αναμενόμενο.
+2. **MultiPHP Manager** → τικ στο `visionrentacar.gr` → PHP **8.3** → Apply.
 3. **Select PHP Version → Extensions** (αν υπάρχει): να είναι ενεργά
    `gd`, `intl`, `mbstring`, `pdo_mysql`, `zip`, `fileinfo`.
 4. **MySQL Databases**
@@ -29,7 +33,6 @@ site να συνεχίσει να δουλεύει μέχρι να είναι ό
    τον στόλο και τις τιμές) → Import. Πρέπει να δείτε 26 πίνακες.
    > Το `vision-data.sql` έχει προσωπικά δεδομένα πελατών: μην το ανεβάζετε αλλού
    > και σβήστε το από τον υπολογιστή σας μετά το import.
-6. **SSL/TLS Status** → `new.visionrentacar.gr` → **Run AutoSSL** (για το https).
 
 ## Φάση 2 · Λογαριασμός FTP για το GitHub
 
@@ -37,9 +40,12 @@ site να συνεχίσει να δουλεύει μέχρι να είναι ό
    - Log In: `deploy`
    - Password: δυνατός κωδικός (Password Generator)
    - Directory: `vision` (ακριβώς έτσι: ο φάκελος του site, όχι το public_html)
-2. Στην ίδια σελίδα, **Configure FTP Client** δίπλα στον λογαριασμό: σημειώστε
-   τον **FTP Server** (π.χ. `ftp.visionrentacar.gr`) και το πλήρες username
-   (π.χ. `deploy@visionrentacar.gr`).
+2. Στη λίστα το Path πρέπει να γράφει `/home/ΛΟΓΑΡΙΑΣΜΟΣ/vision`
+   (όχι `…/visionrentacar.gr/vision` και όχι μέσα στο `public_html`).
+3. Username: το πλήρες, π.χ. `deploy@visionrentacar.gr`.
+   **FTP Server: το όνομα του server του cPanel** (αυτό που φαίνεται στη διεύθυνση του
+   cPanel, π.χ. `ns123.ipdns.gr`) και **όχι** `ftp.visionrentacar.gr`, γιατί το domain
+   δείχνει ακόμα στον παλιό server.
 
 ## Φάση 3 · GitHub: σύνδεση με τον server
 
@@ -49,7 +55,7 @@ site να συνεχίσει να δουλεύει μέχρι να είναι ό
 1. Καρτέλα **Secrets** → **New repository secret**, τρία:
    | Name | Value |
    |---|---|
-   | `FTP_SERVER` | ο FTP Server, π.χ. `ftp.visionrentacar.gr` |
+   | `FTP_SERVER` | το όνομα του server, π.χ. `ns123.ipdns.gr` |
    | `FTP_USERNAME` | π.χ. `deploy@visionrentacar.gr` |
    | `FTP_PASSWORD` | ο κωδικός του FTP |
 2. Καρτέλα **Variables** → **New repository variable**, δύο:
@@ -78,23 +84,34 @@ site να συνεχίσει να δουλεύει μέχρι να είναι ό
      ```
    (Είναι η PHP 8.3 του cPanel. Το σκέτο `php` μπορεί να είναι παλιότερη έκδοση.)
    Αυτό ολοκληρώνει κάθε ενημέρωση και στέλνει τις υπενθυμίσεις ΚΤΕΟ/ασφάλειας.
-3. Περιμένετε ~10 λεπτά (δύο κύκλοι του cron) και ανοίξτε `https://new.visionrentacar.gr`.
+3. Περιμένετε ~10 λεπτά (δύο κύκλοι του cron). Στο File Manager πρέπει να εμφανιστεί
+   το `vision/storage/logs/deploy.log` με τη γραμμή «updated to …».
 
-## Φάση 5 · Πρώτη είσοδος
+## Φάση 5 · Έλεγχος πριν την αλλαγή
 
-- `https://new.visionrentacar.gr/admin`
-- Email `admin@vision.local`, με τον προσωρινό κωδικό που σας δόθηκε.
-- **Λογαριασμός → αλλάξτε κωδικό και email αμέσως.**
+Πείτε στο Claude ότι τελειώσατε· ελέγχει ότι όλα ανέβηκαν σωστά. Το site δεν ανοίγει
+ακόμα από το visionrentacar.gr (το domain δείχνει στον παλιό server).
 
----
+## Φάση 6 · Αλλαγή name servers στο Papaki (το νέο site βγαίνει online)
 
-## Αργότερα: κανονική λειτουργία στο visionrentacar.gr
+> **Πριν την αλλαγή:** αν έχετε email με το domain (π.χ. info@visionrentacar.gr) στον
+> παλιό server, πείτε το στο Claude· μετά την αλλαγή τα email θα πηγαίνουν στον νέο.
 
-Όταν το site είναι έτοιμο:
-1. Στο `.env`: `APP_ENV=production` και `APP_URL=https://visionrentacar.gr`.
-2. Το κύριο domain δείχνει στο `vision/public` (το κάνουμε μαζί· ο παλιός
-   φάκελος `public_html` κρατιέται ως αντίγραφο).
-3. Email (SMTP) και Viva Wallet στο `.env`.
+1. Ρωτήστε τον πάροχο του νέου hosting ποιοι είναι οι name servers του (συνήθως δύο,
+   π.χ. `ns123.ipdns.gr` και `ns124.ipdns.gr`).
+2. Papaki → Τα domain μου → visionrentacar.gr → Name Servers → βάλτε αυτούς → Αποθήκευση.
+3. Η αλλαγή χρειάζεται από λίγα λεπτά έως 24 ώρες.
+4. cPanel → **SSL/TLS Status** → `visionrentacar.gr` → **Run AutoSSL** (για το https).
+5. Στο `.env`: `APP_ENV=production`, ώστε να το βλέπει η Google.
+6. `https://visionrentacar.gr/admin` → email `admin@vision.local` με τον προσωρινό
+   κωδικό → **αλλάξτε κωδικό και email αμέσως.**
+
+Οι παλιές διευθύνσεις (/c/cars, /c/small … και οι αγγλικές) οδηγούν αυτόματα στις
+νέες σελίδες, ώστε να μη χαθούν θέσεις στη Google.
+
+## Αργότερα
+
+Email (SMTP) για τις ειδοποιήσεις κρατήσεων και Viva Wallet για τις πληρωμές, στο `.env`.
 
 ## Αν κάτι δεν πάει καλά
 

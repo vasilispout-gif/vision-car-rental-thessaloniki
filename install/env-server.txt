@@ -3,15 +3,14 @@
 # Συμπληρώστε μόνο όσα έχουν ΣΥΜΠΛΗΡΩΣΤΕ. Οι κωδικοί μένουν μόνο εδώ, δεν στέλνονται πουθενά.
 
 APP_NAME="Vision Car Rentals"
-# Όσο το site είναι σε δοκιμή στο new.…: staging (η Google δεν το βλέπει).
-# Στην κανονική λειτουργία: production
+# Μέχρι να αλλάξουν οι name servers και να ελέγξουμε το site: staging (η Google δεν το βλέπει).
+# Μετά: production
 APP_ENV=staging
 # Μένει κενό: δημιουργείται αυτόματα με την πρώτη εκτέλεση του cron.
 APP_KEY=
 APP_DEBUG=false
 APP_TIMEZONE=Europe/Athens
-# ΣΥΜΠΛΗΡΩΣΤΕ: η διεύθυνση του site, π.χ. https://new.visionrentacar.gr
-APP_URL=https://new.visionrentacar.gr
+APP_URL=https://visionrentacar.gr
 
 APP_LOCALE=el
 APP_FALLBACK_LOCALE=el

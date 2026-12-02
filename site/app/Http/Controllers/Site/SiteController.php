@@ -170,6 +170,11 @@ class SiteController extends Controller
     }
 
     /** Frequently asked questions (same address as the old site: /faqs). */
+    public function demi()
+    {
+        return view('site.demi', ['s' => $this->settings()]);
+    }
+
     public function faq()
     {
         return view('site.faq', ['s' => $this->settings(), 'groups' => \App\Support\Faq::groups()]);

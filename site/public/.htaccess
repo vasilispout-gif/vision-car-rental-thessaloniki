@@ -5,6 +5,15 @@
 
     RewriteEngine On
 
+    # One address for Google: www and http go to https://visionrentacar.gr (301).
+    # Only on the live domain, so local and test copies are not affected.
+    RewriteCond %{HTTP_HOST} ^www\.visionrentacar\.gr$ [NC]
+    RewriteRule ^ https://visionrentacar.gr%{REQUEST_URI} [L,R=301]
+    RewriteCond %{HTTP_HOST} ^visionrentacar\.gr$ [NC]
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+    RewriteRule ^ https://visionrentacar.gr%{REQUEST_URI} [L,R=301]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

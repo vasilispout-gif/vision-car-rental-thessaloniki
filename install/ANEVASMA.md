@@ -80,7 +80,7 @@ site μένει online όσο στήνουμε το νέο. Ανεβάζουμε
    - Common Settings: **Once Per Five Minutes** (`*/5 * * * *`)
    - Command (αλλάξτε το `ΛΟΓΑΡΙΑΣΜΟΣ` με το όνομα χρήστη του cPanel):
      ```
-     /opt/alt/php83/usr/bin/php /home/ΛΟΓΑΡΙΑΣΜΟΣ/vision/cron.php >/dev/null 2>&1
+     /opt/alt/php83/usr/bin/php -d extension=mbstring.so /home/ΛΟΓΑΡΙΑΣΜΟΣ/vision/cron.php >/dev/null 2>&1
      ```
    (Η PHP 8.3 του CloudLinux· σε server χωρίς CloudLinux: /opt/cpanel/ea-php83/root/usr/bin/php.)
    Αυτό ολοκληρώνει κάθε ενημέρωση και στέλνει τις υπενθυμίσεις ΚΤΕΟ/ασφάλειας.

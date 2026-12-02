@@ -80,9 +80,9 @@ site μένει online όσο στήνουμε το νέο. Ανεβάζουμε
    - Common Settings: **Once Per Five Minutes** (`*/5 * * * *`)
    - Command (αλλάξτε το `ΛΟΓΑΡΙΑΣΜΟΣ` με το όνομα χρήστη του cPanel):
      ```
-     /opt/cpanel/ea-php83/root/usr/bin/php /home/ΛΟΓΑΡΙΑΣΜΟΣ/vision/cron.php >/dev/null 2>&1
+     /opt/alt/php83/usr/bin/php /home/ΛΟΓΑΡΙΑΣΜΟΣ/vision/cron.php >/dev/null 2>&1
      ```
-   (Είναι η PHP 8.3 του cPanel. Το σκέτο `php` μπορεί να είναι παλιότερη έκδοση.)
+   (Η PHP 8.3 του CloudLinux· σε server χωρίς CloudLinux: /opt/cpanel/ea-php83/root/usr/bin/php.)
    Αυτό ολοκληρώνει κάθε ενημέρωση και στέλνει τις υπενθυμίσεις ΚΤΕΟ/ασφάλειας.
 3. Περιμένετε ~10 λεπτά (δύο κύκλοι του cron). Στο File Manager πρέπει να εμφανιστεί
    το `vision/storage/logs/deploy.log` με τη γραμμή «updated to …».

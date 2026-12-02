@@ -2,7 +2,8 @@
 
 /*
 | Server cron job (cPanel has no SSH). cPanel → Cron Jobs → every 5 minutes:
-|   /opt/alt/php83/usr/bin/php /home/USER/vision/cron.php   (CloudLinux; otherwise /opt/cpanel/ea-php83/root/usr/bin/php) >/dev/null 2>&1
+|   /opt/alt/php83/usr/bin/php /home/USER/vision/cron.php >/dev/null 2>&1
+|   (CloudLinux PHP; on a server without CloudLinux: /opt/cpanel/ea-php83/root/usr/bin/php)
 |
 | 1. GitHub uploads the PHP libraries as one file, vendor.zip (thousands of small
 |    files are too slow and unreliable over FTP). When a new vendor.zip arrives it is

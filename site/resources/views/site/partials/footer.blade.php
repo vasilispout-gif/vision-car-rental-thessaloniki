@@ -2,7 +2,7 @@
 <footer class="site-footer" id="contact">
   <div class="wrap cols">
     <div>
-      <img class="logo" src="{{ asset('images/logo.webp') }}" alt="{{ __('Vision Ενοικιάσεις Αυτοκινήτων') }}" style="height:44px" width="134" height="44" loading="lazy">
+      <img class="logo" src="{{ asset(\App\Support\Locale::current() === 'en' ? 'images/logo-en.webp' : 'images/logo.webp') }}" alt="{{ __('Vision Ενοικιάσεις Αυτοκινήτων') }}" style="height:44px" width="134" height="44" loading="lazy">
       <p style="margin-top:1rem;max-width:22rem">{{ __('Car rentals, ATVs & transfers στη Μύκονο. Παράδοση σε αεροδρόμιο, λιμάνια, ξενοδοχεία και βίλες.') }}</p>
     </div>
     <div><h4>{{ __('Επικοινωνία') }}</h4><ul>

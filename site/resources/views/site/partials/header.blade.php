@@ -4,7 +4,7 @@
 @php($lang = \App\Support\Locale::current())
 <header class="site-header">
   <div class="wrap">
-    <a class="logo-link" href="{{ $home ? '#home' : lroute('home') }}" aria-label="{{ __('Vision, αρχική') }}"><img class="logo" src="{{ asset('images/logo.webp') }}" alt="{{ __('Vision Ενοικιάσεις Αυτοκινήτων') }}" width="338" height="111"></a>
+    <a class="logo-link" href="{{ $home ? '#home' : lroute('home') }}" aria-label="{{ __('Vision, αρχική') }}"><img class="logo" src="{{ asset($lang === 'en' ? 'images/logo-en.webp' : 'images/logo.webp') }}" alt="{{ __('Vision Ενοικιάσεις Αυτοκινήτων') }}" width="338" height="111"></a>
     <nav class="main-nav" id="main-nav" aria-label="{{ __('Κύριο μενού') }}">
       <a href="{{ $home ? '#home' : lroute('home') }}" data-nav-home>{{ __('Αρχική') }}</a><a href="{{ $home ? '#fleet' : lroute('category', 'cars') }}">{{ __('Στόλος') }}</a><a href="{{ $to('#services') }}">{{ __('Υπηρεσίες') }}</a><a href="{{ lroute('faq') }}">{{ __('Ερωτήσεις') }}</a><a href="{{ lroute('contact') }}">{{ __('Επικοινωνία') }}</a>
     </nav>

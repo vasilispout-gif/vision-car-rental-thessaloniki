@@ -30,7 +30,6 @@ $pages = function (string $terms, string $privacy) {
     Route::get('c/{slug}', [SiteController::class, 'category'])->where('slug', '[a-z0-9-]+')->name('category');
     Route::get('faqs', [SiteController::class, 'faq'])->name('faq');
     Route::get('contact', [SiteController::class, 'contact'])->name('contact');
-    Route::get('demi', [SiteController::class, 'demi'])->name('demi');
     Route::post('contact', [SiteController::class, 'sendContact'])->middleware('throttle:5,10')->name('contact.send');
 };
 $pages('oroi', 'aporrito');

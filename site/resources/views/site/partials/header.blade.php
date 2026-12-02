@@ -6,7 +6,7 @@
   <div class="wrap">
     <a class="logo-link" href="{{ $home ? '#home' : lroute('home') }}" aria-label="{{ __('Vision, αρχική') }}"><img class="logo" src="{{ asset($lang === 'en' ? 'images/logo-en.webp' : 'images/logo.webp') }}" alt="{{ __('Vision Ενοικιάσεις Αυτοκινήτων') }}" width="338" height="111"></a>
     <nav class="main-nav" id="main-nav" aria-label="{{ __('Κύριο μενού') }}">
-      <a href="{{ $home ? '#home' : lroute('home') }}" data-nav-home>{{ __('Αρχική') }}</a><a href="{{ $home ? '#fleet' : lroute('category', 'cars') }}">{{ __('Στόλος') }}</a><a href="{{ $to('#services') }}">{{ __('Υπηρεσίες') }}</a><a href="{{ lroute('faq') }}">{{ __('Ερωτήσεις') }}</a><a href="{{ lroute('demi') }}">Demi</a><a href="{{ lroute('contact') }}">{{ __('Επικοινωνία') }}</a>
+      <a href="{{ $home ? '#home' : lroute('home') }}" data-nav-home>{{ __('Αρχική') }}</a><a href="{{ $home ? '#fleet' : lroute('category', 'cars') }}">{{ __('Στόλος') }}</a><a href="{{ $to('#services') }}">{{ __('Υπηρεσίες') }}</a><a href="{{ lroute('faq') }}">{{ __('Ερωτήσεις') }}</a><a href="{{ lroute('contact') }}">{{ __('Επικοινωνία') }}</a>
     </nav>
     <a class="hdr-phone" href="tel:{{ preg_replace('/[^\d+]/', '', $s['phone']) }}"><span>{{ __('Κρατήσεις 24/7') }}</span><b>{{ $s['phone'] }}</b></a>
     @if($alt)

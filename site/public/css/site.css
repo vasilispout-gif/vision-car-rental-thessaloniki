@@ -581,19 +581,3 @@ a.ccard:hover{border-color:var(--yellow)}
 .lang a[aria-current="true"]{background:var(--on-night);color:var(--night)}
 .lang a:hover{color:var(--on-night)}
 @media (pointer:coarse){.lang a{min-height:36px;min-width:42px;justify-content:center}}
-
-/* Demi page (pilates partner) */
-.demi-hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2rem 3rem;align-items:center}
-.demi-text{margin-top:1rem;color:var(--muted);max-width:34rem}
-.demi-quote{margin:1.4rem 0 0;padding-left:1rem;border-left:3px solid var(--yellow);font-size:1.1rem;font-style:italic;max-width:32rem}
-.demi-quote cite{display:block;margin-top:.3rem;font-size:.9rem;font-style:normal;color:var(--muted)}
-.demi-btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
-.demi-photo{margin:0;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:3/4;background:var(--stage)}
-.demi-photo img{width:100%;height:100%;object-fit:cover}
-.demi-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem 3rem;align-items:start}
-.demi-list{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.2rem}
-.demi-list li{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line)}
-.demi-list .n{font-family:var(--f-display);font-weight:900;color:var(--accent-text);min-width:2rem}
-.demi-list h3{font-size:1.05rem;margin-bottom:.25rem}
-.demi-list p{color:var(--muted);font-size:.94rem}
-@media (max-width:860px){.demi-hero,.demi-cols{grid-template-columns:1fr}.demi-photo{max-width:26rem}}

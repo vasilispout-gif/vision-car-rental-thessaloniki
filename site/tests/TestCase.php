@@ -20,7 +20,7 @@ abstract class TestCase extends BaseTestCase
         if (Schema::hasTable('page_urls')) {
             DB::table('page_urls')->delete();
             PageUrls::flush();
-            // Old-site redirects back to the built-in addresses.
+            // Redirects that point at a recommended address go back to the built-in one.
             foreach (PageUrls::RECOMMENDED as $page => [$el, $en]) {
                 foreach (['' => $el, 'en/' => $en] as $prefix => $path) {
                     DB::table('redirects')->where('to_path', '/'.$prefix.$path)

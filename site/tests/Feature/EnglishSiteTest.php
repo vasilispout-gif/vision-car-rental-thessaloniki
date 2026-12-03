@@ -34,7 +34,7 @@ class EnglishSiteTest extends TestCase
 
     public function test_english_pages_have_no_greek_text(): void
     {
-        foreach (['/en', '/en/faqs', '/en/contact', '/en/terms', '/en/privacy', '/en/c/cars', '/en/c/atv'] as $url) {
+        foreach (['/en', '/en/faqs', '/en/contact', '/en/terms', '/en/privacy', '/en/c/cars', '/en/c/crossover-suv', '/en/c/vip-van'] as $url) {
             $html = $this->get($url)->assertOk()->assertSee('<html lang="en">', false)->getContent();
             $this->assertSame([], $this->greekWords($html), $url);
         }
@@ -98,8 +98,8 @@ class EnglishSiteTest extends TestCase
 
     public function test_english_settings_override_greek_ones(): void
     {
-        Setting::put('address_en', 'Ornos, 84600 Mykonos, Greece');
-        $this->get('/en/contact')->assertSee('Ornos, 84600 Mykonos, Greece');
-        $this->get('/contact')->assertSee('Ορνός');
+        Setting::put('address_en', 'Kalamaria, 55132 Thessaloniki, Greece');
+        $this->get('/en/contact')->assertSee('Kalamaria, 55132 Thessaloniki, Greece');
+        $this->get('/contact')->assertSee('<b>Θεσσαλονίκη</b>', false)->assertDontSee('Kalamaria');
     }
 }

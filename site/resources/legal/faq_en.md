@@ -16,7 +16,7 @@ Q: How can I pay?
 The deposit by card, Apple Pay or Google Pay via Viva Wallet. The balance at pickup, by card or in cash.
 
 Q: What does the price include?
-VAT, unlimited mileage, compulsory third-party liability insurance, damage insurance with an excess, 24/7 roadside assistance, and helmets for ATVs, buggies and scooters. It does not include fuel or the extras you choose, such as an additional driver or a child seat.
+VAT, unlimited mileage, compulsory third-party liability insurance, damage insurance with an excess and 24/7 roadside assistance. It does not include fuel or the extras you choose, such as an additional driver or a child seat.
 
 Q: Are there any hidden charges?
 No. The final price is shown in the confirmation email. Extra charges apply only if they arise during the rental, for example missing fuel, a late return, damage or fines.
@@ -24,8 +24,8 @@ No. The final price is shown in the confirmation email. Extra charges apply only
 Q: Can I book for the same day?
 Yes, if a vehicle is available. For last-minute bookings, call us on [ΤΗΛΕΦΩΝΟ] or send us a WhatsApp message for faster service.
 
-Q: How early should I book for July and August?
-As early as possible. In July and August, automatic cars, convertibles, 4x4s and VIP vans are usually booked up weeks ahead.
+Q: How early should I book?
+As early as possible, especially for July and August, the Thessaloniki International Fair (HELEXPO) in September and the holidays. At those times automatic cars, convertibles, SUVs and VIP vans are usually booked up weeks ahead.
 
 ## Cancellation and changes
 
@@ -35,8 +35,8 @@ Yes. Cancellation up to 48 hours before pickup is free and the deposit is refund
 Q: Can I change dates or vehicle?
 Yes, free of charge up to 48 hours before pickup, subject to availability. The price is adjusted to the new dates or vehicle.
 
-Q: What if my flight or ferry is delayed?
-Give us your flight number or ferry in the booking and let us know about the delay. We will wait for you. If we hear nothing and you don't show up within 3 hours of the pickup time, the booking counts as a no-show.
+Q: What if my flight, train or bus is delayed?
+Give us your flight or train/bus number in the booking and let us know about the delay. We will wait for you. If we hear nothing and you don't show up within 3 hours of the pickup time, the booking counts as a no-show.
 
 Q: Can I extend my rental?
 Yes, if the vehicle is available. Let us know before the rental ends and we'll tell you the price for the extra days.
@@ -47,10 +47,7 @@ No. Unused days are not refunded.
 ## Driver and documents
 
 Q+: What is the minimum driver age?
-For cars, ATVs and buggies: 23, with a licence held for at least 2 years. For luxury cars, 4x4s and VIP vans: 25, with a licence held for at least 3 years.
-
-Q+: What licence do I need for an ATV, buggy or scooter?
-For ATVs and buggies you need a valid car driving licence (category B). For scooters you need a category A1 or A motorcycle licence, depending on the engine size.
+For most cars: 23, with a licence held for at least 2 years. For luxury cars, 4x4s and VIP vans: 25, with a licence held for at least 3 years.
 
 Q: Do I need an International Driving Permit?
 If your licence was issued in a country of the European Union or the European Economic Area, no. Licences from other countries must be accompanied by an International Driving Permit, where Greek law requires it. Bring both documents.
@@ -66,20 +63,20 @@ Yes, as an additional driver. Add them to your booking; they must meet the same 
 
 ## Pickup and return
 
-Q+: Where can I pick up the vehicle?
-At our store in Ornos, at Mykonos airport, at the new port, or at any location you give us: hotel, villa, beach or address in Mykonos. You can search for it in the booking form.
+Q+: Where can I pick up the car?
+Wherever you are in Thessaloniki: at Thessaloniki Airport (SKG), the railway station, the KTEL Macedonia bus station, the port or any address you give us, such as your hotel or home in the city centre, Kalamaria, Panorama or Thermi. You can search for it in the booking form.
 
-Q+: Are you open 24 hours?
-Yes. Our store in Ornos is open 24 hours a day and roadside assistance is available 24/7. We deliver and collect vehicles for early-morning and late-night flights and ferries too.
+Q+: Are you available 24 hours a day?
+Yes. We deliver and collect cars 24 hours a day, including for very early or late flights, and roadside assistance is available 24/7. There is no need to visit a rental desk: we bring the car to you.
 
-Q: How does pickup work at the airport or port?
-We wait for you at airport arrivals or at the exit of your ferry with the vehicle. We check it together, you sign the rental agreement and off you go. No taxi and no waiting at a desk.
+Q: How does pickup work at the airport or the station?
+We wait for you with the car at airport arrivals, outside the railway station or at the KTEL bus station. We check it together, you sign the rental agreement and off you go. No taxi and no waiting at a desk.
 
 Q: Is there a charge for delivery to my hotel or the airport?
 Any delivery charge is shown in the booking summary before you send your booking, so you know the final cost in advance.
 
 Q: Can I return the vehicle somewhere else?
-Yes. Choose a return point in your booking: store, airport, port or your location. That way you can drop it off just before you leave the island.
+Yes. Choose a return point in your booking: airport, railway station, KTEL bus station, port or your location. That way you can drop it off just before you leave Thessaloniki.
 
 Q: What if I return the vehicle late?
 Up to 1 hour late is free of charge. After that, an extra day is charged. If you see you will be late, let us know.
@@ -105,7 +102,7 @@ Q: What do I do if there is an accident or damage?
 Call us immediately on [ΤΗΛΕΦΩΝΟ] and, if needed, the Police on 100. In an accident with another vehicle, fill in an accident report, take photos and keep the other driver's details. Don't admit liability or make agreements with third parties without telling us.
 
 Q: What about fines and tickets?
-They are paid by the driver, even if we receive them after the return. In Mykonos the Police often remove number plates for illegal parking. In that case the fine, the costs and the days the vehicle cannot be driven are charged. Only park where parking is allowed.
+They are paid by the driver, even if we receive them after the return. For illegal parking the traffic police may also remove the number plates. In that case the fine, the costs and the days the vehicle cannot be driven are charged. Only park where parking is allowed.
 
 ## Fuel, mileage and use
 
@@ -115,11 +112,11 @@ No. All rentals have unlimited mileage.
 Q: How much fuel should I return the vehicle with?
 The same level as when you picked it up. If fuel is missing, the missing amount is charged at the pump price, plus a refuelling fee.
 
-Q: Can I take the car to another island?
-Not without our prior written permission. The vehicles are used only in Mykonos, and taking them on a ferry without permission is not covered by the insurance.
+Q: Can I drive to Halkidiki or another city?
+Yes. You can drive anywhere on the Greek mainland, for example to Halkidiki, Mount Olympus, Vergina or Pella. Taking the car on a ferry or out of Greece needs our prior written permission; otherwise damage is not covered by the insurance.
 
 Q: Can I drive on dirt roads?
-With a 4x4, ATV or buggy, yes, on passable dirt roads. The other cars may only be driven on paved roads. No vehicle is allowed on sand, beaches or off-road.
+With a 4x4, yes, on passable dirt roads. The other cars may only be driven on paved roads. No vehicle is allowed on sand, beaches or off-road.
 
 Q: Is smoking or carrying pets allowed?
 Smoking is not allowed in any vehicle. Pets are carried only by prior arrangement and in a suitable carrier.
@@ -129,8 +126,8 @@ Smoking is not allowed in any vehicle. Pets are carried only by prior arrangemen
 Q: Do you have automatic cars?
 Yes: [ΑΥΤΟΜΑΤΑ]. As they are in high demand in summer, we recommend booking them early.
 
-Q: Which vehicle should I choose for Mykonos?
-For couples and the narrow streets of Mykonos Town, a [small car](/c/small). For families with luggage, a [large car](/c/large) or [SUV](/c/crossover-suv). For beaches and dirt roads, a [4x4](/c/4x4) or [ATV](/c/atv). For sunsets, a [convertible](/c/luxury-convertible). For groups of up to 9, a [VIP van](/c/vip-van).
+Q: Which car should I choose for Thessaloniki?
+For couples and the city centre, a [small car](/c/small). For families with luggage, a [family car](/c/large). For day trips to Halkidiki and Mount Olympus, an [SUV or 4x4](/c/crossover-suv). For drives along the seafront, a [convertible](/c/luxury-convertible). For groups of up to 9, a [VIP van](/c/vip-van).
 
 Q: Do you have child seats?
 Yes. A child seat for children aged 0–4 and a booster for children aged 4–12. Add them to your booking and you'll find them fitted in the car.
@@ -139,26 +136,32 @@ Q: Can I rent a car with a driver?
 Yes. Choose "Chauffeur" in the extras of your booking or send us a message. We have professional drivers with Mercedes V-Class, Mercedes Vito and Range Rover for transfers, nights out and events.
 
 Q+: Do you do airport transfers?
-Yes. With a Mercedes V-Class or Range Rover and a professional driver, from the airport and the ports to anywhere on the island. Choose "Chauffeur" in the extras or send us a WhatsApp message.
+Yes. With a Mercedes V-Class or Range Rover and a professional driver, from Thessaloniki Airport, the railway station and the port to anywhere in Thessaloniki. Choose "Chauffeur" in the extras or send us a WhatsApp message.
 
-## ATVs, buggies and scooters
+## Airport and arrival
 
-Q+: Are helmets included?
-Yes. Every ATV, buggy and scooter comes with a helmet for the rider and, on request, for the passenger, free of charge. Helmets are required by law.
+Q+: How far is the airport from Thessaloniki city centre?
+Thessaloniki Airport "Macedonia" (SKG) is about 15 kilometres from the city centre, 20 to 30 minutes by car depending on traffic. With a Vision car you set off as soon as you leave arrivals, with no taxi and no waiting.
 
-Q: Can children ride on an ATV or scooter?
-Children under 12 may not be carried on an ATV, buggy or scooter.
+Q: Where will you meet me at the airport?
+At arrivals, as soon as you come out of the baggage reclaim hall. Give us your flight number in the booking and we will wait for you even if your flight is delayed.
 
-Q: Is an ATV easy if I've never ridden one?
-At pickup we show you how it works and give you tips for the island's roads. Ride slowly on bends and dirt roads. If you don't feel confident, a buggy is more stable and has seat belts and a roll cage.
+Q: Can I leave the car at the airport before my flight?
+Yes. Choose "Airport" as the return point and tell us your flight time. Allow a little extra time for traffic on the ring road at rush hour.
 
-## Driving in Mykonos
+## Driving in Thessaloniki
 
-Q: Do I need a car in Mykonos?
-With your own vehicle you can go to any beach you like, whenever you like. Taxis in Mykonos are few, waits are long in July and August, and buses only cover some routes.
+Q: Do I need a car in Thessaloniki?
+The historic centre is easy to explore on foot, but with your own car you can easily reach Ano Poli, Kalamaria and Peraia, and take day trips to Halkidiki, Mount Olympus, Vergina and Pella whenever you like.
 
-Q: Where do I park in Mykonos Town?
-The centre of Mykonos Town is pedestrian. Park in the car parks on the edge of town, such as Fabrika and the old port, and walk in. Parking is easier with a scooter. Don't park where it's not allowed, as the Police remove number plates.
+Q: Where do I park in the city centre?
+On the main streets parking is controlled and must be paid as shown on the local signs. It is easier to find a space in a car park. Don't park where it's not allowed, on ramps or in bus lanes, as fines are high.
+
+Q: Are there tolls?
+Yes, on the motorways, for example the Egnatia Odos and the Athens–Thessaloniki motorway. Tolls are paid by the driver at the toll stations.
+
+Q: How far is Halkidiki?
+The first beaches of Kassandra are about an hour from Thessaloniki and Sithonia about an hour and a half to two hours, depending on traffic. On summer weekends, set off early in the morning.
 
 Q: What if the vehicle breaks down?
 Call us on [ΤΗΛΕΦΩΝΟ], 24 hours a day. If the breakdown is not your fault, we replace the vehicle as soon as possible, free of charge.

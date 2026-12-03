@@ -1,6 +1,6 @@
 @extends('site.layout')
-@section('title', $title.' · '.__('Vision Car Rentals Μύκονος'))
-@section('description', isset($html) ? __('Όροι και προϋποθέσεις ενοικίασης αυτοκινήτων, ATV, buggy και scooter της Vision στη Μύκονο: οδηγός, έγγραφα, κράτηση, ακύρωση, ασφάλεια και επιστροφή.') : __(':title της Vision Car Rentals για ενοικίαση αυτοκινήτων, ATV και scooter στη Μύκονο.', ['title' => $title]))
+@section('title', $title.' · '.__('Vision Car Rentals Θεσσαλονίκη'))
+@section('description', isset($html) ? __('Όροι και προϋποθέσεις ενοικίασης αυτοκινήτου της Vision στη Θεσσαλονίκη: οδηγός, έγγραφα, κράτηση, ακύρωση, ασφάλεια και επιστροφή.') : __(':title της Vision Car Rentals για ενοικίαση αυτοκινήτου στη Θεσσαλονίκη.', ['title' => $title]))
 @if(! $body)@section('robots', 'noindex,follow')@endif
 @section('body')
 @include('site.partials.header')

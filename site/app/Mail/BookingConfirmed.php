@@ -25,8 +25,8 @@ class BookingConfirmed extends Mailable
         $office = Setting::get('email');
 
         return new Envelope(
-            subject: "Η κράτησή σας {$this->booking->reference} επιβεβαιώθηκε · Vision Mykonos",
-            replyTo: $office ? [new Address($office, 'Vision Mykonos')] : [],
+            subject: "Η κράτησή σας {$this->booking->reference} επιβεβαιώθηκε · Vision Thessaloniki",
+            replyTo: $office ? [new Address($office, 'Vision Thessaloniki')] : [],
         );
     }
 

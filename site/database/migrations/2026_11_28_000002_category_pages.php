@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Category pages with the old site's addresses (/c/cars, /c/small, ... /c/scooters):
+     * Category pages with the old site's addresses (/c/cars, /c/small, ... /c/vip-van):
      * sub-categories under "Αυτοκίνητα", and texts for Google (H1, title, description, intro).
      */
     public function up(): void

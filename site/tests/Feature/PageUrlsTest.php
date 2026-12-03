@@ -33,12 +33,12 @@ class PageUrlsTest extends TestCase
 
     public function test_pages_answer_at_their_seo_addresses_and_old_ones_redirect_once(): void
     {
-        $this->get('/mikra-autokinita-mykonos')->assertOk()
-            ->assertSee('<link rel="canonical" href="'.url('/mikra-autokinita-mykonos').'">', false)
-            ->assertSee('hreflang="en" href="'.url('/en/small-car-rental-mykonos').'"', false)
+        $this->get('/mikra-autokinita-thessaloniki')->assertOk()
+            ->assertSee('<link rel="canonical" href="'.url('/mikra-autokinita-thessaloniki').'">', false)
+            ->assertSee('hreflang="en" href="'.url('/en/small-car-rental-thessaloniki').'"', false)
             ->assertSee('<html lang="el">', false);
-        $this->get('/en/small-car-rental-mykonos')->assertOk()->assertSee('<html lang="en">', false)
-            ->assertSee('hreflang="el" href="'.url('/mikra-autokinita-mykonos').'"', false);
+        $this->get('/en/small-car-rental-thessaloniki')->assertOk()->assertSee('<html lang="en">', false)
+            ->assertSee('hreflang="el" href="'.url('/mikra-autokinita-thessaloniki').'"', false);
         $this->get('/syxnes-erotiseis')->assertOk()->assertSee('Συχνές ερωτήσεις');
         $this->get('/en/faq')->assertOk();
         $this->get('/epikoinonia')->assertOk();
@@ -46,14 +46,16 @@ class PageUrlsTest extends TestCase
         $this->get('/en/privacy-policy')->assertOk();
 
         // Built-in addresses: one 301 to the new one, query string kept.
-        $this->get('/c/small?x=1')->assertStatus(301)->assertRedirect(url('/mikra-autokinita-mykonos?x=1'));
-        $this->get('/en/c/atv')->assertStatus(301)->assertRedirect(url('/en/atv-quad-rental-mykonos'));
+        $this->get('/c/small?x=1')->assertStatus(301)->assertRedirect(url('/mikra-autokinita-thessaloniki?x=1'));
+        $this->get('/en/c/crossover-suv')->assertStatus(301)->assertRedirect(url('/en/suv-rental-thessaloniki'));
         $this->get('/faqs')->assertStatus(301)->assertRedirect(url('/syxnes-erotiseis'));
         $this->get('/oroi')->assertStatus(301)->assertRedirect(url('/oroi-enoikiasis'));
-        // Old-site addresses go straight to the new page, not through the built-in one.
-        $this->get('/vehicles')->assertStatus(301)->assertRedirect(url('/enoikiasi-autokinitou-mykonos'));
-        $this->get('/en/car-rental-terms')->assertStatus(301)->assertRedirect(url('/en/rental-terms'));
-        $this->get('/transfer-mykonos')->assertStatus(302)->assertRedirect(url('/vip-van-mykonos'));
+        $this->get('/c/cars')->assertStatus(301)->assertRedirect(url('/enoikiasi-autokinitou-thessaloniki'));
+        // Mykonos-site addresses are not carried over, and the removed categories have no page.
+        $this->get('/vehicles')->assertNotFound();
+        $this->get('/en/car-rental-terms')->assertNotFound();
+        $this->get('/transfer-mykonos')->assertNotFound();
+        $this->get('/c/atv')->assertNotFound();
         $this->get('/den-yparxei')->assertNotFound();
         $this->get('/c/unknown')->assertNotFound();
         // The contact form still posts to its own address.
@@ -64,16 +66,17 @@ class PageUrlsTest extends TestCase
     {
         $home = $this->get('/')->assertOk()->getContent();
         $this->assertStringContainsString('href="'.url('/syxnes-erotiseis').'"', $home);
-        $this->assertStringContainsString('href="'.url('/enoikiasi-scooter-mykonos').'"', $home);
-        $this->assertStringNotContainsString('href="'.url('/c/scooters').'"', $home);
+        $this->assertStringContainsString('href="'.url('/enoikiasi-suv-thessaloniki').'"', $home);
+        $this->assertStringNotContainsString('href="'.url('/c/crossover-suv').'"', $home);
         $this->assertStringNotContainsString('href="'.url('/faqs').'"', $home);
 
         $xml = $this->get('/sitemap.xml')->getContent();
-        $this->assertStringContainsString('<loc>'.url('/mikra-autokinita-mykonos').'</loc>', $xml);
-        $this->assertStringContainsString('<loc>'.url('/en/small-car-rental-mykonos').'</loc>', $xml);
+        $this->assertStringContainsString('<loc>'.url('/mikra-autokinita-thessaloniki').'</loc>', $xml);
+        $this->assertStringContainsString('<loc>'.url('/en/small-car-rental-thessaloniki').'</loc>', $xml);
         $this->assertStringNotContainsString('/c/', $xml);
 
-        // FAQ answers written with "/c/4x4" follow the page.
+        // FAQ answers written with "/c/crossover-suv" follow the page.
+        $this->assertStringContainsString('href="'.url('/enoikiasi-suv-thessaloniki').'"', $this->get('/syxnes-erotiseis')->getContent());
         $faq = $this->get('/syxnes-erotiseis')->getContent();
         $this->assertDoesNotMatchRegularExpression('#href="[^"]*/c/[a-z0-9-]+"#', $faq);
     }
@@ -81,39 +84,39 @@ class PageUrlsTest extends TestCase
     public function test_admin_changes_an_address_and_the_old_one_keeps_working(): void
     {
         $this->get('/admin/urls')->assertRedirect();
-        $this->admin()->get('/admin/urls')->assertOk()->assertSee('Links σελίδων')->assertSee('mikra-autokinita-mykonos');
+        $this->admin()->get('/admin/urls')->assertOk()->assertSee('Links σελίδων')->assertSee('mikra-autokinita-thessaloniki');
 
         $urls = [];
         foreach (array_keys(PageUrls::pages()) as $page) {
             $urls[$page] = ['el' => PageUrls::custom($page, 'el') ?? '', 'en' => PageUrls::custom($page, 'en') ?? ''];
         }
         $urls['category:small']['el'] = '/Mikra-Autokinita/ ';   // cleaned to "mikra-autokinita"
-        $urls['category:atv']['en'] = 'quad-rental-mykonos';
+        $urls['category:vip-van']['en'] = 'minibus-rental-thessaloniki';
         $this->admin()->put('/admin/urls', ['urls' => $urls])->assertSessionHasNoErrors()->assertSessionHas('status');
 
         $this->get('/mikra-autokinita')->assertOk();
-        $this->get('/mikra-autokinita-mykonos')->assertStatus(301)->assertRedirect(url('/mikra-autokinita'));
+        $this->get('/mikra-autokinita-thessaloniki')->assertStatus(301)->assertRedirect(url('/mikra-autokinita'));
         $this->get('/c/small')->assertStatus(301)->assertRedirect(url('/mikra-autokinita'));
-        $this->get('/en/quad-rental-mykonos')->assertOk();
-        $this->get('/en/atv-quad-rental-mykonos')->assertStatus(301)->assertRedirect(url('/en/quad-rental-mykonos'));
+        $this->get('/en/minibus-rental-thessaloniki')->assertOk();
+        $this->get('/en/vip-van-rental-thessaloniki')->assertStatus(301)->assertRedirect(url('/en/minibus-rental-thessaloniki'));
 
         // Change again: the first old address now goes straight to the newest (one hop).
-        $urls['category:small']['el'] = 'mikra-amaxia-mykonos';
+        $urls['category:small']['el'] = 'mikra-amaxia-thessaloniki';
         $this->admin()->put('/admin/urls', ['urls' => $urls])->assertSessionHasNoErrors();
-        $this->get('/mikra-autokinita-mykonos')->assertRedirect(url('/mikra-amaxia-mykonos'));
-        $this->get('/mikra-autokinita')->assertRedirect(url('/mikra-amaxia-mykonos'));
-        $this->assertSame(2, (int) DB::table('redirects')->where('from_path', 'mikra-autokinita-mykonos')->value('hits'));
+        $this->get('/mikra-autokinita-thessaloniki')->assertRedirect(url('/mikra-amaxia-thessaloniki'));
+        $this->get('/mikra-autokinita')->assertRedirect(url('/mikra-amaxia-thessaloniki'));
+        $this->assertSame(2, (int) DB::table('redirects')->where('from_path', 'mikra-autokinita-thessaloniki')->value('hits'));
 
         // Going back to an older address works, and its redirect steps aside.
-        $urls['category:small']['el'] = 'mikra-autokinita-mykonos';
+        $urls['category:small']['el'] = 'mikra-autokinita-thessaloniki';
         $this->admin()->put('/admin/urls', ['urls' => $urls])->assertSessionHasNoErrors();
-        $this->get('/mikra-autokinita-mykonos')->assertOk();
-        $this->get('/mikra-amaxia-mykonos')->assertRedirect(url('/mikra-autokinita-mykonos'));
+        $this->get('/mikra-autokinita-thessaloniki')->assertOk();
+        $this->get('/mikra-amaxia-thessaloniki')->assertRedirect(url('/mikra-autokinita-thessaloniki'));
 
         // Two pages swap addresses in one save.
-        [$urls['category:buggies']['el'], $urls['category:scooters']['el']] = [$urls['category:scooters']['el'], $urls['category:buggies']['el']];
+        [$urls['category:vip-van']['el'], $urls['category:luxury-convertible']['el']] = [$urls['category:luxury-convertible']['el'], $urls['category:vip-van']['el']];
         $this->admin()->put('/admin/urls', ['urls' => $urls])->assertSessionHasNoErrors();
-        $this->get('/enoikiasi-scooter-mykonos')->assertOk()->assertSee('Buggy');
+        $this->get('/vip-van-thessaloniki')->assertOk()->assertSee('Mini Cooper Cabrio</h3>', false)->assertDontSee('Mercedes Vito</h3>', false);
 
         // Empty = built-in address again.
         $urls['faq']['el'] = '';
@@ -133,7 +136,7 @@ class PageUrlsTest extends TestCase
             ['category:small', 'el', 'images'],
             ['category:small', 'el', 'μικρά'],
             ['category:small', 'el', 'two words'],
-            ['category:small', 'el', 'enoikiasi-atv-gourouna-mykonos'],   // another page has it
+            ['category:small', 'el', 'enoikiasi-suv-thessaloniki'],      // another page has it
             ['category:small', 'el', 'faqs'],                             // built-in address of the FAQ
             ['contact', 'en', 'terms'],
         ];
@@ -142,15 +145,15 @@ class PageUrlsTest extends TestCase
             $urls[$page][$locale] = $value;
             $this->admin()->put('/admin/urls', ['urls' => $urls])->assertSessionHasErrors("urls.$page.$locale");
         }
-        $this->get('/mikra-autokinita-mykonos')->assertOk();
+        $this->get('/mikra-autokinita-thessaloniki')->assertOk();
     }
 
     public function test_admin_adds_and_removes_a_redirect(): void
     {
-        $this->admin()->post('/admin/urls/redirects', ['from_path' => 'https://visionrentacar.gr/Palia-Selida/', 'to_path' => '/c/atv', 'code' => '301'])
+        $this->admin()->post('/admin/urls/redirects', ['from_path' => 'https://visionrentacar.gr/Palia-Selida/', 'to_path' => '/c/crossover-suv', 'code' => '301'])
             ->assertSessionHasNoErrors();
         // Stored against the page's current address.
-        $this->get('/palia-selida')->assertStatus(301)->assertRedirect(url('/enoikiasi-atv-gourouna-mykonos'));
+        $this->get('/palia-selida')->assertStatus(301)->assertRedirect(url('/enoikiasi-suv-thessaloniki'));
 
         $this->admin()->post('/admin/urls/redirects', ['from_path' => '/syxnes-erotiseis', 'to_path' => '/', 'code' => '301'])->assertSessionHasErrors('from_path');
         $this->admin()->post('/admin/urls/redirects', ['from_path' => '/loop', 'to_path' => '/loop', 'code' => '301'])->assertSessionHasErrors('to_path');
@@ -162,7 +165,7 @@ class PageUrlsTest extends TestCase
 
     public function test_slugify_matches_greeklish_rules(): void
     {
-        $this->assertSame('enoikiasi-atv-gourounas-sti-mykono', PageUrls::slugify('Ενοικίαση ATV (γουρούνας) στη Μύκονο'));
+        $this->assertSame('enoikiasi-suv-tzip-sti-thessaloniki', PageUrls::slugify('Ενοικίαση SUV (τζιπ) στη Θεσσαλονίκη'));
         $this->assertSame('cabrio-polyteli-avtokinita', PageUrls::slugify('Cabrio & Πολυτελή Αυτοκίνητα'));
     }
 }

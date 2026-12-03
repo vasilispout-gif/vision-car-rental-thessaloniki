@@ -40,9 +40,7 @@ Route::prefix('en')->name('en.')->middleware('locale:en')->group(fn () => $pages
 Route::get('availability', [SiteController::class, 'availability'])->middleware('throttle:60,1')->name('availability');
 Route::post('booking', [BookingRequestController::class, 'store'])->middleware('throttle:booking')->name('booking.store');
 
-// Addresses of the old visionrentacar.gr are in the redirects table (admin → Links σελίδων).
-Route::get('blog/{post}', fn () => redirect('/', 302))->where('post', '[a-z0-9-]+');
-Route::get('en/blog/{post}', fn () => redirect('/en', 302))->where('post', '[a-z0-9-]+');
+// Redirects (e.g. from an older site) are added in admin → Links σελίδων.
 Route::get('sitemap.xml', [SiteController::class, 'sitemap'])->name('sitemap');
 Route::get('robots.txt', [SiteController::class, 'robots'])->name('robots');
 

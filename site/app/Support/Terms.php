@@ -41,7 +41,7 @@ class Terms
             ! empty($s['company_mhte']) ? ($en ? 'GNTO licence (MHTE): ' : 'Αρ. ΜΗΤΕ / Ειδικού Σήματος ΕΟΤ: ').$s['company_mhte'] : null,
         ])->filter()->implode(' · ');
         $onContract = $en ? 'as stated in the rental agreement for each vehicle' : 'όπως αναγράφεται στο μισθωτήριο για κάθε όχημα';
-        $address = $en ? (($s['address_en'] ?? null) ?: 'Ornos, 84600 Mykonos, Greece') : ($s['address'] ?? 'Ορνός, 84600 Μύκονος');
+        $address = $en ? (($s['address_en'] ?? null) ?: 'Thessaloniki, Greece') : (($s['address'] ?? null) ?: 'Θεσσαλονίκη');
 
         return strtr($text, [
             '[ΣΤΟΙΧΕΙΑ_ΕΤΑΙΡΕΙΑΣ]' => $company,

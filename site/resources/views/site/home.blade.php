@@ -1,8 +1,7 @@
 @extends('site.layout')
 @push('head')
 {{-- First hero photo: start downloading it before the script builds the slider (faster first paint). --}}
-<link rel="preload" as="image" type="image/webp" href="{{ asset('images/site/h-sunset.webp') }}" media="(min-width: 861px)" fetchpriority="high">
-<link rel="preload" as="image" type="image/webp" href="{{ asset('images/site/m-windmill.webp') }}" media="(max-width: 860px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="{{ asset('images/site/h-sunset.webp') }}" fetchpriority="high">
 @php
   $faq = \App\Support\Faq::home();   // questions marked Q+ in Ρυθμίσεις → Συχνές ερωτήσεις
   $schema = [
@@ -10,20 +9,20 @@
     '@graph' => [
       [
         '@type' => 'AutoRental', '@id' => url('/').'#business',
-        'name' => 'Vision Car Rentals Mykonos', 'alternateName' => [$s['business_name'], 'Vision Rent a Car Mykonos'],
-        'description' => __('Ενοικίαση αυτοκινήτων, ATV, buggy και scooter και transfers στη Μύκονο, με παράδοση στο αεροδρόμιο, στο λιμάνι και στο ξενοδοχείο.'),
+        'name' => 'Vision Car Rentals Thessaloniki', 'alternateName' => array_values(array_unique([$s['business_name'], 'Vision Rent a Car Thessaloniki'])),
+        'description' => __('Ενοικίαση αυτοκινήτου και transfers στη Θεσσαλονίκη, με παράδοση στο αεροδρόμιο Μακεδονία, στον σταθμό, στο λιμάνι, στο ξενοδοχείο ή στο σπίτι σας.'),
         'url' => lroute('home'), 'telephone' => $s['phone'], 'email' => $s['email'],
         'logo' => asset('images/logo.png'),
-        'image' => [asset('images/site/og.jpg'), asset('images/site/shop.webp')],
-        'address' => ['@type' => 'PostalAddress', 'streetAddress' => __('Ορνός'), 'addressLocality' => __('Μύκονος'), 'postalCode' => '84600', 'addressRegion' => __('Νότιο Αιγαίο'), 'addressCountry' => 'GR'],
-        'geo' => ['@type' => 'GeoCoordinates', 'latitude' => 37.4245, 'longitude' => 25.3216],
+        'image' => [asset('images/site/og.jpg')],
+        'address' => ['@type' => 'PostalAddress', 'addressLocality' => __('Θεσσαλονίκη'), 'addressRegion' => __('Κεντρική Μακεδονία'), 'addressCountry' => 'GR'],
+        'geo' => ['@type' => 'GeoCoordinates', 'latitude' => (float) ($s['map_lat'] ?? 40.6401), 'longitude' => (float) ($s['map_lng'] ?? 22.9444)],
         'openingHoursSpecification' => [['@type' => 'OpeningHoursSpecification',
           'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], 'opens' => '00:00', 'closes' => '23:59']],
-        'areaServed' => ['@type' => 'Place', 'name' => __('Μύκονος')],
+        'areaServed' => [['@type' => 'City', 'name' => __('Θεσσαλονίκη')], ['@type' => 'Airport', 'name' => __('Αεροδρόμιο Θεσσαλονίκης «Μακεδονία»'), 'iataCode' => 'SKG']],
         'currenciesAccepted' => 'EUR',
         'sameAs' => array_values(array_filter([$s['instagram'] ?? null, $s['facebook'] ?? null])),
       ],
-      ['@type' => 'WebSite', '@id' => url('/').'#website', 'url' => url('/'), 'name' => 'Vision Car Rentals Mykonos', 'inLanguage' => \App\Support\Locale::current(), 'publisher' => ['@id' => url('/').'#business']],
+      ['@type' => 'WebSite', '@id' => url('/').'#website', 'url' => url('/'), 'name' => 'Vision Car Rentals Thessaloniki', 'inLanguage' => \App\Support\Locale::current(), 'publisher' => ['@id' => url('/').'#business']],
     ],
   ];
 @endphp
@@ -34,7 +33,7 @@
   @include('site.partials.header', ['home' => true])
 
   <main id="view-home">
-    <section class="hero" aria-label="Vision Mykonos">
+    <section class="hero" aria-label="Vision Thessaloniki">
       <div class="slider" id="slider" role="region" aria-roledescription="carousel" aria-label="{{ __('Προβολές') }}">
         <div class="slides" id="slides"></div>
         <div class="slider-ui"><div class="wrap">
@@ -58,10 +57,10 @@
             <button class="btn btn-primary" type="submit">{{ __('Δείτε οχήματα') }} <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
             <div class="addr-row" id="addr-row" hidden>
               <div class="field" id="addr-pick-wrap" hidden><label for="s-pick-addr">{{ __('Τοποθεσία παραλαβής') }}</label>
-                <div class="ac"><input class="control" id="s-pick-addr" autocomplete="off" placeholder="{{ __('Αναζητήστε ξενοδοχείο, βίλα, παραλία ή διεύθυνση') }}" role="combobox" aria-expanded="false" aria-controls="ac-pick"><ul class="ac-list" id="ac-pick" role="listbox" hidden></ul></div>
+                <div class="ac"><input class="control" id="s-pick-addr" autocomplete="off" placeholder="{{ __('Αναζητήστε ξενοδοχείο, περιοχή ή διεύθυνση') }}" role="combobox" aria-expanded="false" aria-controls="ac-pick"><ul class="ac-list" id="ac-pick" role="listbox" hidden></ul></div>
                 <a class="map-link" id="map-pick" target="_blank" rel="noopener" hidden>{{ __('Δείτε την τοποθεσία στο Google Maps ↗') }}</a></div>
               <div class="field" id="addr-ret-wrap" hidden><label for="s-ret-addr">{{ __('Τοποθεσία επιστροφής') }}</label>
-                <div class="ac"><input class="control" id="s-ret-addr" autocomplete="off" placeholder="{{ __('Αναζητήστε ξενοδοχείο, βίλα, παραλία ή διεύθυνση') }}" role="combobox" aria-expanded="false" aria-controls="ac-ret"><ul class="ac-list" id="ac-ret" role="listbox" hidden></ul></div>
+                <div class="ac"><input class="control" id="s-ret-addr" autocomplete="off" placeholder="{{ __('Αναζητήστε ξενοδοχείο, περιοχή ή διεύθυνση') }}" role="combobox" aria-expanded="false" aria-controls="ac-ret"><ul class="ac-list" id="ac-ret" role="listbox" hidden></ul></div>
                 <a class="map-link" id="map-ret" target="_blank" rel="noopener" hidden>{{ __('Δείτε την τοποθεσία στο Google Maps ↗') }}</a></div>
             </div>
             <p class="search-err" id="search-err" hidden></p>
@@ -79,12 +78,12 @@
 
     <section class="section" id="types" style="padding-bottom:0">
       <div class="wrap">
-        <div class="section-head"><div><p class="eyebrow">Vision Mykonos</p><h2 class="disp section-title">{{ __('Τι θα οδηγήσετε;') }}</h2></div>
-          <p class="section-lead">{{ __('Από Range Rover και Jeep μέχρι ATV, buggy και scooter. Επιλέξτε τον τρόπο που θα ζήσετε το νησί.') }}</p></div>
+        <div class="section-head"><div><p class="eyebrow">Vision Thessaloniki</p><h2 class="disp section-title">{{ __('Τι θα οδηγήσετε;') }}</h2></div>
+          <p class="section-lead">{{ __('Από μικρά αυτοκίνητα για το κέντρο μέχρι SUV για τη Χαλκιδική και VIP Van για μεγάλες παρέες. Διαλέξτε αυτό που σας ταιριάζει.') }}</p></div>
         <div class="types">
-          <button type="button" class="type" data-type="car"><img src="{{ asset('images/site') }}/t-cars.webp" alt="{{ __('Ενοικίαση αυτοκινήτων στη Μύκονο') }}" loading="lazy"><div class="type-body"><div><h3>{{ __('Αυτοκίνητα') }}</h3><p>{{ __('SUV, 4x4, cabrio, μικρά και VIP Van') }}</p></div><span class="arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
-          <button type="button" class="type" data-type="atv"><img src="{{ asset('images/site') }}/t-atv.webp" alt="{{ __('ATV και buggy στη Μύκονο') }}" loading="lazy" style="object-position:50% 40%"><div class="type-body"><div><h3>ATV &amp; Buggy</h3><p>{{ __('CFMOTO και Polaris RZR για κάθε παραλία') }}</p></div><span class="arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
-          <button type="button" class="type" data-type="moto"><img src="{{ asset('images/site') }}/t-moto.webp" alt="{{ __('Scooter στη Μύκονο') }}" loading="lazy"><div class="type-body"><div><h3>Scooter</h3><p>{{ __('Εύκολο παρκάρισμα στη Χώρα') }}</p></div><span class="arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
+          <button type="button" class="type" data-go="fleet" data-cat="small"><img src="{{ asset('images/fleet/c3-1.webp') }}" alt="{{ __('Μικρό αυτοκίνητο για ενοικίαση στη Θεσσαλονίκη') }}" loading="lazy"><div class="type-body"><div><h3>{{ __('Αυτοκίνητα πόλης') }}</h3><p>{{ __('Μικρά και οικονομικά, για εύκολο παρκάρισμα στο κέντρο') }}</p></div><span class="arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
+          <button type="button" class="type" data-go="fleet" data-cat="crossover-suv"><img src="{{ asset('images/fleet/wrangler-1.webp') }}" alt="{{ __('Jeep Wrangler για ενοικίαση στη Θεσσαλονίκη') }}" loading="lazy"><div class="type-body"><div><h3>SUV &amp; 4x4</h3><p>{{ __('Για εκδρομές στη Χαλκιδική και στον Όλυμπο') }}</p></div><span class="arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
+          <button type="button" class="type" data-go="fleet" data-cat="vip-van"><img src="{{ asset('images/fleet/vito-1.webp') }}" alt="{{ __('Mercedes Vito για ενοικίαση στη Θεσσαλονίκη') }}" loading="lazy"><div class="type-body"><div><h3>VIP Van</h3><p>{{ __('Mercedes V-Class και Vito, με ή χωρίς οδηγό') }}</p></div><span class="arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
         </div>
       </div>
     </section>
@@ -107,11 +106,7 @@
           <p class="section-lead">{{ __('Πείτε μας τι θέλετε να οδηγήσετε, πόσοι είστε και για πόσες ημέρες. Σας δείχνουμε τις καλύτερες επιλογές.') }}</p></div>
         <div class="finder-grid">
           <form class="panel" id="finder-form" novalidate>
-            <fieldset><legend>{{ __('Όχημα') }}</legend><div class="seg">
-              <label><input type="radio" name="vtype" value="car" checked><span>{{ __('Αυτοκίνητο') }}</span></label>
-              <label><input type="radio" name="vtype" value="atv"><span>ATV/Buggy</span></label>
-              <label><input type="radio" name="vtype" value="moto"><span>Scooter</span></label>
-            </div></fieldset>
+            <input type="hidden" name="vtype" value="car">
             <fieldset><legend>{{ __('Άτομα') }}</legend><div class="seg">
               <label><input type="radio" name="ppl" value="2" checked><span>1–2</span></label>
               <label><input type="radio" name="ppl" value="4"><span>3–4</span></label>
@@ -134,22 +129,13 @@
       </div>
     </section>
 
-    <section class="section" id="reels">
-      <div class="wrap">
-        <div class="section-head"><div><p class="eyebrow">@@vision_car_rental</p><h2 class="disp section-title">{{ __('Η Μύκονος σε βίντεο') }}</h2></div>
-          <a class="btn btn-ghost" href="{{ $s['instagram'] }}" target="_blank" rel="noopener">{{ __('Ακολουθήστε μας στο Instagram') }}</a></div>
-        <div class="reels" id="reel-list"></div>
-      </div>
-    </section>
-
     <section class="section band" id="services">
       <div class="wrap">
-        <div class="section-head"><div><p class="eyebrow">{{ __('Υπηρεσίες') }}</p><h2 class="disp section-title">Car rentals · ATVs · Transfers</h2></div>
-          <p class="section-lead">{{ __('Ό,τι χρειάζεστε για να κινηθείτε στη Μύκονο, από την άφιξη μέχρι την αναχώρηση.') }}</p></div>
-        <div class="svc-grid">
-          <article class="svc"><img src="{{ asset('images/site') }}/s-cars.webp" alt="{{ __('Range Rover και Jeep στον φάρο του Αρμενιστή') }}" loading="lazy"><div class="svc-body"><h3>{{ __('Ενοικίαση αυτοκινήτων') }}</h3><p>{{ __('Από μικρά αυτοκίνητα για τη Χώρα μέχρι Range Rover, Jeep και cabrio για τις πιο όμορφες διαδρομές.') }}</p><button type="button" class="btn btn-primary btn-sm" data-type="car">{{ __('Δείτε τα αυτοκίνητα') }}</button></div></article>
-          <article class="svc"><img src="{{ asset('images/site') }}/s-atv.webp" alt="{{ __('Ζευγάρι σε ATV CFMOTO στην παραλία') }}" loading="lazy" style="object-position:50% 35%"><div class="svc-body"><h3>ATV &amp; Buggy</h3><p>{{ __('Η πιο διασκεδαστική επιλογή για τις παραλίες και τους χωματόδρομους του νησιού. Κράνη μαζί.') }}</p><button type="button" class="btn btn-line btn-sm" data-type="atv">{{ __('Δείτε τα ATV') }}</button></div></article>
-          <article class="svc"><img src="{{ asset('images/site') }}/s-transfer.webp" alt="{{ __('Οδηγός της Vision δίπλα σε Mercedes V-Class στο αεροδρόμιο') }}" loading="lazy" style="object-position:50% 30%"><div class="svc-body"><h3>Transfers</h3><p>{{ __('Μεταφορές με Mercedes V-Class και Range Rover από το αεροδρόμιο και τα λιμάνια, με επαγγελματία οδηγό.') }}</p><button type="button" class="btn btn-line btn-sm" data-go="book" data-pick-loc="airport" data-chauffeur="1">{{ __('Κλείστε transfer') }}</button></div></article>
+        <div class="section-head"><div><p class="eyebrow">{{ __('Υπηρεσίες') }}</p><h2 class="disp section-title">Car rentals · Transfers</h2></div>
+          <p class="section-lead">{{ __('Ό,τι χρειάζεστε για να κινηθείτε στη Θεσσαλονίκη, από την άφιξη μέχρι την αναχώρηση.') }}</p></div>
+        <div class="svc-grid svc-grid-2">
+          <article class="svc"><img src="{{ asset('images/site') }}/s-cars.webp" alt="{{ __('Range Rover Sport και Jeep Wrangler της Vision') }}" loading="lazy"><div class="svc-body"><h3>{{ __('Ενοικίαση αυτοκινήτων') }}</h3><p>{{ __('Από μικρά αυτοκίνητα για το κέντρο της πόλης μέχρι Range Rover, Jeep και cabrio για εκδρομές στη Χαλκιδική και στον Όλυμπο.') }}</p><button type="button" class="btn btn-primary btn-sm" data-type="car">{{ __('Δείτε τα αυτοκίνητα') }}</button></div></article>
+          <article class="svc"><img src="{{ asset('images/site') }}/s-transfer.webp" alt="{{ __('Οδηγός της Vision δίπλα σε Mercedes V-Class') }}" loading="lazy" style="object-position:50% 30%"><div class="svc-body"><h3>Transfers</h3><p>{{ __('Μεταφορές με Mercedes V-Class και Range Rover από το αεροδρόμιο Μακεδονία, τον σταθμό και το λιμάνι, με επαγγελματία οδηγό.') }}</p><button type="button" class="btn btn-line btn-sm" data-go="book" data-pick-loc="airport" data-chauffeur="1">{{ __('Κλείστε transfer') }}</button></div></article>
         </div>
       </div>
     </section>
@@ -161,7 +147,7 @@
         <ol class="steps-how">
           <li><h3>{{ __('Κάνετε κράτηση online') }}</h3><p>{{ __('Επιλέγετε όχημα, ημερομηνίες, σημείο παράδοσης και πρόσθετα. Δεν ζητάμε κάρτα.') }}</p></li>
           <li><h3>{{ __('Πληρώνετε προκαταβολή') }}</h3><p>{{ __('Επιβεβαιώνουμε τη διαθεσιμότητα και την τελική τιμή και σας στέλνουμε email για μια μικρή προκαταβολή. Μόλις πληρωθεί, λαμβάνετε το προσυμβόλαιο.') }}</p><span class="viva-tag"><svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>{{ __('Πληρωμή μέσω Viva Wallet') }}</span></li>
-          <li><h3>{{ __('Σας παραδίδουμε το όχημα') }}</h3><p>{{ __('Στην ώρα σας, στο σημείο που διαλέξατε, καθαρό και έτοιμο για το νησί.') }}</p></li>
+          <li><h3>{{ __('Σας παραδίδουμε το όχημα') }}</h3><p>{{ __('Στην ώρα σας, στο σημείο που διαλέξατε, καθαρό και έτοιμο για τον δρόμο.') }}</p></li>
         </ol>
       </div>
     </section>
@@ -169,7 +155,7 @@
     <section class="section" id="locations" style="padding-top:0">
       <div class="wrap">
         <div class="section-head"><div><p class="eyebrow">{{ __('Σημεία παράδοσης') }}</p><h2 class="disp section-title">{{ __('Εκεί που φτάνετε') }}</h2></div>
-          <p class="section-lead">{{ __('Παραδίδουμε και παραλαμβάνουμε το όχημα όπου σας βολεύει σε όλη τη Μύκονο.') }}</p></div>
+          <p class="section-lead">{{ __('Παραδίδουμε και παραλαμβάνουμε το αυτοκίνητο όπου σας βολεύει σε όλη τη Θεσσαλονίκη, 24 ώρες το 24ωρο.') }}</p></div>
         <div class="locs" id="locs">
           @foreach($data['locations'] as $l)<div class="loc"><h3>{{ $l['name'] }}</h3><p>{{ $l['note'] }}</p></div>@endforeach
         </div>
@@ -178,11 +164,11 @@
 
     <section class="section">
       <div class="wrap shop">
-        <div class="ph"><img src="{{ asset('images/site') }}/shop.webp" alt="{{ __('Το κατάστημα της Vision στον Ορνό με scooter και ATV') }}" loading="lazy"></div>
+        <div class="ph"><img src="{{ asset('images/fleet/rrsport-1.webp') }}" alt="{{ __('Range Rover Sport της Vision, έτοιμο για παράδοση') }}" loading="lazy"></div>
         <div>
-          <p class="eyebrow">{{ __('Το κατάστημά μας') }}</p>
-          <h2 class="disp section-title">{{ __('Στον Ορνό, δίπλα στη θάλασσα') }}</h2>
-          <p>{{ __('Περάστε από το κατάστημά μας στον Ορνό για να παραλάβετε το όχημά σας, να διαλέξετε κράνος ή να ρωτήσετε για τις καλύτερες διαδρομές του νησιού. Ή μείνετε εκεί που είστε και σας φέρνουμε το όχημα.') }}</p>
+          <p class="eyebrow">{{ __('Παράδοση 24/7') }}</p>
+          <h2 class="disp section-title">{{ __('Παράδοση όπου βρίσκεστε στη Θεσσαλονίκη') }}</h2>
+          <p>{{ __('Δεν χρειάζεται να πάτε σε κατάστημα. Σας φέρνουμε το αυτοκίνητο όπου βρίσκεστε στη Θεσσαλονίκη, 24 ώρες το 24ωρο: στο αεροδρόμιο Μακεδονία, στον σιδηροδρομικό σταθμό, στο ΚΤΕΛ, στο λιμάνι, στο ξενοδοχείο ή στο σπίτι σας, από το κέντρο και την Καλαμαριά μέχρι το Πανόραμα και τη Θέρμη. Στο τέλος της ενοικίασης το παραλαμβάνουμε από εκεί που σας βολεύει.') }}</p>
           <div class="actions"><a class="btn btn-primary" href="#book">{{ __('Κάντε κράτηση') }}</a><a class="btn btn-ghost" href="https://api.whatsapp.com/send?phone={{ $s['whatsapp'] }}" target="_blank" rel="noopener">{{ __('Στείλτε μας μήνυμα') }}</a></div>
         </div>
       </div>
@@ -201,7 +187,7 @@
 
     <section class="cta-band">
       <img src="{{ asset('images/site') }}/h-sunset.webp" alt="" loading="lazy">
-      <div class="wrap"><h2 class="disp">{{ __('Η Μύκονος σας περιμένει.') }}</h2><a class="btn btn-primary" href="#book">{{ __('Ελέγξτε διαθεσιμότητα') }}</a></div>
+      <div class="wrap"><h2 class="disp">{{ __('Η Θεσσαλονίκη σας περιμένει.') }}</h2><a class="btn btn-primary" href="#book">{{ __('Ελέγξτε διαθεσιμότητα') }}</a></div>
     </section>
   </main>
 

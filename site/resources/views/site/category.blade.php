@@ -1,6 +1,6 @@
 @extends('site.layout')
 @section('title', \App\Support\Locale::field($category, 'meta_title') ?: \App\Support\Locale::field($category, 'h1').' | Vision Car Rentals')
-@section('description', \App\Support\Locale::field($category, 'meta_description') ?: __('Ενοικίαση :name στη Μύκονο με παράδοση στο αεροδρόμιο, στο λιμάνι και στο ξενοδοχείο σας.', ['name' => \App\Support\Locale::field($category, 'name')]))
+@section('description', \App\Support\Locale::field($category, 'meta_description') ?: __('Ενοικίαση :name στη Θεσσαλονίκη με παράδοση στο αεροδρόμιο, στον σταθμό, στο ξενοδοχείο ή στο σπίτι σας.', ['name' => \App\Support\Locale::field($category, 'name')]))
 @php
   $crumbs = array_values(array_filter([
     [__('Αρχική'), lroute('home')],
@@ -33,8 +33,8 @@
         </ol></nav>
         <div class="cat-head">
           <div>
-            <p class="eyebrow">Vision Mykonos · {{ $category->parent ? \App\Support\Locale::field($category->parent, 'name').' · ' : '' }}{{ \App\Support\Locale::field($category, 'name') }}</p>
-            <h1 class="disp section-title">{{ \App\Support\Locale::field($category, 'h1') ?: __('Ενοικίαση :name στη Μύκονο', ['name' => \App\Support\Locale::field($category, 'name')]) }}</h1>
+            <p class="eyebrow">Vision Thessaloniki · {{ $category->parent ? \App\Support\Locale::field($category->parent, 'name').' · ' : '' }}{{ \App\Support\Locale::field($category, 'name') }}</p>
+            <h1 class="disp section-title">{{ \App\Support\Locale::field($category, 'h1') ?: __('Ενοικίαση :name στη Θεσσαλονίκη', ['name' => \App\Support\Locale::field($category, 'name')]) }}</h1>
             @if($paras)<p class="intro-lead">{{ $paras[0] }}</p>@endif
             <div class="actions" style="margin-top:1.4rem"><a class="btn btn-primary" href="{{ lroute('home') }}/#book">{{ __('Ελέγξτε διαθεσιμότητα') }}</a>
               <a class="btn btn-ghost" href="https://api.whatsapp.com/send?phone={{ $s['whatsapp'] }}" target="_blank" rel="noopener">{{ __('Ρωτήστε μας στο WhatsApp') }}</a></div>
@@ -70,7 +70,7 @@
 
     <section class="cta-band">
       <img src="{{ asset('images/site') }}/h-sunset.webp" alt="" loading="lazy">
-      <div class="wrap"><h2 class="disp">{{ __('Παράδοση όπου βρίσκεστε στη Μύκονο.') }}</h2><a class="btn btn-primary" href="{{ lroute('home') }}/#book">{{ __('Κάντε κράτηση') }}</a></div>
+      <div class="wrap"><h2 class="disp">{{ __('Παράδοση όπου βρίσκεστε στη Θεσσαλονίκη.') }}</h2><a class="btn btn-primary" href="{{ lroute('home') }}/#book">{{ __('Κάντε κράτηση') }}</a></div>
     </section>
   </main>
 

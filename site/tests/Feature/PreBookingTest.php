@@ -31,7 +31,7 @@ class PreBookingTest extends TestCase
         Setting::put('deposit_percent', '30');
         Setting::put('terms_el', "1. Ελάχιστη ηλικία οδηγού 21 ετών.\n2. Επιστροφή με το ίδιο καύσιμο.");
         $this->staff = User::create(['name' => 'Staff', 'email' => 's@v.local', 'password' => 'x', 'role' => 'staff', 'is_active' => true]);
-        $office = Location::where('slug', 'office')->value('id');
+        $office = Location::where('slug', 'airport')->value('id');
         $c = Customer::create(['first_name' => 'Anna', 'last_name' => 'Schmidt', 'email' => 'anna@example.com', 'phone_prefix' => '+49', 'phone' => '151000', 'id_number' => 'C01X00T47']);
         $from = now()->addDays(3)->setTime(10, 0);
         $this->b = Booking::create([

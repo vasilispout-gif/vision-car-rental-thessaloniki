@@ -14,21 +14,21 @@ class DatabaseSeeder extends Seeder
         $this->call(FleetSeeder::class);
 
         $settings = [
-            'business_name' => 'Vision Car Rentals · ATVs · Transfers',
-            'phone' => '+30 698 089 8150',      // Mykonos (main)
+            'business_name' => 'Vision Car Rentals Thessaloniki',
+            'phone' => '+30 698 089 8150',      // main, 24/7
             'phone2' => '+30 698 297 2504',
             'whatsapp' => '306982972504',
             'email' => 'visionmykonos@gmail.com',
             'notify_email' => 'visionmykonos@gmail.com',
             'deposit_percent' => '30',
-            'address' => 'Ορνός, 84600 Μύκονος',
-            'gtm_id' => 'GTM-NK8WZSWF',
-            'address_en' => 'Ornos, 84600 Mykonos, Greece',
-            'map_lat' => '37.4245',
-            'map_lng' => '25.3216',
+            'address' => 'Θεσσαλονίκη',
+            'gtm_id' => '',                     // the old site's container is not reused; add the new one in the admin
+            'address_en' => 'Thessaloniki, Greece',
+            'map_lat' => '40.6401',
+            'map_lng' => '22.9444',
             'instagram' => 'https://www.instagram.com/vision_car_rental/',
             'facebook' => 'https://web.facebook.com/visionrentacars/',
-            'booking_prefix' => 'VSN',
+            'booking_prefix' => 'VTH',
         ];
         foreach ($settings as $key => $value) {
             Setting::put($key, $value);

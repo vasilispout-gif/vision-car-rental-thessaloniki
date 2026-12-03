@@ -17,7 +17,7 @@ class PlanningTest extends TestCase
 
     private function booking(string $slug, $from, $to, string $status = 'paid', string $last = 'Testopoulos'): Booking
     {
-        $office = Location::where('slug', 'office')->value('id');
+        $office = Location::where('slug', 'airport')->value('id');
 
         return Booking::create([
             'reference' => Booking::nextReference(), 'customer_id' => Customer::create(['first_name' => 'T', 'last_name' => $last, 'phone' => '69'.str_pad((string) mt_rand(0, 99999999), 8, '0', STR_PAD_LEFT)])->id,

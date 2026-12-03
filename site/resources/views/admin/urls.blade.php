@@ -8,11 +8,11 @@
 <details class="card urls-tips">
   <summary class="card-head"><h2>Κανόνες για καλό SEO</h2><span class="hint">πατήστε για να τους δείτε</span></summary>
   <div class="card-body"><ul>
-    <li><b>Σύντομο και περιγραφικό</b>, με τις λέξεις που ψάχνει ο πελάτης: <code>enoikiasi-atv-mykonos</code>, όχι <code>selida-3</code>.</li>
+    <li><b>Σύντομο και περιγραφικό</b>, με τις λέξεις που ψάχνει ο πελάτης: <code>enoikiasi-suv-thessaloniki</code>, όχι <code>selida-3</code>.</li>
     <li><b>Ελληνικά σε greeklish</b>, μόνο πεζά λατινικά, αριθμοί και παύλες (<code>-</code>). Χωρίς κενά, τόνους ή σύμβολα. Το κουμπί <b>Πρόταση</b> το φτιάχνει από τον τίτλο της σελίδας.</li>
-    <li><b>Αγγλικά στα αγγλικά</b>: <code>atv-rental-mykonos</code>. Μπαίνουν αυτόματα μετά το <code>/en/</code>.</li>
+    <li><b>Αγγλικά στα αγγλικά</b>: <code>suv-rental-thessaloniki</code>. Μπαίνουν αυτόματα μετά το <code>/en/</code>.</li>
     <li><b>Μην αλλάζετε συχνά</b> μια διεύθυνση που έχει ήδη θέση στο Google. Η ανακατεύθυνση κρατά την κατάταξη, αλλά κάθε αλλαγή χρειάζεται λίγες εβδομάδες για να περάσει στο Google.</li>
-    <li>Κενό πεδίο = η βασική διεύθυνση του συστήματος (π.χ. <code>/c/atv</code>).</li>
+    <li>Κενό πεδίο = η βασική διεύθυνση του συστήματος (π.χ. <code>/c/crossover-suv</code>).</li>
     <li>Μενού, footer, sitemap, hreflang και canonical ενημερώνονται μόνα τους.</li>
   </ul></div>
 </details>
@@ -55,7 +55,7 @@
   <form method="post" action="{{ route('admin.urls.redirects.store') }}" class="card-body redir-form">
     @csrf
     <div class="field"><label for="from_path">Από (παλιά διεύθυνση)</label><input class="control num {{ $errors->has('from_path') ? 'is-bad' : '' }}" id="from_path" name="from_path" value="{{ old('from_path') }}" placeholder="/palia-selida" required>@error('from_path')<div class="err-text">{{ $message }}</div>@enderror</div>
-    <div class="field"><label for="to_path">Προς</label><input class="control num {{ $errors->has('to_path') ? 'is-bad' : '' }}" id="to_path" name="to_path" value="{{ old('to_path') }}" placeholder="/enoikiasi-atv-gourouna-mykonos" required>@error('to_path')<div class="err-text">{{ $message }}</div>@enderror</div>
+    <div class="field"><label for="to_path">Προς</label><input class="control num {{ $errors->has('to_path') ? 'is-bad' : '' }}" id="to_path" name="to_path" value="{{ old('to_path') }}" placeholder="/enoikiasi-suv-thessaloniki" required>@error('to_path')<div class="err-text">{{ $message }}</div>@enderror</div>
     <div class="field"><label for="code">Τύπος</label><select class="control" id="code" name="code"><option value="301">301 · μόνιμη</option><option value="302" @selected(old('code') === '302')>302 · προσωρινή</option></select></div>
     <div class="field" style="justify-content:flex-end"><button class="btn btn-primary" type="submit">Προσθήκη</button></div>
   </form>

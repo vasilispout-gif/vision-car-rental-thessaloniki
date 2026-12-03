@@ -19,7 +19,7 @@ class PageUrls
 {
     /** Fixed pages: route name => built-in path per language and the admin label. */
     public const FIXED = [
-        'faq' => ['el' => 'faqs', 'en' => 'faqs', 'label' => 'Συχνές ερωτήσεις', 'title_el' => 'Συχνές ερωτήσεις ενοικίαση αυτοκινήτου Μύκονος', 'title_en' => 'Car rental Mykonos FAQ'],
+        'faq' => ['el' => 'faqs', 'en' => 'faqs', 'label' => 'Συχνές ερωτήσεις', 'title_el' => 'Συχνές ερωτήσεις ενοικίαση αυτοκινήτου Θεσσαλονίκη', 'title_en' => 'Car rental Thessaloniki FAQ'],
         'contact' => ['el' => 'contact', 'en' => 'contact', 'label' => 'Επικοινωνία', 'title_el' => 'Επικοινωνία', 'title_en' => 'Contact'],
         'terms' => ['el' => 'oroi', 'en' => 'terms', 'label' => 'Όροι ενοικίασης', 'title_el' => 'Όροι ενοικίασης', 'title_en' => 'Rental terms'],
         'privacy' => ['el' => 'aporrito', 'en' => 'privacy', 'label' => 'Πολιτική απορρήτου', 'title_el' => 'Πολιτική απορρήτου', 'title_en' => 'Privacy policy'],
@@ -35,17 +35,13 @@ class PageUrls
         'contact' => ['epikoinonia', 'contact'],
         'terms' => ['oroi-enoikiasis', 'rental-terms'],
         'privacy' => ['politiki-aporritou', 'privacy-policy'],
-        'category:cars' => ['enoikiasi-autokinitou-mykonos', 'car-rental-mykonos'],
-        'category:small' => ['mikra-autokinita-mykonos', 'small-car-rental-mykonos'],
-        'category:medium' => ['mesaia-autokinita-mykonos', 'medium-car-rental-mykonos'],
-        'category:large' => ['oikogeneiaka-autokinita-mykonos', 'family-car-rental-mykonos'],
-        'category:crossover-suv' => ['enoikiasi-suv-mykonos', 'suv-rental-mykonos'],
-        'category:luxury-convertible' => ['cabrio-polytela-autokinita-mykonos', 'convertible-luxury-car-rental-mykonos'],
-        'category:4x4' => ['enoikiasi-jeep-4x4-mykonos', 'jeep-4x4-rental-mykonos'],
-        'category:vip-van' => ['vip-van-mykonos', 'vip-van-rental-mykonos'],
-        'category:atv' => ['enoikiasi-atv-gourouna-mykonos', 'atv-quad-rental-mykonos'],
-        'category:buggies' => ['enoikiasi-buggy-mykonos', 'buggy-rental-mykonos'],
-        'category:scooters' => ['enoikiasi-scooter-mykonos', 'scooter-rental-mykonos'],
+        'category:cars' => ['enoikiasi-autokinitou-thessaloniki', 'car-rental-thessaloniki'],
+        'category:small' => ['mikra-autokinita-thessaloniki', 'small-car-rental-thessaloniki'],
+        'category:medium' => ['mesaia-autokinita-thessaloniki', 'medium-car-rental-thessaloniki'],
+        'category:large' => ['oikogeneiaka-autokinita-thessaloniki', 'family-car-rental-thessaloniki'],
+        'category:crossover-suv' => ['enoikiasi-suv-thessaloniki', 'suv-rental-thessaloniki'],
+        'category:luxury-convertible' => ['polytela-cabrio-autokinita-thessaloniki', 'luxury-convertible-car-rental-thessaloniki'],
+        'category:vip-van' => ['vip-van-thessaloniki', 'vip-van-rental-thessaloniki'],
     ];
 
     public const SLUG_PATTERN = '/^[a-z0-9]+(?:-[a-z0-9]+)*$/';
@@ -129,7 +125,7 @@ class PageUrls
         return self::map()[1][$locale.'|'.$path] ?? null;
     }
 
-    /** The page an address belongs to (custom or built-in), as [page, locale], or null. "en/c/atv" → ["category:atv", "en"]. */
+    /** The page an address belongs to (custom or built-in), as [page, locale], or null. "en/c/small" → ["category:small", "en"]. */
     public static function identify(string $path): ?array
     {
         $path = trim(strtolower(strtok($path, '?#') ?: ''), '/');
@@ -163,7 +159,7 @@ class PageUrls
     }
 
     /**
-     * A site link written as a path ("/c/4x4", "/faqs#q3") as a URL in the language shown, following
+     * A site link written as a path ("/c/small", "/faqs#q3") as a URL in the language shown, following
      * the current address of the page. Unknown paths keep the language prefix only.
      */
     public static function siteUrl(string $path): string
@@ -217,7 +213,7 @@ class PageUrls
         return null;
     }
 
-    /** Greek text → address: "Ενοικίαση ATV στη Μύκονο" → "enoikiasi-atv-sti-mykono". Same rules as the admin's suggest button. */
+    /** Greek text → address: "Ενοικίαση SUV στη Θεσσαλονίκη" → "enoikiasi-suv-sti-thessaloniki". Same rules as the admin's suggest button. */
     public static function slugify(string $text): string
     {
         $text = mb_strtolower(\Normalizer::normalize($text, \Normalizer::FORM_D) ?: $text);

@@ -69,7 +69,7 @@
               <select class="control loc-select" id="{{ $k }}_location_id" name="{{ $k }}_location_id" data-addr="{{ $k }}-addr-wrap" required>
                 @foreach($locations as $l)<option value="{{ $l->id }}" data-custom="{{ $l->is_custom ? 1 : 0 }}" @selected((int) old($k.'_location_id', $booking->{$k.'_location_id'}) === $l->id)>{{ $l->name_el }}</option>@endforeach
               </select>
-              <div id="{{ $k }}-addr-wrap" style="margin-top:.45rem"><input class="control" name="{{ $k }}_address" value="{{ old($k.'_address', $booking->{$k.'_address'}) }}" placeholder="Ξενοδοχείο, βίλα ή διεύθυνση" aria-label="Διεύθυνση"></div>
+              <div id="{{ $k }}-addr-wrap" style="margin-top:.45rem"><input class="control" name="{{ $k }}_address" value="{{ old($k.'_address', $booking->{$k.'_address'}) }}" placeholder="Ξενοδοχείο ή διεύθυνση" aria-label="Διεύθυνση"></div>
             </div>
           @endforeach
           <div class="field"><label class="lbl" for="travel_ref">Πτήση / πλοίο</label><input class="control" id="travel_ref" name="travel_ref" value="{{ old('travel_ref', $booking->travel_ref) }}" placeholder="π.χ. A3 360"></div>

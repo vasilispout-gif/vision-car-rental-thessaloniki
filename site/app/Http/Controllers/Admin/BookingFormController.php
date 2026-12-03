@@ -24,8 +24,8 @@ class BookingFormController extends Controller
     {
         $booking = new Booking([
             'source' => 'phone',
-            'pickup_location_id' => Location::where('slug', 'office')->value('id'),
-            'return_location_id' => Location::where('slug', 'office')->value('id'),
+            'pickup_location_id' => Location::where('slug', 'airport')->value('id'),
+            'return_location_id' => Location::where('slug', 'airport')->value('id'),
             'vehicle_id' => $request->integer('vehicle') ?: null,
         ]);
         if ($request->filled('date')) {

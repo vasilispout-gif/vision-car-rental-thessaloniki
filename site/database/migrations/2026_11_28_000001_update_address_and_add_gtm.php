@@ -5,14 +5,17 @@ use Illuminate\Database\Migrations\Migration;
 
 return new class extends Migration
 {
-    /** Full address with postcode (same as on Google Maps) and the Google Tag Manager id of the old site. */
+    /**
+     * Default address (Thessaloniki; there is no store yet, the owner adds it in the admin) and an empty
+     * Google Tag Manager id: the container of the old site is not reused, the new one is set in the admin.
+     */
     public function up(): void
     {
-        if (in_array(Setting::get('address'), [null, '', 'Ορνός, Μύκονος'], true)) {
-            Setting::put('address', 'Ορνός, 84600 Μύκονος');
+        if (blank(Setting::get('address'))) {
+            Setting::put('address', 'Θεσσαλονίκη');
         }
         if (Setting::get('gtm_id') === null) {
-            Setting::put('gtm_id', 'GTM-NK8WZSWF');
+            Setting::put('gtm_id', '');
         }
     }
 

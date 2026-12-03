@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
- * Editable page addresses ("Links σελίδων" in the admin) and 301 redirects.
+ * Editable page addresses ("Links σελίδων" in the admin) and 301 redirects (added in the admin).
  * On a site that already has its categories, the recommended SEO addresses are applied;
  * the built-in addresses (/c/small, /faqs, ...) keep working with a 301 to the new ones.
  */
@@ -19,7 +19,7 @@ return new class extends Migration
             $table->id();
             $table->string('page', 120);       // "faq", "contact", "terms", "privacy", "category:{slug}"
             $table->string('locale', 2);
-            $table->string('path', 80);        // without /en, e.g. "mikra-autokinita-mykonos"
+            $table->string('path', 80);        // without /en, e.g. "mikra-autokinita-thessaloniki"
             $table->timestamps();
             $table->unique(['page', 'locale']);
             $table->unique(['locale', 'path']);
@@ -36,20 +36,7 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        // Addresses of the old visionrentacar.gr (were in routes/web.php), now editable in the admin.
-        $old = [
-            'vehicles' => ['/c/cars', 301], 'el' => ['/', 301], 'epikoinonia' => ['/contact', 301], 'faq' => ['/faqs', 301],
-            'our-company' => ['/#about', 301], 'extras' => ['/#services', 301],
-            'terms' => ['/oroi', 301], 'car-rental-terms' => ['/oroi', 301], 'cancellation-policy' => ['/oroi', 301],
-            'payment-methods' => ['/oroi', 301], 'transactions-security' => ['/oroi', 301], 'privacy' => ['/aporrito', 301],
-            'transfer-mykonos' => ['/c/vip-van', 302], 'tour-mykonos' => ['/c/vip-van', 302],
-            'en/vehicles' => ['/en/c/cars', 301], 'en/faq' => ['/en/faqs', 301], 'en/car-rental-terms' => ['/en/terms', 301],
-            'en/cancellation-policy' => ['/en/terms', 301],
-        ];
         $now = now();
-        foreach ($old as $from => [$to, $code]) {
-            DB::table('redirects')->insert(['from_path' => $from, 'to_path' => $to, 'code' => $code, 'note' => 'Παλιό site', 'created_at' => $now, 'updated_at' => $now]);
-        }
 
         // Live site: apply the recommended addresses (a fresh install keeps the built-in ones).
         $slugs = DB::table('categories')->pluck('slug')->all();

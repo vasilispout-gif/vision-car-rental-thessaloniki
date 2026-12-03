@@ -137,13 +137,21 @@ class Booking extends Model
         return $this->events()->create(['type' => $type, 'message' => $message, 'user_id' => $userId]);
     }
 
-    /** Next reference in the VSN-##### series. */
+    /** Reference prefix (setting "booking_prefix"): VTH-##### for Thessaloniki. */
+    public static function prefix(): string
+    {
+        $p = strtoupper((string) Setting::get('booking_prefix'));
+
+        return preg_match('/^[A-Z]{2,5}$/', $p) ? $p : 'VTH';
+    }
+
+    /** Next reference in the PREFIX-##### series. */
     public static function nextReference(): string
     {
         $last = static::query()->orderByDesc('id')->value('reference');
-        $n = $last ? ((int) substr($last, 4)) + 1 : 24001;
+        $n = $last && preg_match('/(\d+)$/', $last, $m) ? ((int) $m[1]) + 1 : 24001;
 
-        return 'VSN-'.$n;
+        return self::prefix().'-'.$n;
     }
 
     public function placeLabel(string $which): string
@@ -163,7 +171,7 @@ class Booking extends Model
             return "https://www.google.com/maps/search/?api=1&query={$lat},{$lng}";
         }
 
-        return $addr ? 'https://www.google.com/maps/search/?api=1&query='.rawurlencode($addr.', Mykonos, Greece') : null;
+        return $addr ? 'https://www.google.com/maps/search/?api=1&query='.rawurlencode($addr.', Thessaloniki, Greece') : null;
     }
 
     /** The exact rental terms the customer accepted with this booking. */

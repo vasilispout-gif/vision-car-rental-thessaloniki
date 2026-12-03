@@ -26,7 +26,7 @@ return new class extends Migration
 
         Schema::create('bookings', function (Blueprint $table) {
             $table->id();
-            $table->string('reference', 20)->unique();      // e.g. VSN-24186
+            $table->string('reference', 20)->unique();      // e.g. VTH-24186
             $table->foreignId('customer_id')->constrained()->restrictOnDelete();
             $table->foreignId('vehicle_id')->constrained()->restrictOnDelete();
 
@@ -45,7 +45,7 @@ return new class extends Migration
             $table->dateTime('pickup_at');
             $table->dateTime('return_at');
             $table->unsignedSmallInteger('days');
-            $table->string('travel_ref', 60)->nullable();   // flight or ferry
+            $table->string('travel_ref', 60)->nullable();   // flight, train, bus or ferry
             $table->text('customer_notes')->nullable();
 
             // new -> payment_sent -> paid -> active -> completed, or cancelled

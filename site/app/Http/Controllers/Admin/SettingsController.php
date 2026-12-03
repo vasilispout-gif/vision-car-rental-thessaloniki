@@ -12,7 +12,7 @@ class SettingsController extends Controller
 {
     public const FIELDS = [
         'business_name' => 'Επωνυμία',
-        'phone' => 'Τηλέφωνο Μυκόνου (κύριο)',
+        'phone' => 'Τηλέφωνο · 24/7 (κύριο)',
         'phone2' => 'Δεύτερο τηλέφωνο',
         'whatsapp' => 'WhatsApp (αριθμός χωρίς +)',
         'email' => 'Email επικοινωνίας',
@@ -20,9 +20,9 @@ class SettingsController extends Controller
         'deposit_percent' => 'Προκαταβολή (% του συνόλου)',
         'address' => 'Διεύθυνση',
         'address_en' => 'Διεύθυνση στα αγγλικά (για την αγγλική έκδοση)',
-        'map_lat' => 'Χάρτης: γεωγραφικό πλάτος καταστήματος (π.χ. 37.4245)',
-        'map_lng' => 'Χάρτης: γεωγραφικό μήκος καταστήματος (π.χ. 25.3216)',
-        'google_maps_url' => 'Χάρτης: link του καταστήματος στο Google Maps (για τις οδηγίες)',
+        'map_lat' => 'Χάρτης: γεωγραφικό πλάτος (π.χ. 40.6401)',
+        'map_lng' => 'Χάρτης: γεωγραφικό μήκος (π.χ. 22.9444)',
+        'google_maps_url' => 'Χάρτης: link στο Google Maps (για τις οδηγίες)',
         'instagram' => 'Instagram (link)',
         'facebook' => 'Facebook (link)',
         'gtm_id' => 'Google Tag Manager (κωδικός GTM-…)',

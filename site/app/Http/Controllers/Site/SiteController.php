@@ -14,7 +14,7 @@ use Illuminate\Http\Request;
 
 class SiteController extends Controller
 {
-    private const LOCATION_ICONS = ['office' => 'office', 'airport' => 'plane', 'newport' => 'ship', 'oldport' => 'anchor', 'custom' => 'pin'];
+    private const LOCATION_ICONS = ['office' => 'office', 'airport' => 'plane', 'station' => 'train', 'ktel' => 'bus', 'port' => 'ship', 'custom' => 'pin'];
 
     public function home()
     {
@@ -45,6 +45,7 @@ class SiteController extends Controller
                     'max' => $x->max_quantity,
                 ])->values(),
                 'media' => asset('images/site').'/',
+                'images' => asset('images').'/',
                 'video' => asset('video').'/',
                 'bookingUrl' => route('booking.store'),
                 'availabilityUrl' => route('availability'),
@@ -96,7 +97,7 @@ class SiteController extends Controller
                     'type' => $v->type,
                     'name' => $v->name,
                     'cats' => $v->categories->pluck('slug')->values(),
-                    'catName' => Locale::field($v, 'label') ?: __(Vehicle::TYPES[$v->type]),
+                    'catName' => Locale::field($v, 'label') ?: __(Vehicle::TYPES[$v->type] ?? Vehicle::TYPES['car']),
                     'seats' => $v->seats,
                     'doors' => $v->doors,
                     'bags' => $v->bags,
@@ -241,12 +242,15 @@ class SiteController extends Controller
     private function settings(): array
     {
         $s = array_merge([
-            'business_name' => 'Vision Car Rentals · ATVs · Transfers',
-            'phone' => '+30 698 089 8150',      // Mykonos (main)
+            'business_name' => 'Vision Car Rentals Thessaloniki',
+            'phone' => '+30 698 089 8150',      // main, 24/7
             'phone2' => '+30 698 297 2504',
             'whatsapp' => '306982972504',
             'email' => 'visionmykonos@gmail.com',
-            'address' => 'Ορνός, 84600 Μύκονος',
+            'address' => 'Θεσσαλονίκη',
+            'address_en' => 'Thessaloniki, Greece',
+            'map_lat' => '40.6401',
+            'map_lng' => '22.9444',
             'instagram' => 'https://www.instagram.com/vision_car_rental/',
             'facebook' => 'https://web.facebook.com/visionrentacars/',
         ], array_filter(Setting::pluck('value', 'key')->all(), fn ($v) => $v !== null && $v !== ''));

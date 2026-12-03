@@ -11,7 +11,7 @@ class FleetSeeder extends Seeder
 {
     public function run(): void
     {
-        // Ordered smallest to largest, then ATV/buggy and scooter.
+        // Ordered smallest to largest.
         // [slug, type, name, label_el, label_en, seats, doors, bags, transmission, photos, (unused), description_el]
         // Categories come from App\Support\CategoryCatalog (same addresses as the old site).
         $fleet = [
@@ -19,11 +19,11 @@ class FleetSeeder extends Seeder
             ['picanto', 'car', 'Kia Picanto', 'Μικρό', 'Small', 4, 5, 1, 'M', 3, ['car', 'small'], null],
             ['aygo', 'car', 'Toyota Aygo', 'Μικρό', 'Small', 4, 5, 1, 'M', 4, ['car', 'small'], null],
             ['fiat500', 'car', 'Fiat 500 Cabrio', 'Cabrio · χειροκίνητο', 'Convertible · manual', 4, 2, 1, 'M', 4, ['car', 'cabrio', 'small'],
-                'Ανοιγόμενη οροφή, για βόλτες προς τις παραλίες και άνετο παρκάρισμα στα στενά της Χώρας.'],
+                'Ανοιγόμενη οροφή, για βόλτες στην παραλία της πόλης και εύκολο παρκάρισμα στο κέντρο.'],
             ['fiat500a', 'car', 'Fiat 500 Cabrio', 'Cabrio · αυτόματο', 'Convertible · automatic', 4, 2, 1, 'A', 4, ['car', 'cabrio', 'small'],
-                'Ανοιγόμενη οροφή και αυτόματο κιβώτιο, για άνετη οδήγηση στα στενά της Χώρας και βόλτες προς τις παραλίες.'],
+                'Ανοιγόμενη οροφή και αυτόματο κιβώτιο, για άνετη οδήγηση στην κίνηση της Θεσσαλονίκης και βόλτες στη Νέα Παραλία.'],
             ['mini', 'car', 'Mini Cooper Cabrio', 'Cabrio', 'Convertible', 4, 2, 1, 'A', 5, ['car', 'cabrio'],
-                'Κατεβάστε την οροφή και ανεβείτε προς την Άνω Μερά με θέα το Αιγαίο.'],
+                'Κατεβάστε την οροφή και ανεβείτε στην Άνω Πόλη με θέα την πόλη και τον Θερμαϊκό.'],
             ['c3', 'car', 'Citroën C3', 'Μεσαίο', 'Medium', 5, 5, 2, 'M', 3, ['car', 'small'], null],
             ['corsa', 'car', 'Opel Corsa', 'Μεσαίο', 'Medium', 5, 5, 2, 'A', 3, ['car', 'small'], null],
             ['clio', 'car', 'Renault Clio', 'Μεσαίο', 'Medium', 5, 5, 2, 'M', 4, ['car', 'small'], null],
@@ -32,25 +32,19 @@ class FleetSeeder extends Seeder
             ['stonic', 'car', 'Kia Stonic', 'Compact SUV', 'Compact SUV', 5, 5, 3, 'M', 4, ['car', 'suv'], null],
             ['p2008', 'car', 'Peugeot 2008', 'Compact SUV', 'Compact SUV', 5, 5, 3, 'A', 4, ['car', 'suv'], null],
             ['wrangler', 'car', 'Jeep Wrangler Unlimited', '4x4 · ανοιχτή οροφή', '4x4 · open top', 5, 5, 3, 'A', 10, ['car', 'suv'],
-                'Ανοιχτή οροφή, ψηλή θέση οδήγησης και 4x4 για τους χωματόδρομους προς τις πιο απομονωμένες παραλίες.'],
+                'Ανοιχτή οροφή, ψηλή θέση οδήγησης και 4x4 για εκδρομές στη Χαλκιδική και στους ορεινούς δρόμους του Ολύμπου.'],
             ['rrsport', 'car', 'Range Rover Sport', 'Πολυτελές SUV', 'Luxury SUV', 5, 5, 4, 'A', 9, ['car', 'suv'],
-                'Το μαύρο Range Rover Sport για βραδινές εξόδους, ηλιοβασιλέματα στον Αρμενιστή και transfers με στυλ.'],
+                'Το μαύρο Range Rover Sport για επαγγελματικές συναντήσεις, βραδινές εξόδους και transfers με στυλ.'],
             ['vito', 'car', 'Mercedes Vito', 'VIP Van · 9 θέσεις', 'VIP Van · 9 seats', 9, 5, 6, 'A', 6, ['car', 'van'],
                 'Μαύρο Mercedes Vito με premium μάσκα και ηλιοπροστασία στα πίσω τζάμια. Ιδανικό για μεγάλες παρέες και VIP transfers, με ή χωρίς οδηγό.'],
             ['vclass', 'car', 'Mercedes V-Class', 'VIP Van · 7 θέσεις', 'VIP Van · 7 seats', 7, 5, 6, 'A', 4, ['car', 'van'],
-                'Για παρέες, οικογένειες και VIP transfers από το αεροδρόμιο και τα λιμάνια, με ή χωρίς οδηγό.'],
-            ['scooter', 'moto', 'Scooter 125cc', 'Scooter', 'Scooter', 2, null, null, null, 1, ['moto'],
-                'Εύκολο παρκάρισμα στη Χώρα και γρήγορες μετακινήσεις ανάμεσα στις παραλίες.'],
-            ['atv', 'atv', 'CFMOTO CForce 450', 'ATV (γουρούνα)', 'ATV (quad)', 2, null, null, null, 1, ['atv'],
-                'Η πιο διασκεδαστική επιλογή για τη Μύκονο. Για δύο άτομα, με μπαγκαζιέρα και κράνη.'],
-            ['rzr', 'atv', 'Polaris RZR', 'Buggy', 'Buggy', 2, null, null, null, 1, ['atv'],
-                'Buggy με προστατευτικό κλωβό και αναρτήσεις για τους πιο δύσβατους δρόμους του νησιού.'],
+                'Για παρέες, οικογένειες και VIP transfers από το αεροδρόμιο, τον σταθμό και το λιμάνι, με ή χωρίς οδηγό.'],
         ];
 
         // Versions of the same car share one set of photos.
         $photoSlug = ['fiat500a' => 'fiat500'];
         // How the main photo is cropped on cards (CSS object-position).
-        $crop = ['vclass' => '50% 74%', 'panda' => '50% 62%', 'rzr' => '50% 62%', 'atv' => '50% 74%', 'scooter' => '50% 72%',
+        $crop = ['vclass' => '50% 74%', 'panda' => '50% 62%',
             'p308' => '50% 55%', 'corsa' => '50% 55%', 'c3' => '50% 55%', 'picanto' => '50% 55%'];
 
         foreach ($fleet as $i => [$slug, $type, $name, $labelEl, $labelEn, $seats, $doors, $bags, $trans, $photos, $cats, $desc]) {
@@ -63,7 +57,7 @@ class FleetSeeder extends Seeder
                 'doors' => $doors,
                 'bags' => $bags,
                 'transmission' => $trans,
-                'licence' => $type === 'moto' ? 'A1' : 'B',
+                'licence' => 'B',
                 'description_el' => $desc,
                 'daily_rate' => null, // price on request until set in the admin
                 'units' => 1,
@@ -82,13 +76,17 @@ class FleetSeeder extends Seeder
             }
         }
 
+        // Vehicles, extras and places of the old island site that Thessaloniki does not use: hidden, not deleted (old bookings may point to them).
+        Vehicle::whereIn('slug', ['scooter', 'atv', 'rzr'])->update(['is_active' => false]);
+        Extra::where('slug', 'helmet')->update(['is_active' => false]);
+        Location::whereIn('slug', ['office', 'newport', 'oldport'])->update(['is_active' => false]);
+
         \App\Support\CategoryCatalog::sync();
 
         // [slug, name_el, name_en, description_el, pricing, price, max_total, max_qty, vehicle types]
         $extras = [
-            ['helmet', 'Κράνος συνοδηγού', 'Passenger helmet', 'Δεύτερο κράνος στο σωστό μέγεθος', 'free', null, null, 1, ['atv', 'moto']],
             ['chauffeur', 'Οδηγός (σοφέρ)', 'Chauffeur', 'Επαγγελματίας οδηγός για transfer ή για όλη την ενοικίαση', 'on_request', null, null, 1, ['car']],
-            ['driver', 'Επιπλέον οδηγός', 'Additional driver', 'Δεύτερος ασφαλισμένος οδηγός', 'per_day', 10, 100, 2, ['car', 'atv']],
+            ['driver', 'Επιπλέον οδηγός', 'Additional driver', 'Δεύτερος ασφαλισμένος οδηγός', 'per_day', 10, 100, 2, ['car']],
             ['seat', 'Παιδικό κάθισμα', 'Child seat', 'Για παιδιά 0–4 ετών', 'per_day', 8, 60, 3, ['car']],
             ['booster', 'Κάθισμα booster', 'Booster seat', 'Για παιδιά 4–12 ετών', 'per_day', 6, 45, 3, ['car']],
         ];
@@ -102,14 +100,16 @@ class FleetSeeder extends Seeder
 
         // [slug, name_el, name_en, short_el, note_el, is_custom, lat, lng]
         $locations = [
-            ['office', 'Κατάστημα Vision Ορνός', 'Vision store, Ornos', 'Ορνός',
-                'Παραλαβή από το κατάστημά μας στον Ορνό.', false, 37.4251, 25.3189],
-            ['airport', 'Αεροδρόμιο Μυκόνου', 'Mykonos Airport', 'Αεροδρόμιο',
-                'Σας περιμένουμε στις αφίξεις. Μας δίνετε τον αριθμό πτήσης.', false, 37.4351, 25.3481],
-            ['newport', 'Νέο λιμάνι Μυκόνου', 'Mykonos New Port', 'Νέο λιμάνι',
-                'Παράδοση στην έξοδο του πλοίου ή του κρουαζιερόπλοιου.', false, 37.4614, 25.3279],
+            ['airport', 'Αεροδρόμιο Θεσσαλονίκης «Μακεδονία»', 'Thessaloniki Airport (SKG)', 'Αεροδρόμιο',
+                'Σας περιμένουμε στις αφίξεις. Μας δίνετε τον αριθμό πτήσης.', false, 40.5197, 22.9709],
+            ['station', 'Νέος Σιδηροδρομικός Σταθμός Θεσσαλονίκης', 'Thessaloniki Railway Station', 'Σιδηροδρομικός σταθμός',
+                'Σας περιμένουμε έξω από την κεντρική είσοδο του σταθμού.', false, 40.6441, 22.9292],
+            ['ktel', 'ΚΤΕΛ Μακεδονία', 'KTEL Macedonia bus station', 'ΚΤΕΛ',
+                'Σας περιμένουμε στον υπεραστικό σταθμό λεωφορείων ΚΤΕΛ Μακεδονία.', false, 40.6560, 22.9031],
+            ['port', 'Λιμάνι Θεσσαλονίκης', 'Thessaloniki Port', 'Λιμάνι',
+                'Παράδοση στον σταθμό επιβατών του λιμανιού.', false, 40.6352, 22.9338],
             ['custom', 'Η τοποθεσία σας', 'Your location', 'Η τοποθεσία σας',
-                'Ξενοδοχείο, βίλα, παραλία ή οποιαδήποτε διεύθυνση στη Μύκονο.', true, null, null],
+                'Ξενοδοχείο, σπίτι ή οποιαδήποτε διεύθυνση στη Θεσσαλονίκη (κέντρο, Καλαμαριά, Πανόραμα, Θέρμη κ.ά.).', true, null, null],
         ];
         foreach ($locations as $i => [$slug, $el, $en, $short, $note, $custom, $lat, $lng]) {
             Location::updateOrCreate(['slug' => $slug], [

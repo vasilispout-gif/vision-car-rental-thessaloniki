@@ -1,18 +1,19 @@
 @extends('site.layout')
-@section('title', __('Επικοινωνία | Vision Car Rentals Μύκονος · Ορνός, 24/7'))
-@section('description', __('Επικοινωνήστε με τη Vision Car Rentals στη Μύκονο: τηλέφωνο :phone, WhatsApp, email. Κατάστημα στον Ορνό, ανοιχτά 24 ώρες, με παράδοση στο αεροδρόμιο, στο λιμάνι και στο ξενοδοχείο σας.', ['phone' => $s['phone']]))
+@section('title', __('Επικοινωνία | Vision Car Rentals Θεσσαλονίκη · 24/7'))
+@section('description', __('Επικοινωνήστε με τη Vision Car Rentals στη Θεσσαλονίκη: τηλέφωνο :phone, WhatsApp, email. Ανοιχτά 24 ώρες, με παράδοση στο αεροδρόμιο, στον σταθμό, στο ξενοδοχείο ή στο σπίτι σας.', ['phone' => $s['phone']]))
 @php
   $tel = fn ($p) => preg_replace('/[^\d+]/', '', (string) $p);
-  $lat = (float) ($s['map_lat'] ?? 37.4245);
-  $lng = (float) ($s['map_lng'] ?? 25.3216);
-  $mapEmbed = 'https://www.openstreetmap.org/export/embed.html?bbox='.($lng - 0.012).','.($lat - 0.007).','.($lng + 0.012).','.($lat + 0.007).'&layer=mapnik&marker='.$lat.','.$lng;
-  $google = ($s['google_maps_url'] ?? null) ?: 'https://www.google.com/maps/dir/?api=1&destination='.$lat.','.$lng;
-  $apple = 'https://maps.apple.com/?daddr='.$lat.','.$lng.'&q='.urlencode('Vision Car Rentals');
+  $lat = (float) ($s['map_lat'] ?? 40.6401);
+  $lng = (float) ($s['map_lng'] ?? 22.9444);
+  // No store yet: the map shows the city we deliver in (wider view than a single address).
+  $mapEmbed = 'https://www.openstreetmap.org/export/embed.html?bbox='.($lng - 0.09).','.($lat - 0.06).','.($lng + 0.09).','.($lat + 0.04).'&layer=mapnik&marker='.$lat.','.$lng;
+  $google = ($s['google_maps_url'] ?? null) ?: 'https://www.google.com/maps/search/?api=1&query='.$lat.','.$lng;
   $wa = 'https://api.whatsapp.com/send?phone='.$s['whatsapp'];
   $schema = ['@context' => 'https://schema.org', '@graph' => [
     ['@type' => 'ContactPage', 'url' => lroute('contact'), 'name' => __('Επικοινωνία'), 'about' => ['@id' => url('/').'#business']],
-    ['@type' => 'AutoRental', '@id' => url('/').'#business', 'name' => 'Vision Car Rentals Mykonos', 'telephone' => $s['phone'], 'email' => $s['email'],
-      'address' => ['@type' => 'PostalAddress', 'streetAddress' => __('Ορνός'), 'addressLocality' => __('Μύκονος'), 'postalCode' => '84600', 'addressCountry' => 'GR'],
+    ['@type' => 'AutoRental', '@id' => url('/').'#business', 'name' => 'Vision Car Rentals Thessaloniki', 'telephone' => $s['phone'], 'email' => $s['email'],
+      'address' => ['@type' => 'PostalAddress', 'addressLocality' => __('Θεσσαλονίκη'), 'addressRegion' => __('Κεντρική Μακεδονία'), 'addressCountry' => 'GR'],
+      'areaServed' => ['@type' => 'City', 'name' => __('Θεσσαλονίκη')],
       'geo' => ['@type' => 'GeoCoordinates', 'latitude' => $lat, 'longitude' => $lng], 'hasMap' => $google,
       'openingHoursSpecification' => [['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], 'opens' => '00:00', 'closes' => '23:59']],
       'contactPoint' => array_values(array_filter([
@@ -35,16 +36,16 @@
     <section class="section cat-hero contact-page">
       <div class="wrap">
         <nav class="crumbs" aria-label="{{ __('Διαδρομή') }}"><ol><li><a href="{{ lroute('home') }}">{{ __('Αρχική') }}</a></li><li><span aria-current="page">{{ __('Επικοινωνία') }}</span></li></ol></nav>
-        <p class="eyebrow">{{ __('Vision Mykonos · Ανοιχτά 24/7') }}</p>
+        <p class="eyebrow">{{ __('Vision Thessaloniki · Ανοιχτά 24/7') }}</p>
         <h1 class="disp section-title">{{ __('Επικοινωνία') }}</h1>
-        <p class="intro-lead">{{ __('Είμαστε στον Ορνό και απαντάμε 24 ώρες το 24ωρο. Καλέστε μας, στείλτε μας στο WhatsApp ή συμπληρώστε τη φόρμα. Το όχημα σας το φέρνουμε όπου βρίσκεστε στη Μύκονο.') }}</p>
+        <p class="intro-lead">{{ __('Απαντάμε 24 ώρες το 24ωρο. Καλέστε μας, στείλτε μας στο WhatsApp ή συμπληρώστε τη φόρμα. Το αυτοκίνητο σας το φέρνουμε όπου βρίσκεστε στη Θεσσαλονίκη.') }}</p>
 
         @if(session('status'))<div class="contact-ok" role="status">{{ session('status') }}</div>@endif
 
         <div class="contact-grid">
           <div class="contact-cards">
             <a class="ccard ccard-main" href="tel:{{ $tel($s['phone']) }}">
-              <span class="ccard-k">{{ __('Τηλέφωνο Μυκόνου · 24/7') }}</span><b class="num">{{ $s['phone'] }}</b><span class="ccard-a">{{ __('Καλέστε μας →') }}</span></a>
+              <span class="ccard-k">{{ __('Τηλέφωνο · 24/7') }}</span><b class="num">{{ $s['phone'] }}</b><span class="ccard-a">{{ __('Καλέστε μας →') }}</span></a>
             @if(! empty($s['phone2']))
             <a class="ccard" href="tel:{{ $tel($s['phone2']) }}">
               <span class="ccard-k">{{ __('Δεύτερο τηλέφωνο') }}</span><b class="num">{{ $s['phone2'] }}</b><span class="ccard-a">{{ __('Καλέστε μας →') }}</span></a>
@@ -54,9 +55,8 @@
             <a class="ccard" href="mailto:{{ $s['email'] }}">
               <span class="ccard-k">Email</span><b class="ccard-mail">{{ $s['email'] }}</b><span class="ccard-a">{{ __('Γράψτε μας →') }}</span></a>
             <div class="ccard ccard-wide">
-              <span class="ccard-k">{{ __('Κατάστημα') }}</span><b>{{ $s['address'] }}</b>
-              <span class="muted">{{ __('Ανοιχτά 24 ώρες, 7 ημέρες την εβδομάδα') }}</span>
-              <div class="ccard-btns"><a class="btn btn-primary btn-sm" href="{{ $google }}" target="_blank" rel="noopener">{{ __('Οδηγίες στο Google Maps') }}</a><a class="btn btn-ghost btn-sm" href="{{ $apple }}" target="_blank" rel="noopener">Apple Maps</a></div>
+              <span class="ccard-k">{{ __('Περιοχή εξυπηρέτησης') }}</span><b>{{ $s['address'] }}</b>
+              <span class="muted">{{ __('Παράδοση σε όλη την πόλη και στο αεροδρόμιο, 24 ώρες, 7 ημέρες την εβδομάδα') }}</span>
             </div>
             <div class="ccard ccard-wide ccard-social">
               <span class="ccard-k">{{ __('Ακολουθήστε μας') }}</span>
@@ -68,8 +68,8 @@
           </div>
 
           <div class="contact-map">
-            <iframe title="{{ __('Χάρτης: το κατάστημα της Vision στον Ορνό, Μύκονος') }}" src="{{ $mapEmbed }}" loading="lazy" referrerpolicy="no-referrer"></iframe>
-            <p class="hint">{{ __('Το κατάστημά μας στον Ορνό.') }} <a href="{{ $google }}" target="_blank" rel="noopener">{{ __('Μεγαλύτερος χάρτης και οδηγίες ↗') }}</a></p>
+            <iframe title="{{ __('Χάρτης: η Θεσσαλονίκη, όπου παραδίδουμε τα αυτοκίνητα της Vision') }}" src="{{ $mapEmbed }}" loading="lazy" referrerpolicy="no-referrer"></iframe>
+            <p class="hint">{{ __('Παραδίδουμε σε όλη τη Θεσσαλονίκη και στο αεροδρόμιο Μακεδονία.') }} <a href="{{ $google }}" target="_blank" rel="noopener">{{ __('Μεγαλύτερος χάρτης ↗') }}</a></p>
           </div>
         </div>
 
@@ -93,7 +93,7 @@
           <div class="contact-side">
             <div class="panel">
               <h2 class="panel-title">{{ __('Παράδοση όπου βρίσκεστε') }}</h2>
-              <p class="muted" style="margin-top:.4rem">{{ __('Δεν χρειάζεται να έρθετε στο κατάστημα. Σας φέρνουμε το όχημα στο αεροδρόμιο, στο νέο λιμάνι, στο ξενοδοχείο ή στη βίλα σας, και το παραλαμβάνουμε από εκεί που σας βολεύει.') }}</p>
+              <p class="muted" style="margin-top:.4rem">{{ __('Δεν χρειάζεται να πάτε σε κατάστημα. Σας φέρνουμε το αυτοκίνητο στο αεροδρόμιο, στον σταθμό, στο ΚΤΕΛ, στο λιμάνι, στο ξενοδοχείο ή στο σπίτι σας, και το παραλαμβάνουμε από εκεί που σας βολεύει.') }}</p>
               <p style="margin-top:.8rem"><a class="btn btn-ghost btn-sm" href="{{ lroute('home') }}/#book">{{ __('Κάντε κράτηση') }}</a></p>
             </div>
             <div class="panel">

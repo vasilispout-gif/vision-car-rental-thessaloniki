@@ -1,6 +1,6 @@
 @php
-  $pageTitle = html_entity_decode(trim($__env->yieldContent('title', __('Ενοικίαση Αυτοκινήτων Μύκονος | Vision Car Rentals'))), ENT_QUOTES, 'UTF-8');  // @section() escapes; avoid &amp;amp;
-  $pageDesc = html_entity_decode(trim($__env->yieldContent('description', __('Ενοικίαση αυτοκινήτων, ATV, buggy και scooter στη Μύκονο. Παράδοση στο αεροδρόμιο, στο λιμάνι και στο ξενοδοχείο σας, 24/7. Κράτηση online χωρίς κάρτα.'))), ENT_QUOTES, 'UTF-8');
+  $pageTitle = html_entity_decode(trim($__env->yieldContent('title', __('Ενοικίαση Αυτοκινήτου Θεσσαλονίκη | Vision Car Rentals'))), ENT_QUOTES, 'UTF-8');  // @section() escapes; avoid &amp;amp;
+  $pageDesc = html_entity_decode(trim($__env->yieldContent('description', __('Ενοικίαση αυτοκινήτου στη Θεσσαλονίκη με παράδοση στο αεροδρόμιο Μακεδονία, στον σταθμό, στο ξενοδοχείο ή στο σπίτι σας, 24/7. Κράτηση online χωρίς κάρτα.'))), ENT_QUOTES, 'UTF-8');
   $gtm = preg_match('/^GTM-[A-Z0-9]{4,12}$/', (string) ($s['gtm_id'] ?? '')) ? $s['gtm_id'] : null;
   $loadGtm = $gtm && app()->environment('production');
   $alternates = \App\Support\Locale::alternates();
@@ -28,7 +28,7 @@ try{if(localStorage.getItem('vision-consent')==='all')gtag('consent','update',{a
 @endif
 <meta name="theme-color" content="#050506">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Vision Car Rentals Mykonos">
+<meta property="og:site_name" content="Vision Car Rentals Thessaloniki">
 <meta property="og:locale" content="{{ $en ? 'en_GB' : 'el_GR' }}">
 @if($alternates)<meta property="og:locale:alternate" content="{{ $en ? 'el_GR' : 'en_GB' }}">@endif
 <meta property="og:url" content="@yield('canonical', url()->current())">
@@ -37,7 +37,7 @@ try{if(localStorage.getItem('vision-consent')==='all')gtag('consent','update',{a
 <meta property="og:image" content="{{ asset('images/site/og.jpg') }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{{ __('Ενοικίαση αυτοκινήτων Vision στη Μύκονο, ηλιοβασίλεμα') }}">
+<meta property="og:image:alt" content="{{ __('Ενοικίαση αυτοκινήτου Vision στη Θεσσαλονίκη') }}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="64x64" href="{{ asset('images/favicon-64.png') }}">
 <link rel="icon" type="image/png" sizes="192x192" href="{{ asset('images/favicon-192.png') }}">

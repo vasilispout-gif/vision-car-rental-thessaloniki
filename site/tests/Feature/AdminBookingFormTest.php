@@ -32,10 +32,10 @@ class AdminBookingFormTest extends TestCase
 
         return array_merge([
             'first_name' => 'Γιώργος', 'last_name' => 'Τηλέφωνο', 'phone_prefix' => '+30', 'phone' => '694 111 2222',
-            'vehicle_id' => Vehicle::where('slug', 'atv')->value('id'),
+            'vehicle_id' => Vehicle::where('slug', 'panda')->value('id'),
             'pickup_at' => $from->format('Y-m-d\TH:i'), 'return_at' => $from->copy()->addDays(2)->format('Y-m-d\TH:i'),
-            'pickup_location_id' => Location::where('slug', 'office')->value('id'),
-            'return_location_id' => Location::where('slug', 'office')->value('id'),
+            'pickup_location_id' => Location::where('slug', 'airport')->value('id'),
+            'return_location_id' => Location::where('slug', 'airport')->value('id'),
             'source' => 'phone', 'amount' => '120',
             'extras' => [],
         ], $over);
@@ -89,7 +89,7 @@ class AdminBookingFormTest extends TestCase
         $from = now()->addDays(6)->setTime(9, 0);
         $this->actingAs($this->staff)->put("/admin/bookings/{$b->id}", $this->form([
             'pickup_at' => $from->format('Y-m-d\TH:i'), 'return_at' => $from->copy()->addDays(3)->format('Y-m-d\TH:i'),
-            'extras' => [\App\Models\Extra::where('slug', 'helmet')->value('id') => 1],
+            'extras' => [\App\Models\Extra::where('slug', 'seat')->value('id') => 1],
         ]))->assertSessionHasNoErrors();
 
         $b->refresh();

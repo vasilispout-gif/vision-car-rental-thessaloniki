@@ -23,13 +23,13 @@ class SeoTest extends TestCase
         $html = $this->get('/')->assertOk()->getContent();
 
         $this->assertSame(1, substr_count($html, '<h1'));
-        $this->assertStringContainsString('Ενοικίαση αυτοκινήτων στη Μύκονο</h1>', $html);
-        $this->assertStringContainsString('<title>Ενοικίαση Αυτοκινήτων Μύκονος | Vision Car Rentals</title>', $html);
+        $this->assertStringContainsString('Ενοικίαση αυτοκινήτου στη Θεσσαλονίκη</h1>', $html);
+        $this->assertStringContainsString('<title>Ενοικίαση Αυτοκινήτου Θεσσαλονίκη | Vision Car Rentals</title>', $html);
         $this->assertStringContainsString('<meta property="og:image" content="'.asset('images/site/og.jpg').'">', $html);
         $this->assertStringContainsString('<meta name="robots" content="index,follow,max-image-preview:large">', $html);
         // Fleet and locations are in the HTML, not only built by the script.
         $this->assertStringContainsString('<h3 class="tile-name">Jeep Wrangler Unlimited</h3>', $html);
-        $this->assertStringContainsString('<h3>Αεροδρόμιο Μυκόνου</h3>', $html);
+        $this->assertStringContainsString('<h3>Αεροδρόμιο Θεσσαλονίκης «Μακεδονία»</h3>', $html);
 
         // Blade must not treat "@context" as one of its own commands (it did in an earlier version).
         $this->assertStringContainsString('<script type="application/ld+json">{"@context":"https://schema.org"', $html);
@@ -37,7 +37,9 @@ class SeoTest extends TestCase
         $graph = json_decode($m[1], true)['@graph'];
         $business = $graph[0];
         $this->assertSame('AutoRental', $business['@type']);
-        $this->assertSame(['streetAddress' => 'Ορνός', 'addressLocality' => 'Μύκονος', 'postalCode' => '84600'], array_intersect_key($business['address'], array_flip(['streetAddress', 'addressLocality', 'postalCode'])));
+        // No store yet: the city and region, no street or postcode.
+        $this->assertSame(['addressLocality' => 'Θεσσαλονίκη', 'addressRegion' => 'Κεντρική Μακεδονία', 'addressCountry' => 'GR'], array_intersect_key($business['address'], array_flip(['streetAddress', 'addressLocality', 'addressRegion', 'addressCountry', 'postalCode'])));
+        $this->assertSame([40.6401, 22.9444], [(float) $business['geo']['latitude'], (float) $business['geo']['longitude']]);
         $this->assertSame(['00:00', '23:59'], [$business['openingHoursSpecification'][0]['opens'], $business['openingHoursSpecification'][0]['closes']]);
         $this->assertCount(7, $business['openingHoursSpecification'][0]['dayOfWeek']);
         // The main questions are on the home page; the full list (with its schema) is on /faqs.
@@ -45,7 +47,7 @@ class SeoTest extends TestCase
             $this->assertStringContainsString('<summary>'.e($q['q']).'</summary>', $html);
         }
         $this->assertStringContainsString('href="'.route('faq').'">Όλες οι ερωτήσεις</a>', $html);
-        $this->assertStringContainsString('Ορνός, 84600 Μύκονος', $html);
+        $this->assertStringContainsString('<li>Θεσσαλονίκη</li>', $html);   // footer address
     }
 
     public function test_tag_manager_only_on_the_live_site_with_consent_defaults(): void
@@ -55,9 +57,13 @@ class SeoTest extends TestCase
         $this->assertStringContainsString("gtag('consent','default'", $html);
         $this->assertStringContainsString('data-consent="all"', $html);
 
+        // No container id yet: nothing loads, even on the live site.
         $this->app['env'] = 'production';
+        $this->assertStringNotContainsString('googletagmanager.com', $this->get('/')->getContent());
+
+        Setting::put('gtm_id', 'GTM-ABC1234');
         $html = $this->get('/')->getContent();
-        $this->assertStringContainsString("'dataLayer','GTM-NK8WZSWF'", $html);
+        $this->assertStringContainsString("'dataLayer','GTM-ABC1234'", $html);
         $this->assertLessThan(strpos($html, 'gtm.js?id='), strpos($html, "gtag('consent','default'"));  // consent first
 
         Setting::put('gtm_id', 'bad"><script>');

@@ -18,7 +18,7 @@ class StatsTest extends TestCase
 
     private function make(string $date, int $days, string $status, ?float $amount, string $source = 'website'): void
     {
-        $office = Location::where('slug', 'office')->value('id');
+        $office = Location::where('slug', 'airport')->value('id');
         $from = Carbon::parse($date.' 10:00');
         Booking::create([
             'reference' => Booking::nextReference(), 'customer_id' => Customer::create(['first_name' => 'A', 'last_name' => 'B'.mt_rand(), 'phone' => '1'])->id,

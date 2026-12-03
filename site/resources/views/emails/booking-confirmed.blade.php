@@ -12,5 +12,5 @@
 @include('emails._details')
 <p style="margin:0 0 6px"><b>Στην παραλαβή φέρτε</b></p>
 <p style="margin:0 0 18px">Δίπλωμα οδήγησης σε ισχύ και ταυτότητα ή διαβατήριο του οδηγού.</p>
-<p style="margin:0 0 6px">Τα λέμε στη Μύκονο,<br><b>Η ομάδα της Vision</b></p>
+<p style="margin:0 0 6px">Τα λέμε στη Θεσσαλονίκη,<br><b>Η ομάδα της Vision</b></p>
 @endsection

@@ -15,27 +15,24 @@ use App\Models\Vehicle;
 class EnglishContent
 {
     public const VEHICLES = [
-        'fiat500' => 'Open top for drives to the beaches and easy parking in the narrow streets of Mykonos Town.',
-        'fiat500a' => 'Open top and automatic gearbox, for easy driving in the narrow streets of Mykonos Town and trips to the beaches.',
-        'mini' => 'Drop the roof and drive up to Ano Mera with views over the Aegean.',
-        'wrangler' => 'Open top, high driving position and 4x4 for the dirt roads to the most secluded beaches.',
-        'rrsport' => 'The black Range Rover Sport for nights out, sunsets at Armenistis lighthouse and transfers in style.',
+        'fiat500' => 'Open top for drives along the seafront and easy parking in the city centre.',
+        'fiat500a' => 'Open top and automatic gearbox, for easy driving in Thessaloniki traffic and drives along the seafront.',
+        'mini' => 'Drop the roof and drive up to Ano Poli for views over the city and the Thermaic Gulf.',
+        'wrangler' => 'Open top, high driving position and 4x4 for day trips to Halkidiki and the mountain roads of Mount Olympus.',
+        'rrsport' => 'The black Range Rover Sport for business meetings, nights out and transfers in style.',
         'vito' => 'Black Mercedes Vito with premium grille and tinted rear windows. Ideal for large groups and VIP transfers, with or without a driver.',
-        'vclass' => 'For groups, families and VIP transfers from the airport and the ports, with or without a driver.',
-        'scooter' => 'Easy parking in Mykonos Town and quick trips between the beaches.',
-        'atv' => 'The most fun way to see Mykonos. For two people, with a top box and helmets.',
-        'rzr' => 'Buggy with a protective roll cage and suspension for the roughest roads on the island.',
+        'vclass' => 'For groups, families and VIP transfers from Thessaloniki Airport, the station and the port, with or without a driver.',
     ];
 
     public const LOCATIONS = [
-        'office' => ['Vision store, Ornos', 'Ornos store', 'Pick up from our store in Ornos.'],
-        'airport' => ['Mykonos Airport', 'Airport', 'We meet you at arrivals. Just give us your flight number.'],
-        'newport' => ['Mykonos New Port', 'New port', 'Delivered at the exit of your ferry or cruise ship.'],
-        'custom' => ['Your location', 'Your location', 'Hotel, villa, beach or any address in Mykonos.'],
+        'airport' => ['Thessaloniki Airport (SKG)', 'Airport', 'We meet you at arrivals. Just give us your flight number.'],
+        'station' => ['Thessaloniki Railway Station', 'Railway station', 'We meet you outside the main entrance of the new railway station.'],
+        'ktel' => ['KTEL Macedonia bus station', 'KTEL bus station', 'We meet you at the KTEL Macedonia intercity bus station.'],
+        'port' => ['Thessaloniki Port', 'Port', 'Delivered at the passenger terminal of the port.'],
+        'custom' => ['Your location', 'Your location', 'Hotel, home or any address in Thessaloniki (city centre, Kalamaria, Panorama, Thermi, etc.).'],
     ];
 
     public const EXTRAS = [
-        'helmet' => 'A second helmet in the right size',
         'chauffeur' => 'Professional driver for a transfer or the whole rental',
         'driver' => 'A second insured driver',
         'seat' => 'For children aged 0–4',
@@ -69,7 +66,7 @@ class EnglishContent
             }
         }
         if (blank(Setting::get('address_en'))) {
-            Setting::put('address_en', 'Ornos, 84600 Mykonos, Greece');
+            Setting::put('address_en', 'Thessaloniki, Greece');
         }
         foreach (['terms_en' => 'terms_en.md', 'faq_en' => 'faq_en.md'] as $key => $file) {
             if (blank(Setting::get($key)) && is_file(resource_path('legal/'.$file))) {

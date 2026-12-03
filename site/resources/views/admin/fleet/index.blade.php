@@ -21,7 +21,7 @@
       <tr>
         <td>@if($p = $v->photos->first())<img class="thumb" src="{{ asset($p->path) }}" alt="">@else<span class="thumb"></span>@endif</td>
         <td><a class="code" href="{{ route('admin.fleet.edit', $v) }}">{{ $v->name }}</a><span class="sub">{{ $v->label_el }} · {{ $v->photos->count() }} φωτογραφίες{{ $v->units > 1 ? ' · '.$v->units.' τεμάχια' : '' }}@if($v->unitsList->isNotEmpty())<br>{{ $v->unitsList->pluck('plate')->filter()->implode(', ') }}@endif</span></td>
-        <td>{{ \App\Models\Vehicle::TYPES[$v->type] }}</td>
+        <td>{{ \App\Models\Vehicle::TYPES[$v->type] ?? $v->type }}</td>
         <td class="num">{{ $v->seats }}</td>
         <td colspan="3">
           <form class="inline" method="post" action="{{ route('admin.fleet.quick') }}">

@@ -3,16 +3,16 @@
   <div class="wrap cols">
     <div>
       <img class="logo" src="{{ asset(\App\Support\Locale::current() === 'en' ? 'images/logo-en.webp' : 'images/logo.webp') }}" alt="{{ __('Vision Ενοικιάσεις Αυτοκινήτων') }}" style="height:44px" width="134" height="44" loading="lazy">
-      <p style="margin-top:1rem;max-width:22rem">{{ __('Car rentals, ATVs & transfers στη Μύκονο. Παράδοση σε αεροδρόμιο, λιμάνια, ξενοδοχεία και βίλες.') }}</p>
+      <p style="margin-top:1rem;max-width:22rem">{{ __('Ενοικίαση αυτοκινήτου και transfers στη Θεσσαλονίκη. Παράδοση στο αεροδρόμιο, στον σταθμό, στο ξενοδοχείο ή στο σπίτι σας, 24/7.') }}</p>
     </div>
     <div><h4>{{ __('Επικοινωνία') }}</h4><ul>
-      <li><a href="tel:{{ preg_replace('/[^\d+]/', '', $s['phone']) }}">{{ $s['phone'] }}</a> <span class="muted">({{ __('Μύκονος') }})</span></li>
+      <li><a href="tel:{{ preg_replace('/[^\d+]/', '', $s['phone']) }}">{{ $s['phone'] }}</a> <span class="muted">(24/7)</span></li>
       @if(! empty($s['phone2']))<li><a href="tel:{{ preg_replace('/[^\d+]/', '', $s['phone2']) }}">{{ $s['phone2'] }}</a></li>@endif
       <li><a href="mailto:{{ $s['email'] }}">{{ $s['email'] }}</a></li>
       <li>{{ $s['address'] }}</li>
       <li>{{ __('Ανοιχτά 24 ώρες, 7 ημέρες') }}</li>
       <li><a href="{{ lroute('contact') }}">{{ __('Χάρτης και επικοινωνία →') }}</a></li></ul></div>
-    <div><h4>{{ __('Ενοικίαση στη Μύκονο') }}</h4><ul class="foot-cats">
+    <div><h4>{{ __('Ενοικίαση στη Θεσσαλονίκη') }}</h4><ul class="foot-cats">
       @foreach($footCats as $c)<li><a href="{{ lroute('category', $c->slug) }}">{{ \App\Support\Locale::field($c, 'name') }}</a></li>@endforeach
     </ul></div>
     <div><h4>{{ __('Ακολουθήστε μας') }}</h4><ul>
@@ -20,5 +20,5 @@
       <li><a href="{{ $s['facebook'] }}" target="_blank" rel="noopener">Facebook</a></li>
       <li><a href="https://api.whatsapp.com/send?phone={{ $s['whatsapp'] }}" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
   </div>
-  <div class="foot-bottom"><div class="wrap"><span>© {{ date('Y') }} {{ ($s['company_legal_name'] ?? null) ?: 'Vision Car Rentals' }} · {{ __('Μύκονος') }}{{ ! empty($s['company_vat']) ? ' · '.__('ΑΦΜ').' '.$s['company_vat'] : '' }}{{ ! empty($s['company_gemi']) ? ' · '.__('ΓΕΜΗ').' '.$s['company_gemi'] : '' }}{{ ! empty($s['company_mhte']) ? ' · '.__('ΜΗΤΕ').' '.$s['company_mhte'] : '' }}</span><span><a href="{{ lroute('faq') }}">{{ __('Συχνές ερωτήσεις') }}</a> · <a href="{{ lroute('terms') }}">{{ __('Όροι και προϋποθέσεις') }}</a> · <a href="{{ lroute('privacy') }}">{{ __('Απόρρητο') }}</a> · <a href="#" data-cookie-settings>Cookies</a> · {{ __('Ασφαλείς πληρωμές μέσω Viva Wallet') }}</span></div></div>
+  <div class="foot-bottom"><div class="wrap"><span>© {{ date('Y') }} {{ ($s['company_legal_name'] ?? null) ?: 'Vision Car Rentals' }} · {{ __('Θεσσαλονίκη') }}{{ ! empty($s['company_vat']) ? ' · '.__('ΑΦΜ').' '.$s['company_vat'] : '' }}{{ ! empty($s['company_gemi']) ? ' · '.__('ΓΕΜΗ').' '.$s['company_gemi'] : '' }}{{ ! empty($s['company_mhte']) ? ' · '.__('ΜΗΤΕ').' '.$s['company_mhte'] : '' }}</span><span><a href="{{ lroute('faq') }}">{{ __('Συχνές ερωτήσεις') }}</a> · <a href="{{ lroute('terms') }}">{{ __('Όροι και προϋποθέσεις') }}</a> · <a href="{{ lroute('privacy') }}">{{ __('Απόρρητο') }}</a> · <a href="#" data-cookie-settings>Cookies</a> · {{ __('Ασφαλείς πληρωμές μέσω Viva Wallet') }}</span></div></div>
 </footer>

@@ -1,5 +1,5 @@
 /* Vision public site. Converted from the approved prototype. */
-/* Layout: an all-black "Mykonos night" page where the photography carries the summer light —
+/* Layout: an all-black "city night" page where the photography carries the summer light —
    full-bleed photo/video slider, photo-led cards, yellow road-marking accents; admin = dense two-pane tool. */
 :root{
   --paper:#0A0A0B; --surface:#131416; --sunk:#1C1D20; --ink:#F1F1ED; --muted:#A0A4A8; --line:#26282C;
@@ -238,6 +238,7 @@ textarea.control{resize:vertical;min-height:84px}
 .svc-body h3{font-size:1.25rem;margin-bottom:.45rem}
 .svc-body p{color:#CFD2D5;font-size:.94rem}
 .svc-body .btn{margin-top:1rem}
+.svc-grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:900px){.svc-grid{grid-template-columns:1fr}.svc{min-height:360px}}
 
 /* How */

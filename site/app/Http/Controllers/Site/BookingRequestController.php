@@ -24,7 +24,7 @@ class BookingRequestController extends Controller
     {
         // Bots fill the hidden "website" field. Pretend success, store nothing.
         if (filled($request->input('website'))) {
-            return response()->json(['reference' => 'VSN-'.random_int(30000, 99999)], 201);
+            return response()->json(['reference' => \App\Models\Booking::prefix().'-'.random_int(30000, 99999)], 201);
         }
 
         // The language the customer booked in: their messages and emails follow it.
@@ -73,7 +73,7 @@ class BookingRequestController extends Controller
             return $this->fail(__('Το όχημα ή η τοποθεσία δεν είναι πλέον διαθέσιμα. Ανανεώστε τη σελίδα και δοκιμάστε ξανά.'), 422);
         }
         if ($pickup->is_custom && blank($data['pickup_address'] ?? null)) {
-            return $this->fail(__('Γράψτε την τοποθεσία παραλαβής, π.χ. το ξενοδοχείο ή τη βίλα σας.'), 422);
+            return $this->fail(__('Γράψτε την τοποθεσία παραλαβής, π.χ. το ξενοδοχείο ή τη διεύθυνσή σας.'), 422);
         }
         if ($return->is_custom && blank($data['return_address'] ?? null)) {
             return $this->fail(__('Γράψτε την τοποθεσία επιστροφής.'), 422);

@@ -19,38 +19,30 @@ function rateFor(c, d){
   return s ? s.rate : c.rate;
 }
 const curRate = c => rateFor(c, trip().pick);
+/* Slide photos: a name = images/site/NAME.webp, a path = images/PATH.webp (e.g. fleet/vito-1). */
 const SLIDES = [
-  {id:'mykonos', tab:__('Μύκονος'), desk:'h-sunset', mob:'m-windmill', video:'reel-1', phone:'reel-1', eyebrow:'Vision · Car rentals, ATVs & transfers',
-   title:__('Η Μύκονος <span class="mark">στον δικό σας ρυθμό.</span>'),
-   text:__('Αυτοκίνητα, ATV, buggy και scooter με παράδοση στο αεροδρόμιο, στα λιμάνια ή στη βίλα σας. Κράτηση online χωρίς κάρτα.'),
+  {id:'thessaloniki', tab:__('Θεσσαλονίκη'), desk:'h-sunset', mob:'h-sunset', eyebrow:'Vision · Car rental Thessaloniki',
+   title:__('Ενοικίαση αυτοκινήτου <span class="mark">στη Θεσσαλονίκη.</span>'),
+   text:__('Παράδοση στο αεροδρόμιο Μακεδονία, στον σταθμό, στο ξενοδοχείο ή στο σπίτι σας, 24/7. Κράτηση online χωρίς κάρτα.'),
    cta:[{t:__('Κάντε κράτηση'), go:'book', primary:true},{t:__('Δείτε τον στόλο'), go:'fleet'}]},
-  {id:'windmills', tab:__('Ανεμόμυλοι'), desk:'h-windmill', mob:'m-windmill2', eyebrow:'Jeep Wrangler Unlimited',
-   title:__('Από τους ανεμόμυλους <span class="mark">ως τη θάλασσα.</span>'),
-   text:__('Ανοιχτή οροφή, όλη η παρέα μαζί και οι πιο όμορφες διαδρομές του νησιού.'),
-   cta:[{t:__('Δείτε το Jeep'), qv:'wrangler', primary:true},{t:__('Όλα τα 4x4'), go:'fleet', cat:'4x4'}]},
-  {id:'atv', tab:'ATV & Buggy', desk:'h-atv', mob:'m-atv', phone:'reel-2', eyebrow:'ATV & Buggy',
-   title:__('Κάθε παραλία, <span class="mark">κάθε χωματόδρομος.</span>'),
-   text:__('ATV CFMOTO και Polaris RZR για να φτάσετε στις πιο κρυφές παραλίες της Μυκόνου. Κράνη μαζί.'),
-   cta:[{t:__('Δείτε τα ATV & buggy'), type:'atv', primary:true}]},
-  {id:'transfers', tab:'Transfers', desk:'h-airport', mob:'m-driver', eyebrow:'Transfers',
+  {id:'suv', tab:'SUV & 4x4', desk:'fleet/wrangler-1', mob:'fleet/wrangler-6', eyebrow:'Jeep Wrangler Unlimited',
+   title:__('Από την πόλη <span class="mark">ως τη Χαλκιδική.</span>'),
+   text:__('SUV και 4x4 για εκδρομές στην Κασσάνδρα, στη Σιθωνία και στον Όλυμπο, με χώρο για όλη την παρέα.'),
+   cta:[{t:__('Δείτε το Jeep'), qv:'wrangler', primary:true},{t:__('Όλα τα SUV & 4x4'), go:'fleet', cat:'crossover-suv'}]},
+  {id:'transfers', tab:'Transfers', desk:'fleet/vito-1', mob:'fleet/vito-4', eyebrow:'Transfers',
    title:__('Σας περιμένουμε <span class="mark">στις αφίξεις.</span>'),
-   text:__('Mercedes V-Class και Range Rover με επαγγελματία οδηγό από το αεροδρόμιο και τα λιμάνια προς όλο το νησί.'),
+   text:__('Mercedes V-Class και Range Rover με επαγγελματία οδηγό από το αεροδρόμιο Μακεδονία, τον σταθμό και το λιμάνι.'),
    cta:[{t:__('Κλείστε transfer'), go:'book', pick:'airport', chauffeur:true, primary:true},{t:__('Υπηρεσίες'), go:'services'}]},
-  {id:'sunset', tab:__('Ηλιοβασίλεμα'), desk:'h-lighthouse', mob:'m-lighthouse', eyebrow:__('Φάρος του Αρμενιστή'),
-   title:__('Ηλιοβασίλεμα <span class="mark">με θέα το Αιγαίο.</span>'),
-   text:__('Range Rover Sport και Jeep για βραδινές διαδρομές προς τα πιο όμορφα σημεία του νησιού.'),
-   cta:[{t:__('Δείτε το Range Rover'), qv:'rrsport', primary:true},{t:__('Η Μύκονος σε βίντεο'), go:'reels'}]}
+  {id:'luxury', tab:__('Πολυτελή'), desk:'g-300', mob:'fleet/rrsport-6', eyebrow:'Range Rover Sport',
+   title:__('Βράδυ στην πόλη, <span class="mark">με στυλ.</span>'),
+   text:__('Range Rover Sport, Mini Cooper Cabrio και Fiat 500 Cabrio για βόλτες στη Νέα Παραλία, επαγγελματικές συναντήσεις και βραδινές εξόδους.'),
+   cta:[{t:__('Δείτε το Range Rover'), qv:'rrsport', primary:true},{t:__('Πολυτελή & cabrio'), go:'fleet', cat:'luxury-convertible'}]}
 ];
-const REELS = [
-  {id:'reel-1', cap:__('Τα νερά της Μυκόνου')}, {id:'reel-2', cap:__('ATV για κάθε παραλία')}, {id:'reel-3', cap:__('Scooter για τη Χώρα')},
-  {id:'reel-4', cap:__('Άφιξη με στυλ')}, {id:'reel-5', cap:__('Το κατάστημα στον Ορνό')}
-];
-const GALLERY = [
-  [156,__('Jeep Wrangler στους ανεμόμυλους')],[163,__('Mini Cabrio στα σοκάκια της Χώρας')],[133,__('Polaris RZR στους λόφους')],[300,__('Range Rover Sport στο ηλιοβασίλεμα')],
-  [146,__('Jeep Wrangler στη Χώρα')],[128,__('Ζευγάρι σε ATV CFMOTO')],[283,__('Range Rover στον φάρο του Αρμενιστή')],[164,__('Mini Cabrio με θέα τη θάλασσα')],
-  [141,__('Jeep Wrangler με ανοιχτή οροφή')],[308,__('Range Rover και Jeep στο ηλιοβασίλεμα')],[152,__('Jeep στους ανεμόμυλους')],[126,__('Polaris RZR στον δρόμο')],
-  [148,__('Jeep στα στενά της Χώρας')],[320,__('ATV στο σούρουπο')]
-];
+const slideImg = n => (n.includes('/') ? V.images : M)+n+'.webp';
+/* Instagram reels and photo gallery (lightbox). Empty: the videos and photos of the island site are not used here.
+   Add {id, cap} reels / [number, alt] photos with Thessaloniki material to show them again. */
+const REELS = [];
+const GALLERY = [];
 const COUNTRIES = [__('Ελλάδα'),__('Ηνωμένο Βασίλειο'),__('ΗΠΑ'),__('Γερμανία'),__('Ιταλία'),__('Γαλλία'),__('Ολλανδία'),__('Ελβετία'),__('Ισπανία'),__('Ηνωμένα Αραβικά Εμιράτα'),__('Ισραήλ'),__('Βραζιλία'),__('Άλλη')];
 const PREFIXES = ['+30','+44','+1','+49','+39','+33','+31','+41','+34','+971','+972','+55'];
 
@@ -71,7 +63,7 @@ const img = (c, i=0) => c.imgs[i] || c.imgs[0] || M+'soon.webp';
 const thumb = (c, i=0) => (c.th && (c.th[i] || c.th[0])) || img(c,i);
 const photo = (c, extra='', i=0, big=false) => `<img src="${big?img(c,i):thumb(c,i)}" alt="${esc(c.name)}" loading="lazy" style="object-position:${c.pos||'50% 55%'}"${extra}>${c.soon?__('<span class="soon">Φωτογραφία σύντομα</span>'):''}`;
 const dw = n => n===1 ? __('ημέρα') : __('ημέρες');
-const TYPE_NAME = {car:__('Αυτοκίνητο'), atv:'ATV / Buggy', moto:'Scooter'};
+const TYPE_NAME = {car:__('Αυτοκίνητο')};
 const TODAY = new Date(); TODAY.setHours(0,0,0,0);
 const relDate = (n, time) => { const d=addDays(TODAY,n); const [h,m]=time.split(':').map(Number); d.setHours(h,m,0,0); return d; };
 const ICONS = {
@@ -79,7 +71,6 @@ const ICONS = {
   door:'<path d="M5 21V9l6-6h8v18z"/><path d="M15 13h2"/>',
   bag:'<rect x="5" y="8" width="14" height="12" rx="2"/><path d="M9 8V5h6v3"/>',
   gear:'<circle cx="6" cy="6" r="1.8"/><circle cx="12" cy="6" r="1.8"/><circle cx="18" cy="6" r="1.8"/><circle cx="6" cy="18" r="1.8"/><circle cx="12" cy="18" r="1.8"/><path d="M6 8v8M12 8v8M18 8v4H6"/>',
-  helmet:'<path d="M4 15a8 8 0 0 1 16 0v2H4z"/><path d="M12 7v4M4 17h16"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   plane:'<path d="M2 16l20-6-2-3-7 2-5-6H6l2 7-4 1-2-2H1l1 5z"/><path d="M3 21h18"/>',
   ship:'<path d="M3 17l2 4h14l2-4-9-3z"/><path d="M6 15V9h12v6"/><path d="M12 9V4"/><path d="M9 4h6"/>',
@@ -130,12 +121,12 @@ const lineAmt = l => l.req ? __('<span class="muted">κατόπιν αιτήμα
 function specs(c){
   if(c.type==='car') return `<div class="specs"><span>${icon('seat')}${c.seats} ${__('θέσεις')}</span><span>${icon('door')}${c.doors} ${__('πόρτες')}</span>
     <span>${icon('bag')}${c.bags} ${c.bags===1?__('βαλίτσα'):__('βαλίτσες')}</span><span>${icon('gear')}${c.trans==='A'?__('Αυτόματο'):__('Χειροκίνητο')}</span></div>`;
-  return `<div class="specs"><span>${icon('seat')}${__('έως')} ${c.seats} ${__('άτομα')}</span><span>${icon('helmet')}${__('Κράνη μαζί')}</span><span>${icon('sun')}${c.type==='moto'?__('Ιδανικό για τη Χώρα'):__('Για παραλίες & χωματόδρομους')}</span></div>`;
+  return `<div class="specs"><span>${icon('seat')}${__('έως')} ${c.seats} ${__('άτομα')}</span></div>`;
 }
 const inCat = (c, cat) => cat==='all' || (cat.startsWith('type:') ? c.type===cat.slice(5) : c.cats.includes(cat));
 function chips(el, current, onPick){
   const parentOf = id => (CATS.find(c=>c.id===id)||{}).parent || null;
-  const on = id => id===current || parentOf(current)===id || (current==='type:atv' && (id==='atv'||id==='buggies'));
+  const on = id => id===current || parentOf(current)===id;
   const chip = (id, name, pressed) => `<button type="button" class="chip" data-cat="${id}" aria-pressed="${pressed}">${esc(name)}</button>`;
   const top = [{id:'all', name:__('Όλα')}].concat(CATS.filter(c=>!c.parent));
   const open = top.find(t=>t.id!=='all' && CATS.some(c=>c.parent===t.id) && on(t.id));
@@ -160,7 +151,7 @@ function initSearch(){
     e.preventDefault();
     const s = { pick:$('#s-pick').value, ret:$('#s-ret').value, pd:$('#s-pd').value, pt:$('#s-pt').value, rd:$('#s-rd').value, rt:$('#s-rt').value, pickAddr:$('#s-pick-addr').value.trim(), retAddr:$('#s-ret-addr').value.trim() };
     const err = $('#search-err');
-    if(s.pick==='custom' && !s.pickAddr){ err.textContent=__('Γράψτε την τοποθεσία παραλαβής, π.χ. το ξενοδοχείο ή τη βίλα σας.'); err.hidden=false; $('#s-pick-addr').focus(); return; }
+    if(s.pick==='custom' && !s.pickAddr){ err.textContent=__('Γράψτε την τοποθεσία παραλαβής, π.χ. το ξενοδοχείο ή τη διεύθυνσή σας.'); err.hidden=false; $('#s-pick-addr').focus(); return; }
     if(s.ret==='custom' && !s.retAddr){ err.textContent=__('Γράψτε την τοποθεσία επιστροφής.'); err.hidden=false; $('#s-ret-addr').focus(); return; }
     if(!s.pd || !s.rd){ err.textContent=__('Συμπληρώστε ημερομηνίες παραλαβής και επιστροφής.'); err.hidden=false; return; }
     const p = at(s.pd,s.pt), r = at(s.rd,s.rt);
@@ -172,18 +163,18 @@ function initSearch(){
 function syncSearch(){ $('#s-pick').value=state.s.pick; $('#s-ret').value=state.s.ret; $('#s-pd').value=state.s.pd; $('#s-rd').value=state.s.rd; $('#s-pt').value=state.s.pt; $('#s-rt').value=state.s.rt;
   $('#s-pick-addr').value=state.s.pickAddr||''; $('#s-ret-addr').value=state.s.retAddr||''; updateAddr(); }
 
-/* ---------- Custom location search (prototype: Mykonos places list; final site: Google Places Autocomplete) ---------- */
+/* ---------- Custom location search (prototype: Thessaloniki places list; final site: Google Places Autocomplete) ---------- */
 const PLACES = [
-  [__('Χώρα Μυκόνου'),__('Κέντρο')],[__('Μικρή Βενετία'),__('Χώρα')],[__('Ανεμόμυλοι (Κάτω Μύλοι)'),__('Χώρα')],[__('Ορνός'),__('Παραλία')],[__('Άγιος Ιωάννης'),__('Παραλία')],[__('Πλατύς Γιαλός'),__('Παραλία')],
-  [__('Ψαρού'),__('Παραλία')],[__('Παράγκα'),__('Παραλία')],['Paradise',__('Παραλία')],['Super Paradise',__('Παραλία')],[__('Καλό Λιβάδι'),__('Παραλία')],[__('Ελιά'),__('Παραλία')],[__('Καλαφάτης'),__('Παραλία')],
-  [__('Αγράρι'),__('Παραλία')],[__('Άγιος Στέφανος'),__('Παραλία')],[__('Τούρλος'),__('Περιοχή')],[__('Άνω Μερά'),__('Χωριό')],[__('Φτελιά'),__('Παραλία')],[__('Πάνορμος'),__('Παραλία')],[__('Άγιος Σώστης'),__('Παραλία')],
-  [__('Λια'),__('Παραλία')],[__('Αγία Άννα'),__('Παραλία')],[__('Καλό Λιβάδι'),__('Παραλία')],[__('Φάρος Αρμενιστή'),__('Αξιοθέατο')],[__('Μαρίνα Μυκόνου'),__('Τούρλος')]
+  [__('Κέντρο Θεσσαλονίκης'),__('Κέντρο')],[__('Πλατεία Αριστοτέλους'),__('Κέντρο')],[__('Λευκός Πύργος'),__('Κέντρο')],[__('Νέα Παραλία'),__('Κέντρο')],[__('Λαδάδικα'),__('Κέντρο')],
+  [__('Άνω Πόλη'),__('Περιοχή')],[__('Καλαμαριά'),__('Περιοχή')],[__('Πυλαία'),__('Περιοχή')],[__('Πανόραμα'),__('Περιοχή')],[__('Θέρμη'),__('Περιοχή')],[__('Περαία'),__('Περιοχή')],
+  [__('Νέοι Επιβάτες'),__('Περιοχή')],[__('Εύοσμος'),__('Περιοχή')],[__('Συκιές'),__('Περιοχή')],[__('Νεάπολη'),__('Περιοχή')],[__('Χαριλάου'),__('Περιοχή')],
+  [__('Διεθνής Έκθεση Θεσσαλονίκης (ΔΕΘ)'),__('Κέντρο')],[__('Μέγαρο Μουσικής'),__('Αξιοθέατο')],['Mediterranean Cosmos',__('Εμπορικό κέντρο')],[__('Πανεπιστήμιο ΑΠΘ'),__('Κέντρο')]
 ].filter((p,i,a)=>a.findIndex(q=>q[0]===p[0])===i);
 const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const GR = {α:'a',β:'v',γ:'g',δ:'d',ε:'e',ζ:'z',η:'i',θ:'th',ι:'i',κ:'k',λ:'l',μ:'m',ν:'n',ξ:'x',ο:'o',π:'p',ρ:'r',σ:'s',ς:'s',τ:'t',υ:'y',φ:'f',χ:'ch',ψ:'ps',ω:'o'};
 const latin = t => norm(t).replace(/[α-ω]/g, c=>GR[c]||c);
 const hit = (name, q) => { const n=norm(name), l=latin(name), ql=latin(q); return n.includes(norm(q)) || l.includes(ql) || l.replace(/y/g,'u').includes(ql.replace(/y/g,'u')); };
-const mapsUrl = q => 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', Mykonos, Greece');
+const mapsUrl = q => 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', Thessaloniki, Greece');
 function updateAddr(){
   const p=$('#s-pick').value==='custom', r=$('#s-ret').value==='custom';
   $('#addr-pick-wrap').hidden=!p; $('#addr-ret-wrap').hidden=!r; $('#addr-row').hidden=!(p||r);
@@ -198,7 +189,7 @@ function setupAC(k){
     const m=PLACES.filter(([n,t])=>!q || hit(n,q) || hit(t,q)).slice(0,6);
     items=m.map(([n,t])=>({v:n, t}));
     if(inp.value.trim() && !m.some(([n])=>norm(n)===q)) items.push({v:inp.value.trim(), t:__('Χρήση αυτής της διεύθυνσης'), typed:true});
-    list.innerHTML = items.map((it,i)=>`<li role="option" id="ac-${k}-${i}" data-i="${i}" aria-selected="${i===cur}">${icon('pin')}<span>${esc(it.v)}<small>${esc(it.t)}${it.typed?'':__(' · Μύκονος')}</small></span></li>`).join('');
+    list.innerHTML = items.map((it,i)=>`<li role="option" id="ac-${k}-${i}" data-i="${i}" aria-selected="${i===cur}">${icon('pin')}<span>${esc(it.v)}<small>${esc(it.t)}${it.typed?'':__(' · Θεσσαλονίκη')}</small></span></li>`).join('');
     list.hidden=!items.length; inp.setAttribute('aria-expanded',String(!list.hidden));
   };
   inp.addEventListener('focus',render);
@@ -228,7 +219,8 @@ function renderHome(){
   renderFinder();
 }
 function initStatic(){
-  $('#reel-list').innerHTML = REELS.map((r,i)=>`<button type="button" class="reel" data-reel="${i}" aria-label="${__('Βίντεο:')} ${esc(r.cap)}">
+  const list = $('#reel-list'); if(!list || !REELS.length) return;   // the video section is not shown on this site
+  list.innerHTML = REELS.map((r,i)=>`<button type="button" class="reel" data-reel="${i}" aria-label="${__('Βίντεο:')} ${esc(r.cap)}">
     <img src="${VID}${r.id}.webp" alt="" loading="lazy"><video muted loop playsinline preload="none" poster="${VID}${r.id}.webp" data-src="${VID}${r.id}-loop.mp4"></video>
     <span class="play">${icon('play','style="width:22px;height:22px"')}</span><span class="cap">${esc(r.cap)}</span></button>`).join('');
   const canHover = matchMedia('(hover:hover)').matches;
@@ -249,8 +241,8 @@ const isMobile = () => matchMedia('(max-width:860px)').matches;
 function initSlider(){
   const root=$('#slider'), wrap=$('#slides'), tabs=$('#slide-tabs'), pauseBtn=$('#sl-pause');
   wrap.innerHTML = SLIDES.map((s,i)=>`<article class="slide" id="slide-${s.id}" role="tabpanel" aria-roledescription="slide" aria-labelledby="tab-${s.id}">
-    <picture class="${s.video?'desk-only':''}"><source media="(max-width:860px)" ${i?'data-':''}srcset="${M}${s.mob}.webp"><img class="slide-img" ${i?'data-':''}src="${M}${s.desk}.webp" alt="" ${i?'':'fetchpriority="high"'}></picture>
-    ${s.video?`<video class="slide-img mob-only" muted loop playsinline preload="none" ${i?'data-':''}poster="${M}${s.mob}.webp" data-src="${VID}${s.video}-loop.mp4"></video>`:''}
+    <picture class="${s.video?'desk-only':''}"><source media="(max-width:860px)" ${i?'data-':''}srcset="${slideImg(s.mob)}"><img class="slide-img" ${i?'data-':''}src="${slideImg(s.desk)}" alt="" ${i?'':'fetchpriority="high"'}></picture>
+    ${s.video?`<video class="slide-img mob-only" muted loop playsinline preload="none" ${i?'data-':''}poster="${slideImg(s.mob)}" data-src="${VID}${s.video}-loop.mp4"></video>`:''}
     <div class="wrap slide-inner"><div class="slide-copy"><p class="eyebrow">${s.eyebrow}</p><h2 class="disp slide-title">${s.title}</h2><p class="slide-text">${s.text}</p>
       <div class="slide-cta">${s.cta.map(c=>`<button type="button" class="btn ${c.primary?'btn-primary':'btn-line'}" ${c.qv?`data-qv="${c.qv}"`:c.type?`data-type="${c.type}"`:`data-go="${c.go}"`}${c.pick?` data-pick-loc="${c.pick}"`:''}${c.cat?` data-cat="${c.cat}"`:''}${c.chauffeur?' data-chauffeur="1"':''}>${c.t}</button>`).join('')}</div></div>
       ${s.phone?`<div class="phone" aria-hidden="true"><video muted loop playsinline preload="none" ${i?'data-':''}poster="${VID}${s.phone}.webp" data-src="${VID}${s.phone}-loop.mp4"></video><span class="ig">${icon('play','style="width:14px;height:14px"')}@vision_car_rental</span></div>`:''}
@@ -289,7 +281,7 @@ function initSlider(){
 }
 function go(el){
   if(el.dataset.qv){ openQV(el.dataset.qv); return; }
-  if(el.dataset.type){ state.homeCat={car:'cars', moto:'scooters', atv:'type:atv'}[el.dataset.type] || 'all'; if(location.hash==='#fleet') route(); else location.hash='fleet'; return; }
+  if(el.dataset.type){ state.homeCat={car:'cars'}[el.dataset.type] || 'all'; if(location.hash==='#fleet') route(); else location.hash='fleet'; return; }
   const h=el.dataset.go;
   if(el.dataset.pickLoc){ state.s.pick=el.dataset.pickLoc; state.s.ret='same'; }
   if(el.dataset.cat){ state.homeCat=el.dataset.cat; }
@@ -310,7 +302,7 @@ function openQV(id){
       <h2 id="qv-title">${esc(c.name)}</h2>
       ${c.desc?`<p class="qv-desc">${esc(c.desc)}</p>`:''}
       ${specs(c)}
-      <ul class="qv-feats"><li>${icon('check')}${__('Οδική βοήθεια 24/7')}</li><li>${icon('check')}${__('Παράδοση όπου βρίσκεστε')}</li><li>${icon('check')}${__('Κράτηση χωρίς κάρτα')}</li><li>${icon('check')}${c.type==='car'?__('Πλήρες ρεζερβουάρ'):__('Κράνη μαζί')}</li></ul>
+      <ul class="qv-feats"><li>${icon('check')}${__('Οδική βοήθεια 24/7')}</li><li>${icon('check')}${__('Παράδοση όπου βρίσκεστε')}</li><li>${icon('check')}${__('Κράτηση χωρίς κάρτα')}</li><li>${icon('check')}${__('Πλήρες ρεζερβουάρ')}</li></ul>
       <div class="calc">
         <div class="calc-row"><label class="flabel" for="qv-days">${__('Πόσες ημέρες;')}</label><output class="calc-days num" id="qv-days-out" for="qv-days"></output></div>
         <input type="range" id="qv-days" min="1" max="21" value="${qv.days}">
@@ -387,7 +379,7 @@ function renderFinder(){
       <div class="match-price"><div>${curRate(c)!=null?`<b class="num">${eur(curRate(c)*finder.days)}</b><span class="hint">${finder.days} ${dw(finder.days)} · ${eur(curRate(c))} ${__('/ ημέρα')}</span>`:`<b class="req">${__('Κατόπιν αιτήματος')}</b><span class="hint">${finder.days} ${dw(finder.days)}</span>`}</div>
         <button type="button" class="btn btn-primary btn-sm" data-book="${c.id}">${__('Κράτηση')}</button></div>
     </article>`).join('')
-    : `<p class="empty">${finder.vtype!=='car' && finder.ppl>2 ? __('Τα ATV, τα buggy και τα scooter είναι για έως 2 άτομα. Για μεγαλύτερη παρέα δείτε τα Jeep και τα 7θέσια ή κλείστε περισσότερα οχήματα.') : __('Δεν βρέθηκε όχημα με αυτούς τους συνδυασμούς. Δοκιμάστε άλλη επιλογή ή στείλτε μας μήνυμα στο WhatsApp.')}</p>`;
+    : `<p class="empty">${__('Δεν βρέθηκε όχημα με αυτούς τους συνδυασμούς. Δοκιμάστε άλλη επιλογή ή στείλτε μας μήνυμα στο WhatsApp.')}</p>`;
 }
 
 /* ---------- Booking flow ---------- */
@@ -412,7 +404,7 @@ function totalBlock(q){
 function renderSummary(step){
   const car = carById(state.carId); const side = $('#flow-side'); const bar = $('#mobile-bar');
   if(!car){ side.innerHTML = `<div class="summary"><div class="sum-body"><h3>${__('Η κράτησή σας')}</h3><p class="muted" style="margin-top:.5rem;font-size:.92rem">${__('Επιλέξτε όχημα για να δείτε τη σύνοψη.')}</p>
-    <div class="sum-note">${icon('check')}<span>${__('Χωρίς πιστωτική κάρτα και χωρίς εγγύηση.')}</span></div><div class="sum-note">${icon('check')}<span>${__('Παράδοση όπου βρίσκεστε στη Μύκονο.')}</span></div></div></div>`;
+    <div class="sum-note">${icon('check')}<span>${__('Χωρίς πιστωτική κάρτα και χωρίς εγγύηση.')}</span></div><div class="sum-note">${icon('check')}<span>${__('Παράδοση όπου βρίσκεστε στη Θεσσαλονίκη.')}</span></div></div></div>`;
     bar.hidden = true; return; }
   const q = quote(car);
   const next = step==='extras' ? {href:'#details', t:__('Συνέχεια στα στοιχεία')} : step==='details' ? {form:true, t:__('Αποστολή προκράτησης')} : null;
@@ -475,7 +467,7 @@ function renderExtras(){
 function renderDetails(){
   const c = state.c; const t = trip(); const car = carById(state.carId);
   const needsAddr = false;
-  const travelLbl = t.pickLoc==='airport' ? __('Αριθμός πτήσης') : t.pickLoc==='newport' ? __('Πλοίο / δρομολόγιο') : __('Αριθμός πτήσης ή πλοίου');
+  const travelLbl = t.pickLoc==='airport' ? __('Αριθμός πτήσης') : t.pickLoc==='port' ? __('Πλοίο / δρομολόγιο') : (t.pickLoc==='station' || t.pickLoc==='ktel') ? __('Δρομολόγιο τρένου ή λεωφορείου') : __('Αριθμός πτήσης ή δρομολογίου');
   const opt = __('<span class="muted" style="text-transform:none;letter-spacing:0;font-weight:500">(προαιρετικό)</span>');
   $('#flow-main').innerHTML = `
     <div class="flow-head"><div><h1 class="disp flow-title">${__('Στοιχεία οδηγού')}</h1><p class="muted">${__('Δεν χρειάζεται λογαριασμός. Θα σας στείλουμε την επιβεβαίωση και το link πληρωμής στο email σας.')}</p></div>
@@ -493,12 +485,12 @@ function renderDetails(){
         </div></section>
       <section class="panel"><h2 class="panel-title" style="margin-bottom:1rem">${__('Άφιξη &amp; παράδοση')}</h2>
         <div class="form-grid">
-          <div class="field ${needsAddr?'':'full'}"><label for="f-flight">${travelLbl} ${opt}</label><input class="control" id="f-flight" value="${esc(c.flight)}" placeholder="${__('π.χ. A3 360 ή Seajets')}"><span class="hint">${__('Παρακολουθούμε τις καθυστερήσεις ώστε να σας περιμένουμε.')}</span></div>
-          ${needsAddr?`<div class="field"><label for="f-address">${__('Ξενοδοχείο ή βίλα')}</label><input class="control" id="f-address" value="${esc(c.address)}" required></div>`:''}
-          <div class="field full"><label for="f-notes">${__('Σχόλια')} ${opt}</label><textarea class="control" id="f-notes" placeholder="${__('π.χ. φτάνουμε με το τελευταίο πλοίο της ημέρας')}">${esc(c.notes)}</textarea></div>
+          <div class="field ${needsAddr?'':'full'}"><label for="f-flight">${travelLbl} ${opt}</label><input class="control" id="f-flight" value="${esc(c.flight)}" placeholder="${__('π.χ. A3 120')}"><span class="hint">${__('Παρακολουθούμε τις καθυστερήσεις ώστε να σας περιμένουμε.')}</span></div>
+          ${needsAddr?`<div class="field"><label for="f-address">${__('Ξενοδοχείο ή διεύθυνση')}</label><input class="control" id="f-address" value="${esc(c.address)}" required></div>`:''}
+          <div class="field full"><label for="f-notes">${__('Σχόλια')} ${opt}</label><textarea class="control" id="f-notes" placeholder="${__('π.χ. φτάνουμε με την τελευταία πτήση της ημέρας')}">${esc(c.notes)}</textarea></div>
         </div></section>
       <section class="panel" style="display:grid;gap:.8rem">
-        <label class="check"><input type="checkbox" id="f-lic" ${c.lic?'checked':''}><span>${__('Ο οδηγός έχει δίπλωμα σε ισχύ για')} ${car.type==='moto'?__('μοτοσικλέτα'):__('αυτοκίνητο')}.</span></label>
+        <label class="check"><input type="checkbox" id="f-lic" ${c.lic?'checked':''}><span>${__('Ο οδηγός έχει δίπλωμα σε ισχύ για')} ${__('αυτοκίνητο')}.</span></label>
         <label class="check"><input type="checkbox" id="f-terms" ${c.terms?'checked':''}><span>${__('Διάβασα και αποδέχομαι τους')} <a href="${V.termsUrl}" target="_blank">${__('όρους και προϋποθέσεις ενοικίασης')}</a> ${__('(προϋποθέσεις οδηγού, έγγραφα παραλαβής, ακύρωση, ασφάλεια) και την')} <a href="${V.privacyUrl}" target="_blank">${__('πολιτική απορρήτου')}</a>.</span></label>
         <label class="check"><input type="checkbox" id="f-mkt" ${c.mkt?'checked':''}><span>${__('Θέλω να λαμβάνω προσφορές από τη Vision με email.')} <span class="muted">${__('Μπορείτε να διαγραφείτε οποιαδήποτε στιγμή.')}</span></span></label>
       </section>
@@ -556,7 +548,7 @@ function renderDone(){
   if(!b){ location.hash='home'; return; }
   const car = carById(b.carId); const t = b.trip; const q = b.q;
   $('#flow-main').innerHTML = `
-    <div class="done-hero"><img src="${M}h-windmill.webp" alt=""><div>
+    <div class="done-hero"><img src="${M}h-sunset.webp" alt=""><div>
       <p class="eyebrow">${__('Λάβαμε την προκράτησή σας')}</p>
       <h1 class="disp">${__('Ευχαριστούμε,')} ${esc(b.first)}.</h1>
       <p>${__('Κρατάμε το όχημα για εσάς. Σύντομα θα λάβετε στο')} <b style="color:#fff">${esc(b.email)}</b> ${__('email με')} ${q.req?__('την τελική τιμή και '):''}${__('την προκαταβολή που επιβεβαιώνει την κράτηση.')}</p>
@@ -590,7 +582,7 @@ async function loadAvail(){
 
 let toastT;
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true, 2800); }
-const HOME_ANCHORS = ['book','types','fleet','finder','reels','services','how','locations','faq','contact'];
+const HOME_ANCHORS = ['book','types','fleet','finder','services','how','locations','faq','contact'];
 function route(){
   const h = (location.hash||'').replace('#','') || 'home';
   closeQV(true); closeModal('lb', true);

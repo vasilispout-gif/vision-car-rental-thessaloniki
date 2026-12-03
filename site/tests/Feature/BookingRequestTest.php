@@ -57,7 +57,7 @@ class BookingRequestTest extends TestCase
         // 3 days × 90 + driver min(10×3,100) + 2 seats × min(8×3,60)
         $this->assertEquals(270 + 30 + 48, $res->json('estimated_total'));
         $b = Booking::firstOrFail();
-        $this->assertSame('VSN-24001', $b->reference);
+        $this->assertSame('VTH-24001', $b->reference);
         $this->assertSame('new', $b->status);
         $this->assertSame(3, $b->days);
         $this->assertCount(2, $b->extras);
@@ -80,12 +80,12 @@ class BookingRequestTest extends TestCase
 
     public function test_email_templates_render(): void
     {
-        $this->postJson('/booking', $this->payload(['pickup_location' => 'custom', 'pickup_address' => 'Villa Ψαρού', 'notes' => 'Late ferry']))->assertCreated();
+        $this->postJson('/booking', $this->payload(['pickup_location' => 'custom', 'pickup_address' => 'Hotel Makedonia Palace', 'notes' => 'Late flight']))->assertCreated();
         $b = Booking::first();
-        $this->assertStringContainsString('VSN-24001', (new BookingReceived($b))->render());
+        $this->assertStringContainsString('VTH-24001', (new BookingReceived($b))->render());
         $html = (new NewBookingAlert($b))->render();
-        $this->assertStringContainsString('Villa Ψαρού', $html);
-        $this->assertStringContainsString('Late ferry', $html);
+        $this->assertStringContainsString('Hotel Makedonia Palace', $html);
+        $this->assertStringContainsString('Late flight', $html);
     }
 
     public function test_booking_survives_a_mail_failure(): void
@@ -136,14 +136,17 @@ class BookingRequestTest extends TestCase
             'pickup_at' => $from->format('Y-m-d H:i'), 'return_at' => $from->copy()->addDay()->format('Y-m-d H:i')]))->assertCreated();
         $this->assertSame(1, Customer::count());
         $this->assertTrue(Customer::first()->marketing_consent, 'consent is not silently withdrawn');
-        $this->assertSame('VSN-24002', Booking::latest('id')->first()->reference);
+        $this->assertSame('VTH-24002', Booking::latest('id')->first()->reference);
     }
 
     public function test_extras_for_other_vehicle_types_and_over_max_are_ignored(): void
     {
-        $this->postJson('/booking', $this->payload(['vehicle' => 'atv', 'extras' => ['seat' => 2, 'helmet' => 5]]))->assertCreated();
+        // An extra that belongs to another vehicle type (none in the fleet today) is ignored; over the max is capped.
+        \App\Models\Extra::create(['slug' => 'roofbox', 'name_el' => 'Μπαγκαζιέρα', 'name_en' => 'Roof box', 'pricing' => 'per_day', 'price' => 5,
+            'max_quantity' => 1, 'vehicle_types' => ['van'], 'is_active' => true, 'sort_order' => 9]);
+        $this->postJson('/booking', $this->payload(['vehicle' => 'fiat500', 'extras' => ['seat' => 5, 'roofbox' => 1]]))->assertCreated();
         $extras = Booking::first()->extras()->with('extra')->get();
-        $this->assertSame(['helmet' => 1], $extras->mapWithKeys(fn ($e) => [$e->extra->slug => $e->quantity])->all());
+        $this->assertSame(['seat' => 3], $extras->mapWithKeys(fn ($e) => [$e->extra->slug => $e->quantity])->all());
     }
 
     public function test_validation_rules(): void
@@ -162,9 +165,9 @@ class BookingRequestTest extends TestCase
 
     public function test_custom_location_keeps_the_address(): void
     {
-        $this->postJson('/booking', $this->payload(['pickup_location' => 'custom', 'pickup_address' => 'Villa Ψαρού', 'return_location' => 'office']))->assertCreated();
+        $this->postJson('/booking', $this->payload(['pickup_location' => 'custom', 'pickup_address' => 'Hotel Makedonia Palace', 'return_location' => 'station']))->assertCreated();
         $b = Booking::first();
-        $this->assertSame('Villa Ψαρού', $b->pickup_address);
+        $this->assertSame('Hotel Makedonia Palace', $b->pickup_address);
         $this->assertNull($b->return_address);
     }
 

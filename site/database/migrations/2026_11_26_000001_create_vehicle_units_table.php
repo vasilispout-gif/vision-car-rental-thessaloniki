@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /** Each physical car/ATV/scooter of a model: plate, mileage and document dates. */
+    /** Each physical vehicle of a model: plate, mileage and document dates. */
     public function up(): void
     {
         Schema::create('vehicle_units', function (Blueprint $table) {

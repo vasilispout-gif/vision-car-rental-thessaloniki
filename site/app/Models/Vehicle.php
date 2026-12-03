@@ -9,7 +9,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Vehicle extends Model
 {
-    public const TYPES = ['car' => 'Αυτοκίνητο', 'atv' => 'ATV / Buggy', 'moto' => 'Scooter'];
+    /** Vehicle types offered. (The island site also rented 'atv' and 'moto'; Thessaloniki rents cars only.) */
+    public const TYPES = ['car' => 'Αυτοκίνητο'];
 
     protected $guarded = [];
 

@@ -23,8 +23,8 @@ class DepositRequest extends Mailable
         $office = Setting::get('email');
 
         return new Envelope(
-            subject: "Προκαταβολή για την κράτησή σας {$this->booking->reference} · Vision Mykonos",
-            replyTo: $office ? [new Address($office, 'Vision Mykonos')] : [],
+            subject: "Προκαταβολή για την κράτησή σας {$this->booking->reference} · Vision Thessaloniki",
+            replyTo: $office ? [new Address($office, 'Vision Thessaloniki')] : [],
         );
     }
 

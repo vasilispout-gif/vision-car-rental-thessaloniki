@@ -24,7 +24,7 @@ class FaqTest extends TestCase
     {
         Setting::put('insurance_excess', '800 €');
         $html = $this->get('/faqs')->assertOk()
-            ->assertSee('<h1 class="disp section-title">Συχνές ερωτήσεις για ενοικίαση αυτοκινήτου στη Μύκονο</h1>', false)
+            ->assertSee('<h1 class="disp section-title">Συχνές ερωτήσεις για ενοικίαση αυτοκινήτου στη Θεσσαλονίκη</h1>', false)
             ->assertSee('<link rel="canonical" href="'.url('/faqs').'">', false)
             ->getContent();
 
@@ -49,7 +49,7 @@ class FaqTest extends TestCase
         $this->assertStringNotContainsString('πιστωτική κάρτα στο όνομα', $html);
         $this->assertStringContainsString('Jeep Wrangler Unlimited', $html);   // [ΑΥΤΟΜΑΤΑ]
         $this->assertStringNotContainsString('[ΤΗΛΕΦΩΝΟ]', $html);
-        $this->assertStringContainsString('<a href="'.url('/c/4x4').'">4x4</a>', $html);
+        $this->assertStringContainsString('<a href="'.url('/c/crossover-suv').'">SUV ή 4x4</a>', $html);
         $this->assertStringContainsString('<a href="'.url('/oroi#oros-6').'">όρους ενοικίασης</a>', $html);
         $this->assertStringNotContainsString('](/', $html);
         // Schema answers are plain text.
@@ -61,7 +61,7 @@ class FaqTest extends TestCase
     {
         $this->get('/')->assertSee('<a href="'.route('faq').'">Ερωτήσεις</a>', false);
         $this->get('/c/cars')->assertSee('<a href="'.route('faq').'">Ερωτήσεις</a>', false);
-        $this->get('/faq')->assertStatus(301)->assertRedirect('/faqs');
+        $this->get('/faq')->assertNotFound();   // no redirects from the Mykonos site
 
         $admin = User::where('role', 'admin')->first();
         $this->actingAs($admin)->put('/admin/settings/texts', [

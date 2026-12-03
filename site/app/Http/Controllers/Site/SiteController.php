@@ -214,7 +214,7 @@ class SiteController extends Controller
         }
         $xml = '<?xml version="1.0" encoding="UTF-8"?>'."\n".'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'."\n";
         foreach ($pages as [$name, $params, $lastmod, $priority]) {
-            $urls = ['el' => route($name, $params), 'en' => route('en.'.$name, $params)];
+            $urls = ['el' => Locale::route($name, $params, 'el'), 'en' => Locale::route($name, $params, 'en')];
             $links = '';
             foreach ($urls as $hl => $href) {
                 $links .= '<xhtml:link rel="alternate" hreflang="'.$hl.'" href="'.e($href).'"/>';

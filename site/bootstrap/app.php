@@ -11,7 +11,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        $middleware->alias(['active' => \App\Http\Middleware\EnsureUserIsActive::class, 'locale' => \App\Http\Middleware\SetLocale::class]);
+        $middleware->alias(['active' => \App\Http\Middleware\EnsureUserIsActive::class, 'locale' => \App\Http\Middleware\SetLocale::class, 'canonical' => \App\Http\Middleware\CanonicalPage::class]);
         // Every web request starts in Greek; routes under /en switch to English (locale:en).
         $middleware->web(append: [\App\Http\Middleware\SetLocale::class]);
         $middleware->redirectGuestsTo(fn () => route('admin.login'));

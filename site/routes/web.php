@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\BookingFormController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\CustomerImportController;
+use App\Http\Controllers\Admin\PageUrlController;
 use App\Http\Controllers\Admin\PlanningController;
 use App\Http\Controllers\Admin\PricingController;
 use App\Http\Controllers\Admin\SettingsController;
@@ -14,6 +15,7 @@ use App\Http\Controllers\Admin\StatsController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\VehicleController;
 use App\Http\Controllers\Site\BookingRequestController;
+use App\Http\Controllers\Site\PageController;
 use App\Http\Controllers\Site\SiteController;
 use Illuminate\Support\Facades\Route;
 
@@ -25,11 +27,11 @@ use Illuminate\Support\Facades\Route;
 // The pages of the site, in Greek at "/" and in English at "/en/..." (route names "home" and "en.home", ...).
 $pages = function (string $terms, string $privacy) {
     Route::get('/', [SiteController::class, 'home'])->name('home');
-    Route::get($terms, fn () => app(SiteController::class)->page('terms'))->name('terms');
-    Route::get($privacy, fn () => app(SiteController::class)->page('privacy'))->name('privacy');
-    Route::get('c/{slug}', [SiteController::class, 'category'])->where('slug', '[a-z0-9-]+')->name('category');
-    Route::get('faqs', [SiteController::class, 'faq'])->name('faq');
-    Route::get('contact', [SiteController::class, 'contact'])->name('contact');
+    Route::get($terms, fn () => app(SiteController::class)->page('terms'))->name('terms')->middleware('canonical');
+    Route::get($privacy, fn () => app(SiteController::class)->page('privacy'))->name('privacy')->middleware('canonical');
+    Route::get('c/{slug}', [SiteController::class, 'category'])->where('slug', '[a-z0-9-]+')->name('category')->middleware('canonical');
+    Route::get('faqs', [SiteController::class, 'faq'])->name('faq')->middleware('canonical');
+    Route::get('contact', [SiteController::class, 'contact'])->name('contact')->middleware('canonical');
     Route::post('contact', [SiteController::class, 'sendContact'])->middleware('throttle:5,10')->name('contact.send');
 };
 $pages('oroi', 'aporrito');
@@ -38,19 +40,7 @@ Route::prefix('en')->name('en.')->middleware('locale:en')->group(fn () => $pages
 Route::get('availability', [SiteController::class, 'availability'])->middleware('throttle:60,1')->name('availability');
 Route::post('booking', [BookingRequestController::class, 'store'])->middleware('throttle:booking')->name('booking.store');
 
-// Addresses of the old visionrentacar.gr, so links and Google results keep working.
-// 301 = moved for good; 302 = temporary, until that page exists on the new site (transfers, blog).
-foreach ([
-    'vehicles' => ['c/cars', 301], 'el' => ['', 301], 'epikoinonia' => ['contact', 301], 'faq' => ['faqs', 301],
-    'our-company' => ['#about', 301], 'extras' => ['#services', 301],
-    'terms' => ['oroi', 301], 'car-rental-terms' => ['oroi', 301], 'cancellation-policy' => ['oroi', 301],
-    'payment-methods' => ['oroi', 301], 'transactions-security' => ['oroi', 301], 'privacy' => ['aporrito', 301],
-    'transfer-mykonos' => ['c/vip-van', 302], 'tour-mykonos' => ['c/vip-van', 302],
-    'en/vehicles' => ['en/c/cars', 301], 'en/faq' => ['en/faqs', 301], 'en/car-rental-terms' => ['en/terms', 301],
-    'en/cancellation-policy' => ['en/terms', 301],
-] as $old => [$to, $code]) {
-    Route::redirect($old, '/'.$to, $code);
-}
+// Addresses of the old visionrentacar.gr are in the redirects table (admin → Links σελίδων).
 Route::get('blog/{post}', fn () => redirect('/', 302))->where('post', '[a-z0-9-]+');
 Route::get('en/blog/{post}', fn () => redirect('/en', 302))->where('post', '[a-z0-9-]+');
 Route::get('sitemap.xml', [SiteController::class, 'sitemap'])->name('sitemap');
@@ -135,6 +125,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::get('stats', [StatsController::class, 'index'])->name('stats');
             Route::get('stats/export', [StatsController::class, 'export'])->name('stats.export');
 
+            Route::get('urls', [PageUrlController::class, 'index'])->name('urls.index');
+            Route::put('urls', [PageUrlController::class, 'update'])->name('urls.update');
+            Route::post('urls/redirects', [PageUrlController::class, 'storeRedirect'])->name('urls.redirects.store');
+            Route::delete('urls/redirects/{redirect}', [PageUrlController::class, 'destroyRedirect'])->whereNumber('redirect')->name('urls.redirects.destroy');
+
             Route::get('settings', [SettingsController::class, 'index'])->name('settings.index');
             Route::put('settings', [SettingsController::class, 'update'])->name('settings.update');
             Route::put('settings/texts', [SettingsController::class, 'updateTexts'])->name('settings.texts');
@@ -150,3 +145,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
 // Laravel's auth middleware redirects guests to a route named "login".
 Route::redirect('/login', '/admin/login')->name('login');
+
+// Last: custom page addresses ("Links σελίδων"), redirects from old addresses, else 404.
+Route::fallback(PageController::class);

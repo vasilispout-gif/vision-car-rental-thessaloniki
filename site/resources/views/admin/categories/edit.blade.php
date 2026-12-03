@@ -5,7 +5,7 @@
   <a class="btn btn-ghost" href="{{ $category->url() }}" target="_blank" rel="noopener">Δείτε τη σελίδα ↗</a></div>
 <form method="post" action="{{ route('admin.categories.update', $category) }}" class="card">
   @csrf @method('put')
-  <div class="card-head"><h2>Κείμενα σελίδας · /c/{{ $category->slug }}</h2><span class="hint">{{ $category->vehicles_count }} οχήματα σε αυτή την κατηγορία</span></div>
+  <div class="card-head"><h2>Κείμενα σελίδας · {{ parse_url($category->url(), PHP_URL_PATH) }}</h2><span class="hint">{{ $category->vehicles_count }} οχήματα σε αυτή την κατηγορία</span></div>
   <div class="card-body form-grid" style="grid-template-columns:1fr;max-width:820px">
     <div class="field"><label class="lbl" for="name_el">Όνομα (στα φίλτρα και στο μενού)</label>
       <input class="control" id="name_el" name="name_el" value="{{ old('name_el', $category->name_el) }}" maxlength="80" required></div>

@@ -66,10 +66,9 @@ class Faq
     /** Answer as HTML: escaped, with [text](/link) turned into links (site links only). */
     public static function html(string $answer): string
     {
-        // Site links follow the language shown: "/c/4x4" becomes "/en/c/4x4" on the English site.
-        $prefix = Locale::isEn() ? '/en' : '';
-
-        return preg_replace_callback('/\[([^\]]+)\]\((\/[^)\s]*)\)/u', fn ($m) => '<a href="'.e(url($prefix.$m[2])).'">'.$m[1].'</a>', e($answer));
+        // Site links follow the language shown and the page's current address: "/c/4x4" becomes
+        // "/en/c/4x4" on the English site, or the address set in "Links σελίδων".
+        return preg_replace_callback('/\[([^\]]+)\]\((\/[^)\s]*)\)/u', fn ($m) => '<a href="'.e(PageUrls::siteUrl(html_entity_decode($m[2]))).'">'.$m[1].'</a>', e($answer));
     }
 
     /** Answer as plain text (for the schema.org data). */

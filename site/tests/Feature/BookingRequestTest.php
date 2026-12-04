@@ -108,6 +108,7 @@ class BookingRequestTest extends TestCase
 
     public function test_price_on_request_leaves_estimate_empty(): void
     {
+        Vehicle::where('slug', 'clio')->update(['daily_rate' => null]);
         $this->postJson('/booking', $this->payload())->assertCreated()->assertJsonPath('estimated_total', null);
     }
 

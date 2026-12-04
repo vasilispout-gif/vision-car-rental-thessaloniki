@@ -44,6 +44,8 @@ class FleetSeeder extends Seeder
 
         // Versions of the same car share one set of photos.
         $photoSlug = ['fiat500a' => 'fiat500'];
+        $rates = (require database_path('migrations/2026_12_04_000007_small_car_prices_plus_vat.php'))::RATES
+            + (require database_path('migrations/2026_12_04_000008_medium_and_family_car_prices.php'))::RATES;
         $thessaloniki = (require database_path('migrations/2026_12_04_000002_fleet_photos_white_tower.php'))::PHOTOS;
         // How the main photo is cropped on cards (CSS object-position).
         $crop = ['vclass' => '50% 74%', 'panda' => '50% 62%',
@@ -61,8 +63,8 @@ class FleetSeeder extends Seeder
                 'transmission' => $trans,
                 'licence' => 'B',
                 'description_el' => $desc,
-                // Small cars 30 € + VAT a day (see the migration); the rest on request until set in the admin.
-                'daily_rate' => (require database_path('migrations/2026_12_04_000007_small_car_prices_plus_vat.php'))::RATES[$slug] ?? null,
+                // Small cars 30 €, medium and family 40 € a day + VAT (see the migrations); the rest on request until set in the admin.
+                'daily_rate' => $rates[$slug] ?? null,
                 'units' => 1,
                 'is_active' => ! in_array($slug, \App\Support\CategoryCatalog::REMOVED_VEHICLES, true),
                 'sort_order' => ($i + 1) * 10,

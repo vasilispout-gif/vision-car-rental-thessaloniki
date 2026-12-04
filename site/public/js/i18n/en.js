@@ -165,6 +165,8 @@ window.VISION_EN = {
 "ή στείλτε μας στο WhatsApp με τον κωδικό της κράτησης.": "or message us on WhatsApp with your booking code.",
 "Θεσσαλονίκη": "Thessaloniki",
 "Ενοικίαση αυτοκινήτου <span class=\"mark\">στη Θεσσαλονίκη.</span>": "Car rental <span class=\"mark\">in Thessaloniki.</span>",
+"Ενοικίαση αυτοκινήτου στη Θεσσαλονίκη <span class=\"mark\">από 30 €.</span>": "Car rental in Thessaloniki <span class=\"mark\">from €30.</span>",
+"<b class=\"slide-key\">Χωρίς πιστωτική κάρτα και χωρίς εγγύηση.</b> Τιμή ανά ημέρα + ΦΠΑ. Παράδοση στο αεροδρόμιο Μακεδονία, στον σταθμό, στο ξενοδοχείο ή στο σπίτι σας, 24/7.": "<b class=\"slide-key\">No credit card and no security deposit.</b> Price per day + VAT. Delivered to Thessaloniki Airport, the station, your hotel or your home, 24/7.",
 "Παράδοση στο αεροδρόμιο Μακεδονία, στον σταθμό, στο ξενοδοχείο ή στο σπίτι σας, 24/7. Κράτηση online χωρίς κάρτα.": "Delivered at Thessaloniki Airport, the station, your hotel or your home, 24/7. Book online, no credit card.",
 "Από την πόλη <span class=\"mark\">ως τη Χαλκιδική.</span>": "From the city <span class=\"mark\">to Halkidiki.</span>",
 "Οικογενειακά": "Family cars",

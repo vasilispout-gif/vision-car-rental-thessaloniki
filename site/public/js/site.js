@@ -22,8 +22,8 @@ const curRate = c => rateFor(c, trip().pick);
 /* Slide photos: a name = images/site/NAME.webp, a path = images/PATH.webp (e.g. fleet/tipo-1). */
 const SLIDES = [
   {id:'thessaloniki', tab:__('Θεσσαλονίκη'), desk:'fleet/aygo-wt1', mob:'fleet/aygo-wt2', eyebrow:'Vision · Car rental Thessaloniki',
-   title:__('Ενοικίαση αυτοκινήτου <span class="mark">στη Θεσσαλονίκη.</span>'),
-   text:__('Παράδοση στο αεροδρόμιο Μακεδονία, στον σταθμό, στο ξενοδοχείο ή στο σπίτι σας, 24/7. Κράτηση online χωρίς κάρτα.'),
+   title:__('Ενοικίαση αυτοκινήτου στη Θεσσαλονίκη <span class="mark">από 30 €.</span>'),
+   text:__('<b class="slide-key">Χωρίς πιστωτική κάρτα και χωρίς εγγύηση.</b> Τιμή ανά ημέρα + ΦΠΑ. Παράδοση στο αεροδρόμιο Μακεδονία, στον σταθμό, στο ξενοδοχείο ή στο σπίτι σας, 24/7.'),
    cta:[{t:__('Κάντε κράτηση'), go:'book', primary:true},{t:__('Δείτε τον στόλο'), go:'fleet'}]},
   {id:'family', tab:__('Οικογενειακά'), desk:'fleet/tipo-wt1', mob:'fleet/tipo-wt2', eyebrow:'Fiat Tipo',
    title:__('Από την πόλη <span class="mark">ως τη Χαλκιδική.</span>'),

@@ -22,12 +22,13 @@ class SmallCarPricesTest extends TestCase
 
     public function test_small_cars_show_30_euro_plus_vat(): void
     {
-        $this->assertSame(['aygo' => '30.00', 'panda' => '30.00', 'picanto' => '30.00'],
+        $this->assertSame(['aygo' => '30.00', 'c3' => '40.00', 'clio' => '40.00', 'panda' => '30.00', 'picanto' => '30.00', 'tipo' => '40.00'],
             Vehicle::whereNotNull('daily_rate')->orderBy('slug')->pluck('daily_rate', 'slug')->all());
         $html = $this->get('/c/small')->assertOk()->getContent();
         $this->assertSame(3, substr_count($html, '30 €</b>την ημέρα <span class="vat">/ + ΦΠΑ</span>'));
         $this->assertStringContainsString('"plusVat":true', $this->get('/')->getContent());
         $this->assertStringContainsString('"kmPerDay":150', $this->get('/')->getContent());
+        $this->assertStringContainsString('40 €</b>την ημέρα', $this->get('/c/medium')->getContent());
         $this->get('/faqs')->assertSee('Έως 150 χιλιόμετρα την ημέρα')->assertDontSee('απεριόριστα χιλιόμετρα');
         $this->get('/oroi')->assertSee('έως 150 χιλιόμετρα την ημέρα')->assertSee('δεν περιλαμβάνουν ΦΠΑ');
     }

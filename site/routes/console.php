@@ -112,9 +112,28 @@ Artisan::command('vision:deploy {--force : Run even if this version was already 
         return;   // the new key is read on the next run
     }
 
+    // .env edited in the File Manager (e.g. APP_ENV=production): the cached settings are rebuilt
+    // within 5 minutes, without waiting for the next update from GitHub.
+    $envHashFile = storage_path('app/env-hash');
+    $envHash = is_file($env) ? sha1_file($env) : '';
+    $envChanged = is_file($envHashFile) && trim(file_get_contents($envHashFile)) !== $envHash;
+
     $version = is_file($versionFile) ? trim(file_get_contents($versionFile)) : 'local';
     $done = is_file($doneFile) ? trim(file_get_contents($doneFile)) : '';
     if ($version === $done && ! $this->option('force')) {
+        if ($envChanged) {
+            $this->call('optimize:clear');
+            $this->call('config:cache');
+            $this->call('view:cache');
+            file_put_contents($envHashFile, $envHash);
+            $log('.env changed: settings reloaded');
+            $this->info('.env changed: settings reloaded.');
+
+            return;
+        }
+        if (! is_file($envHashFile)) {
+            file_put_contents($envHashFile, $envHash);
+        }
         $this->info("Up to date ({$version}).");
 
         return;
@@ -126,6 +145,7 @@ Artisan::command('vision:deploy {--force : Run even if this version was already 
         $this->call('config:cache');
         $this->call('view:cache');
         file_put_contents($doneFile, $version);
+        file_put_contents($envHashFile, $envHash);
         $log("updated to {$version}");
         $this->info("Updated to {$version}.");
     } catch (\Throwable $e) {

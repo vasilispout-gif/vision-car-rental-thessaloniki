@@ -1,6 +1,7 @@
-# Vision Car Rental — Mykonos
+# Vision Car Rental — Thessaloniki
 
-Ιστοσελίδα και σύστημα κρατήσεων για τη Vision Car Rentals · ATVs · Transfers (Μύκονος).
+Ιστοσελίδα και σύστημα κρατήσεων για τη Vision Car Rentals Θεσσαλονίκης
+(https://enoikiaseis-autokiniton-thessaloniki.gr). Οδηγίες ανεβάσματος: `install/ANEVASMA.md`.
 
 - `prototype/` — το εγκεκριμένο πρωτότυπο σχεδιασμού (στατικό HTML, φωτογραφίες, βίντεο).
 - Το κανονικό σύστημα (Laravel + MySQL, admin, κρατήσεις, Viva Wallet) θα προστεθεί εδώ.

@@ -17,8 +17,8 @@ class DatabaseSeeder extends Seeder
             'business_name' => 'Vision Car Rentals Thessaloniki',
             'phone' => '+30 698 680 9371',      // the only number: calls and WhatsApp, 24/7
             'whatsapp' => '306986809371',
-            'email' => 'visionmykonos@gmail.com',
-            'notify_email' => 'visionmykonos@gmail.com',
+            'email' => 'visioncarsrental@gmail.com',
+            'notify_email' => 'visioncarsrental@gmail.com',
             'deposit_percent' => '30',
             'address' => 'Κασσάνδρου 91, 546 33 Θεσσαλονίκη',
             'address_note' => 'Δίπλα στην εκκλησία του «Αγίου Δημητρίου»',

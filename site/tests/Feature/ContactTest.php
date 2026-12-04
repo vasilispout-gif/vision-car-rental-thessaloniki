@@ -80,6 +80,11 @@ class ContactTest extends TestCase
         $this->assertStringNotContainsString('698 297 2504', $html);
         $this->assertStringNotContainsString('698 089 8150', $html);
         $this->assertStringNotContainsString('Δεύτερο τηλέφωνο', $html);
+
+        Setting::put('email', 'visionmykonos@gmail.com');
+        (require database_path('migrations/2026_12_04_000005_contact_email_thessaloniki.php'))->up();
+        $this->get('/contact')->assertSee('mailto:visioncarsrental@gmail.com', false)->assertDontSee('visionmykonos');
+        $this->assertSame('visioncarsrental@gmail.com', Setting::get('notify_email'));
         $this->assertStringContainsString('<b>Κασσάνδρου 91, 546 33 Θεσσαλονίκη</b>', $html);
     }
 
@@ -92,7 +97,7 @@ class ContactTest extends TestCase
 
         $this->post('/contact', ['name' => 'Anna Test', 'phone' => '+49 151 0000000', 'email' => 'anna@example.com', 'message' => 'Θέλω τιμή για 2 εβδομάδες τον Ιούλιο.'])
             ->assertRedirect('/contact')->assertSessionHas('status');
-        Mail::assertSent(ContactMessage::class, fn ($m) => $m->hasTo('visionmykonos@gmail.com') && $m->hasReplyTo('anna@example.com') && str_contains($m->render(), 'Θέλω τιμή για 2 εβδομάδες'));
+        Mail::assertSent(ContactMessage::class, fn ($m) => $m->hasTo('visioncarsrental@gmail.com') && $m->hasReplyTo('anna@example.com') && str_contains($m->render(), 'Θέλω τιμή για 2 εβδομάδες'));
 
         // Hidden field filled = bot: looks fine to it, nothing is sent.
         Mail::fake();

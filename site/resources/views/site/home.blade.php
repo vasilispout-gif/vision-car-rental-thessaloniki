@@ -1,7 +1,7 @@
 @extends('site.layout')
 @push('head')
 {{-- First hero photo: start downloading it before the script builds the slider (faster first paint). --}}
-<link rel="preload" as="image" type="image/webp" href="{{ asset('images/site/h-sunset.webp') }}" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="{{ asset('images/fleet/aygo-wt1.webp') }}" fetchpriority="high">
 @php
   $faq = \App\Support\Faq::home();   // questions marked Q+ in Ρυθμίσεις → Συχνές ερωτήσεις
   $schema = [
@@ -129,7 +129,7 @@
 
     <section class="section band" id="services">
       <div class="wrap">
-        <div class="section-head"><div><p class="eyebrow">{{ __('Υπηρεσίες') }}</p><h2 class="disp section-title">Car rentals · Airport delivery</h2></div>
+        <div class="section-head"><div><p class="eyebrow">{{ __('Υπηρεσίες') }}</p><h2 class="disp section-title">{{ __('Ενοικιάσεις αυτοκινήτων · Παράδοση στο αεροδρόμιο') }}</h2></div>
           <p class="section-lead">{{ __('Ό,τι χρειάζεστε για να κινηθείτε στη Θεσσαλονίκη, από την άφιξη μέχρι την αναχώρηση.') }}</p></div>
         <div class="svc-grid svc-grid-2">
           <article class="svc"><img src="{{ asset('images/fleet/clio-wt1.webp') }}" alt="{{ __('Renault Clio της Vision') }}" loading="lazy"><div class="svc-body"><h3>{{ __('Ενοικίαση αυτοκινήτων') }}</h3><p>{{ __('Από μικρά αυτοκίνητα για το κέντρο της πόλης μέχρι οικογενειακά και cabrio για εκδρομές στη Χαλκιδική και στον Όλυμπο.') }}</p><button type="button" class="btn btn-primary btn-sm" data-type="car">{{ __('Δείτε τα αυτοκίνητα') }}</button></div></article>
@@ -184,7 +184,7 @@
     </section>
 
     <section class="cta-band">
-      <img src="{{ asset('images/site') }}/h-sunset.webp" alt="" loading="lazy">
+      <img src="{{ asset('images/fleet/clio-wt1.webp') }}" alt="" loading="lazy">
       <div class="wrap"><h2 class="disp">{{ __('Η Θεσσαλονίκη σας περιμένει.') }}</h2><a class="btn btn-primary" href="#book">{{ __('Ελέγξτε διαθεσιμότητα') }}</a></div>
     </section>
   </main>

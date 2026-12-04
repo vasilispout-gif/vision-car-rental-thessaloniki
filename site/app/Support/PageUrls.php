@@ -19,6 +19,7 @@ class PageUrls
 {
     /** Fixed pages: route name => built-in path per language and the admin label. */
     public const FIXED = [
+        'airport' => ['el' => 'aerodromio', 'en' => 'airport', 'label' => 'Αεροδρόμιο Θεσσαλονίκης', 'title_el' => 'Ενοικίαση αυτοκινήτου στο αεροδρόμιο Θεσσαλονίκης', 'title_en' => 'Car rental at Thessaloniki Airport'],
         'faq' => ['el' => 'faqs', 'en' => 'faqs', 'label' => 'Συχνές ερωτήσεις', 'title_el' => 'Συχνές ερωτήσεις ενοικίαση αυτοκινήτου Θεσσαλονίκη', 'title_en' => 'Car rental Thessaloniki FAQ'],
         'contact' => ['el' => 'contact', 'en' => 'contact', 'label' => 'Επικοινωνία', 'title_el' => 'Επικοινωνία', 'title_en' => 'Contact'],
         'terms' => ['el' => 'oroi', 'en' => 'terms', 'label' => 'Όροι ενοικίασης', 'title_el' => 'Όροι ενοικίασης', 'title_en' => 'Rental terms'],
@@ -31,6 +32,7 @@ class PageUrls
 
     /** Recommended addresses (short, Greeklish, with the search words people use). */
     public const RECOMMENDED = [
+        'airport' => ['enoikiasi-autokinitou-aerodromio-thessalonikis', 'thessaloniki-airport-car-rental'],
         'faq' => ['syxnes-erotiseis', 'faq'],
         'contact' => ['epikoinonia', 'contact'],
         'terms' => ['oroi-enoikiasis', 'rental-terms'],
@@ -40,7 +42,7 @@ class PageUrls
         'category:medium' => ['mesaia-autokinita-thessaloniki', 'medium-car-rental-thessaloniki'],
         'category:large' => ['oikogeneiaka-autokinita-thessaloniki', 'family-car-rental-thessaloniki'],
         'category:crossover-suv' => ['enoikiasi-suv-thessaloniki', 'suv-rental-thessaloniki'],
-        'category:luxury-convertible' => ['polytela-cabrio-autokinita-thessaloniki', 'luxury-convertible-car-rental-thessaloniki'],
+        'category:luxury-convertible' => ['enoikiasi-cabrio-thessaloniki', 'convertible-car-rental-thessaloniki'],
         'category:vip-van' => ['vip-van-thessaloniki', 'vip-van-rental-thessaloniki'],
     ];
 

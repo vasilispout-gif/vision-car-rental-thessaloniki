@@ -137,6 +137,15 @@ class SiteController extends Controller
         ]);
     }
 
+    /** Landing page for car rental at Thessaloniki Airport (SKG), with the whole fleet. */
+    public function airport()
+    {
+        return view('site.airport', [
+            's' => $this->settings(),
+            'vehicles' => $this->vehicleData(Vehicle::active()->orderBy('sort_order')),
+        ]);
+    }
+
     /** Contact page (same address as the old site: /contact). */
     public function contact()
     {
@@ -206,6 +215,7 @@ class SiteController extends Controller
         $vehicles = Vehicle::max('updated_at');
         $pages = [
             ['home', [], $vehicles, '1.0'],
+            ['airport', [], $vehicles, '0.9'],
             ['contact', [], Setting::where('key', 'phone')->value('updated_at'), '0.6'],
             ['faq', [], Setting::where('key', 'faq_el')->value('updated_at'), '0.6'],
         ];

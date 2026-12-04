@@ -98,7 +98,7 @@ class PageUrlsTest extends TestCase
         $this->get('/mikra-autokinita-thessaloniki')->assertStatus(301)->assertRedirect(url('/mikra-autokinita'));
         $this->get('/c/small')->assertStatus(301)->assertRedirect(url('/mikra-autokinita'));
         $this->get('/en/cabrio-rental-thessaloniki')->assertOk();
-        $this->get('/en/luxury-convertible-car-rental-thessaloniki')->assertStatus(301)->assertRedirect(url('/en/cabrio-rental-thessaloniki'));
+        $this->get('/en/convertible-car-rental-thessaloniki')->assertStatus(301)->assertRedirect(url('/en/cabrio-rental-thessaloniki'));
 
         // Change again: the first old address now goes straight to the newest (one hop).
         $urls['category:small']['el'] = 'mikra-amaxia-thessaloniki';

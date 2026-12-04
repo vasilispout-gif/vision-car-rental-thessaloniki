@@ -21,7 +21,7 @@ function rateFor(c, d){
 const curRate = c => rateFor(c, trip().pick);
 /* Slide photos: a name = images/site/NAME.webp, a path = images/PATH.webp (e.g. fleet/tipo-1). */
 const SLIDES = [
-  {id:'thessaloniki', tab:__('Θεσσαλονίκη'), desk:'h-sunset', mob:'h-sunset', eyebrow:'Vision · Car rental Thessaloniki',
+  {id:'thessaloniki', tab:__('Θεσσαλονίκη'), desk:'fleet/aygo-wt1', mob:'fleet/aygo-wt2', eyebrow:'Vision · Car rental Thessaloniki',
    title:__('Ενοικίαση αυτοκινήτου <span class="mark">στη Θεσσαλονίκη.</span>'),
    text:__('Παράδοση στο αεροδρόμιο Μακεδονία, στον σταθμό, στο ξενοδοχείο ή στο σπίτι σας, 24/7. Κράτηση online χωρίς κάρτα.'),
    cta:[{t:__('Κάντε κράτηση'), go:'book', primary:true},{t:__('Δείτε τον στόλο'), go:'fleet'}]},
@@ -544,7 +544,7 @@ function renderDone(){
   if(!b){ location.hash='home'; return; }
   const car = carById(b.carId); const t = b.trip; const q = b.q;
   $('#flow-main').innerHTML = `
-    <div class="done-hero"><img src="${M}h-sunset.webp" alt=""><div>
+    <div class="done-hero"><img src="${V.images}fleet/clio-wt1.webp" alt=""><div>
       <p class="eyebrow">${__('Λάβαμε την προκράτησή σας')}</p>
       <h1 class="disp">${__('Ευχαριστούμε,')} ${esc(b.first)}.</h1>
       <p>${__('Κρατάμε το όχημα για εσάς. Σύντομα θα λάβετε στο')} <b style="color:#fff">${esc(b.email)}</b> ${__('email με')} ${q.req?__('την τελική τιμή και '):''}${__('την προκαταβολή που επιβεβαιώνει την κράτηση.')}</p>

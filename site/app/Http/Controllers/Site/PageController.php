@@ -30,6 +30,7 @@ class PageController extends Controller
             $site = app(SiteController::class);
 
             return match ($name) {
+                'airport' => $site->airport(),
                 'faq' => $site->faq(),
                 'contact' => $site->contact(),
                 'terms', 'privacy' => $site->page($name),

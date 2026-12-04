@@ -68,8 +68,15 @@
       </div>
     </section>
 
+    @php($more = 'site.content.category-'.$category->slug.'-'.(\App\Support\Locale::isEn() ? 'en' : 'el'))
+    @if(view()->exists($more))
+    <section class="section seo-more">
+      <div class="wrap narrow">@include($more)</div>
+    </section>
+    @endif
+
     <section class="cta-band">
-      <img src="{{ asset('images/site') }}/h-sunset.webp" alt="" loading="lazy">
+      <img src="{{ asset('images/fleet/clio-wt1.webp') }}" alt="" loading="lazy">
       <div class="wrap"><h2 class="disp">{{ __('Παράδοση όπου βρίσκεστε στη Θεσσαλονίκη.') }}</h2><a class="btn btn-primary" href="{{ lroute('home') }}/#book">{{ __('Κάντε κράτηση') }}</a></div>
     </section>
   </main>

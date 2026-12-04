@@ -2,7 +2,7 @@
         <div>
           <p class="eyebrow">Car rental Thessaloniki · Airport · 24/7</p>
           <h1 class="disp section-title">Car rental in Thessaloniki</h1>
-          <p class="intro-lead">Cars delivered to Thessaloniki Airport, the station, your hotel or your home, 24 hours a day.</p>
+          <p class="intro-lead">Cars delivered to <a href="{{ lroute('airport') }}">Thessaloniki Airport</a>, the station, your hotel or your home, 24 hours a day.</p>
         </div>
         <div class="intro-text">
           <p>Vision is a car rental company in Thessaloniki. We rent <a href="{{ lroute('category', 'small') }}">small cars</a>, <a href="{{ lroute('category', 'medium') }}">medium</a> and <a href="{{ lroute('category', 'large') }}">family cars</a> and <a href="{{ lroute('category', 'luxury-convertible') }}">convertibles</a>, with manual or automatic gearbox. There is no need to visit a rental desk: we deliver your car to Thessaloniki Airport "Macedonia" (SKG), the railway station, the KTEL bus station, the port, your hotel or your home, and collect it wherever suits you at the end of your rental.</p>

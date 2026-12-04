@@ -1,6 +1,6 @@
 @extends('site.layout')
 @section('title', __('Επικοινωνία | Vision Car Rentals Θεσσαλονίκη · 24/7'))
-@section('description', __('Επικοινωνήστε με τη Vision Car Rentals στη Θεσσαλονίκη: τηλέφωνο :phone, WhatsApp, email. Ανοιχτά 24 ώρες, με παράδοση στο αεροδρόμιο, στον σταθμό, στο ξενοδοχείο ή στο σπίτι σας.', ['phone' => $s['phone']]))
+@section('description', __('Vision Car Rentals Θεσσαλονίκη, Κασσάνδρου 91: τηλέφωνο και WhatsApp :phone, 24/7. Παράδοση αυτοκινήτου στο αεροδρόμιο και όπου βρίσκεστε.', ['phone' => $s['phone']]))
 @php
   $tel = fn ($p) => preg_replace('/[^\d+]/', '', (string) $p);
   $lat = (float) ($s['map_lat'] ?? 40.6401);

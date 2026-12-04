@@ -1,8 +1,8 @@
 # Αρχείο ρυθμίσεων του server (.env)
-# cPanel → File Manager → φάκελος vision → + File → όνομα: .env → Edit → επικόλληση όλου αυτού.
+# cPanel → File Manager → φάκελος thessaloniki → + File → όνομα: .env → Edit → επικόλληση όλου αυτού.
 # Συμπληρώστε μόνο όσα έχουν ΣΥΜΠΛΗΡΩΣΤΕ. Οι κωδικοί μένουν μόνο εδώ, δεν στέλνονται πουθενά.
 
-APP_NAME="Vision Car Rentals"
+APP_NAME="Vision Car Rentals Thessaloniki"
 # Μέχρι να αλλάξουν οι name servers και να ελέγξουμε το site: staging (η Google δεν το βλέπει).
 # Μετά: production
 APP_ENV=staging
@@ -10,7 +10,7 @@ APP_ENV=staging
 APP_KEY=
 APP_DEBUG=false
 APP_TIMEZONE=Europe/Athens
-APP_URL=https://visionrentacar.gr
+APP_URL=https://enoikiaseis-autokiniton-thessaloniki.gr
 
 APP_LOCALE=el
 APP_FALLBACK_LOCALE=el
@@ -25,8 +25,8 @@ LOG_LEVEL=warning
 DB_CONNECTION=mysql
 DB_HOST=localhost
 DB_PORT=3306
-DB_DATABASE=ΛΟΓΑΡΙΑΣΜΟΣ_vision
-DB_USERNAME=ΛΟΓΑΡΙΑΣΜΟΣ_vision
+DB_DATABASE=ΛΟΓΑΡΙΑΣΜΟΣ_thess
+DB_USERNAME=ΛΟΓΑΡΙΑΣΜΟΣ_thess
 DB_PASSWORD=
 
 SESSION_DRIVER=database
@@ -41,13 +41,13 @@ FILESYSTEM_DISK=local
 QUEUE_CONNECTION=sync
 CACHE_STORE=database
 
-# Email: θυρίδα από cPanel → Email Accounts (π.χ. bookings@visionrentacar.gr).
+# Email: θυρίδα από cPanel → Email Accounts (π.χ. bookings@enoikiaseis-autokiniton-thessaloniki.gr).
 # Host και θύρα: cPanel → Email Accounts → Connect Devices. Μπορεί να συμπληρωθεί και αργότερα.
 MAIL_MAILER=smtp
 MAIL_SCHEME=smtps
-MAIL_HOST=mail.visionrentacar.gr
+MAIL_HOST=mail.enoikiaseis-autokiniton-thessaloniki.gr
 MAIL_PORT=465
-MAIL_USERNAME=bookings@visionrentacar.gr
+MAIL_USERNAME=bookings@enoikiaseis-autokiniton-thessaloniki.gr
 MAIL_PASSWORD=
-MAIL_FROM_ADDRESS="bookings@visionrentacar.gr"
-MAIL_FROM_NAME="Vision Car Rentals"
+MAIL_FROM_ADDRESS="bookings@enoikiaseis-autokiniton-thessaloniki.gr"
+MAIL_FROM_NAME="Vision Car Rentals Thessaloniki"

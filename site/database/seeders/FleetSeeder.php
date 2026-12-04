@@ -44,6 +44,7 @@ class FleetSeeder extends Seeder
 
         // Versions of the same car share one set of photos.
         $photoSlug = ['fiat500a' => 'fiat500'];
+        $thessaloniki = (require database_path('migrations/2026_12_04_000002_fleet_photos_white_tower.php'))::PHOTOS;
         // How the main photo is cropped on cards (CSS object-position).
         $crop = ['vclass' => '50% 74%', 'panda' => '50% 62%',
             'p308' => '50% 55%', 'corsa' => '50% 55%', 'c3' => '50% 55%', 'picanto' => '50% 55%'];
@@ -68,12 +69,17 @@ class FleetSeeder extends Seeder
             ]);
 
             $vehicle->photos()->delete();
-            for ($p = 1; $p <= $photos; $p++) {
+            // Thessaloniki photos (White Tower) where they exist; otherwise the original set.
+            $files = $thessaloniki[$slug] ?? array_map(fn ($p) => ($photoSlug[$slug] ?? $slug)."-{$p}", range(1, $photos));
+            foreach ($files as $p => $file) {
                 $vehicle->photos()->create([
-                    'path' => "images/fleet/".($photoSlug[$slug] ?? $slug)."-{$p}.webp",
+                    'path' => "images/fleet/{$file}.webp",
                     'alt' => $name,
-                    'sort_order' => $p - 1,
+                    'sort_order' => $p,
                 ]);
+            }
+            if (isset($thessaloniki[$slug])) {
+                $vehicle->update(['photo_position' => '50% 65%']);
             }
         }
 

@@ -25,11 +25,11 @@ const SLIDES = [
    title:__('Ενοικίαση αυτοκινήτου <span class="mark">στη Θεσσαλονίκη.</span>'),
    text:__('Παράδοση στο αεροδρόμιο Μακεδονία, στον σταθμό, στο ξενοδοχείο ή στο σπίτι σας, 24/7. Κράτηση online χωρίς κάρτα.'),
    cta:[{t:__('Κάντε κράτηση'), go:'book', primary:true},{t:__('Δείτε τον στόλο'), go:'fleet'}]},
-  {id:'family', tab:__('Οικογενειακά'), desk:'fleet/tipo-1', mob:'fleet/tipo-2', eyebrow:'Fiat Tipo',
+  {id:'family', tab:__('Οικογενειακά'), desk:'fleet/tipo-wt1', mob:'fleet/tipo-wt2', eyebrow:'Fiat Tipo',
    title:__('Από την πόλη <span class="mark">ως τη Χαλκιδική.</span>'),
    text:__('Οικογενειακό αυτοκίνητο με 5 θέσεις και χώρο για τρεις βαλίτσες, για εκδρομές στην Κασσάνδρα, στη Σιθωνία και στον Όλυμπο.'),
    cta:[{t:__('Δείτε το Fiat Tipo'), qv:'tipo', primary:true},{t:__('Όλα τα αυτοκίνητα'), go:'fleet', cat:'cars'}]},
-  {id:'cabrio', tab:'Cabrio', desk:'fleet/fiat500-1', mob:'fleet/fiat500-2', eyebrow:'Fiat 500 Cabrio',
+  {id:'cabrio', tab:'Cabrio', desk:'fleet/fiat500-wt1', mob:'fleet/fiat500-wt2', eyebrow:'Fiat 500 Cabrio',
    title:__('Βόλτα στη Νέα Παραλία, <span class="mark">με ανοιχτή οροφή.</span>'),
    text:__('Fiat 500 Cabrio με χειροκίνητο ή αυτόματο κιβώτιο, για βόλτες στη Νέα Παραλία, στα Κάστρα και στις παραλίες της Χαλκιδικής.'),
    cta:[{t:__('Δείτε το Fiat 500'), qv:'fiat500', primary:true},{t:'Cabrio', go:'fleet', cat:'luxury-convertible'}]}

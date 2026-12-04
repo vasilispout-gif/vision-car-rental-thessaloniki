@@ -2,7 +2,7 @@
 <footer class="site-footer" id="contact">
   <div class="wrap cols">
     <div>
-      <img class="logo" src="{{ asset(\App\Support\Locale::current() === 'en' ? 'images/logo-en.webp' : 'images/logo.webp') }}" alt="{{ __('Vision Ενοικιάσεις Αυτοκινήτων') }}" style="height:44px" width="134" height="44" loading="lazy">
+      <img class="logo" src="{{ asset(\App\Support\Locale::current() === 'en' ? 'images/logo-en.webp' : 'images/logo.webp') }}" alt="{{ __('Vision Ενοικιάσεις Αυτοκινήτων') }}" style="height:44px" width="137" height="44" loading="lazy">
       <p style="margin-top:1rem;max-width:22rem">{{ __('Ενοικίαση αυτοκινήτου στη Θεσσαλονίκη. Παράδοση στο αεροδρόμιο, στον σταθμό, στο ξενοδοχείο ή στο σπίτι σας, 24/7.') }}</p>
     </div>
     <div><h4>{{ __('Επικοινωνία') }}</h4><ul>

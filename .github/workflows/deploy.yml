@@ -62,6 +62,73 @@ jobs:
             mkdir -p "$d" && touch "$d/.keep"
           done
       - name: Upload over FTPS (only changed files)
+        id: up1
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./site/
+          server-dir: ${{ vars.FTP_DIR }}
+          # Never uploaded or deleted: the server's settings, logs, sessions, caches and tests.
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            vendor/**
+            vendor.unpack/**
+            vendor.old/**
+            storage/cron.lock
+            .env
+            .env.*
+            tests/**
+            storage/logs/*.log
+            storage/framework/cache/data/**
+            storage/framework/sessions/*
+            storage/framework/views/*.php
+            storage/app/deployed-version
+            storage/app/imports/**
+            bootstrap/cache/*.php
+            database/*.sqlite
+            phpunit.xml
+      - name: Upload over FTPS, retry 2 (the server sometimes drops a long first upload)
+        id: up2
+        if: steps.up1.outcome == 'failure'
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./site/
+          server-dir: ${{ vars.FTP_DIR }}
+          # Never uploaded or deleted: the server's settings, logs, sessions, caches and tests.
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            vendor/**
+            vendor.unpack/**
+            vendor.old/**
+            storage/cron.lock
+            .env
+            .env.*
+            tests/**
+            storage/logs/*.log
+            storage/framework/cache/data/**
+            storage/framework/sessions/*
+            storage/framework/views/*.php
+            storage/app/deployed-version
+            storage/app/imports/**
+            bootstrap/cache/*.php
+            database/*.sqlite
+            phpunit.xml
+      - name: Upload over FTPS, retry 3 (the server sometimes drops a long first upload)
+        id: up3
+        if: steps.up2.outcome == 'failure'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}

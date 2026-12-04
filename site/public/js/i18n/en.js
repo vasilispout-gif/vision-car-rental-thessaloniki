@@ -169,7 +169,7 @@ window.VISION_EN = {
 "Δείτε το Fiat Tipo": "See the Fiat Tipo",
 "Όλα τα αυτοκίνητα": "All cars",
 "Βόλτα στη Νέα Παραλία, <span class=\"mark\">με ανοιχτή οροφή.</span>": "Along the seafront, <span class=\"mark\">roof down.</span>",
-"Fiat 500 Cabrio με χειροκίνητο ή αυτόματο κιβώτιο, για βόλτες στη Νέα Παραλία, στα Κάστρα και στις παραλίες της Χαλκιδικής.": "The Fiat 500 Cabrio, manual or automatic, for drives along the Nea Paralia seafront, up to the Castles and to the beaches of Halkidiki.",
+"Fiat 500 Cabrio με αυτόματο κιβώτιο, για βόλτες στη Νέα Παραλία, στα Κάστρα και στις παραλίες της Χαλκιδικής.": "The Fiat 500 Cabrio with automatic gearbox, for drives along the Nea Paralia seafront, up to the Castles and to the beaches of Halkidiki.",
 "Δείτε το Fiat 500": "See the Fiat 500",
 "Γράψτε την τοποθεσία παραλαβής, π.χ. το ξενοδοχείο ή τη διεύθυνσή σας.": "Enter the pickup location, e.g. your hotel or address.",
 "Κέντρο Θεσσαλονίκης": "Thessaloniki city centre",

@@ -28,7 +28,7 @@ class FleetAdminTest extends TestCase
 
     public function test_units_set_vehicle_count_and_show_reminders(): void
     {
-        $v = Vehicle::where('slug', 'corsa')->first();
+        $v = Vehicle::where('slug', 'clio')->first();
         $this->actingAs($this->admin)->post("/admin/fleet/{$v->id}/units", ['plate' => 'emx-1234', 'kteo_until' => today()->addDays(5)->toDateString(), 'is_active' => 1])->assertSessionHasNoErrors();
         $this->actingAs($this->admin)->post("/admin/fleet/{$v->id}/units", ['plate' => 'EMX-5678', 'mileage' => 59500, 'service_due_km' => 60000, 'is_active' => 1]);
         $this->assertSame(2, $v->fresh()->units);
@@ -57,7 +57,7 @@ class FleetAdminTest extends TestCase
 
     public function test_price_list_periods_and_shortest_period_wins(): void
     {
-        $v = Vehicle::where('slug', 'corsa')->first();
+        $v = Vehicle::where('slug', 'clio')->first();
         $this->actingAs($this->admin)->get('/admin/pricing')->assertOk();
         $this->actingAs($this->admin)->put('/admin/pricing', ['base' => [$v->id => 100]]);
         $this->assertEquals(100, $v->fresh()->daily_rate);
@@ -92,7 +92,7 @@ class FleetAdminTest extends TestCase
 
     public function test_site_uses_period_prices(): void
     {
-        $v = Vehicle::where('slug', 'corsa')->first();
+        $v = Vehicle::where('slug', 'clio')->first();
         $v->update(['daily_rate' => 100]);
         $this->actingAs($this->admin)->post('/admin/pricing/periods', ['name' => 'Τώρα', 'starts_on' => today()->toDateString(), 'ends_on' => today()->addDays(60)->toDateString(), 'percent' => 20]);
         $this->get('/')->assertOk()->assertSee('"rate":100', false)->assertSee('"from":100', false)->assertSee('"seasons":[{"from"', false);
@@ -100,7 +100,7 @@ class FleetAdminTest extends TestCase
 
     public function test_photo_order_is_saved_and_used_on_site(): void
     {
-        $v = Vehicle::where('slug', 'corsa')->first();
+        $v = Vehicle::where('slug', 'clio')->first();
         $ids = $v->photos()->pluck('id')->all();          // 10 photos
         $new = array_reverse($ids);
         $this->actingAs($this->admin)->get("/admin/fleet/{$v->id}/edit")->assertOk()->assertSee('Αποθήκευση σειράς');

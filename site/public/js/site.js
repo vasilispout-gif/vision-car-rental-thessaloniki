@@ -31,8 +31,8 @@ const SLIDES = [
    cta:[{t:__('Δείτε το Fiat Tipo'), qv:'tipo', primary:true},{t:__('Όλα τα αυτοκίνητα'), go:'fleet', cat:'cars'}]},
   {id:'cabrio', tab:'Cabrio', desk:'fleet/fiat500-wt1', mob:'fleet/fiat500-wt2', eyebrow:'Fiat 500 Cabrio',
    title:__('Βόλτα στη Νέα Παραλία, <span class="mark">με ανοιχτή οροφή.</span>'),
-   text:__('Fiat 500 Cabrio με χειροκίνητο ή αυτόματο κιβώτιο, για βόλτες στη Νέα Παραλία, στα Κάστρα και στις παραλίες της Χαλκιδικής.'),
-   cta:[{t:__('Δείτε το Fiat 500'), qv:'fiat500', primary:true},{t:'Cabrio', go:'fleet', cat:'luxury-convertible'}]}
+   text:__('Fiat 500 Cabrio με αυτόματο κιβώτιο, για βόλτες στη Νέα Παραλία, στα Κάστρα και στις παραλίες της Χαλκιδικής.'),
+   cta:[{t:__('Δείτε το Fiat 500'), qv:'fiat500a', primary:true},{t:'Cabrio', go:'fleet', cat:'luxury-convertible'}]}
 ];
 const slideImg = n => (n.includes('/') ? V.images : M)+n+'.webp';
 /* Instagram reels and photo gallery (lightbox). Empty: the videos and photos of the island site are not used here.

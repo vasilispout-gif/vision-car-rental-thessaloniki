@@ -26,7 +26,7 @@ class CategoryPagesTest extends TestCase
         $expect = [
             'cars' => ['Fiat Panda', 'Fiat 500 Cabrio', 'Renault Clio', 'Fiat Tipo'],
             'small' => ['Fiat Panda', 'Kia Picanto', 'Toyota Aygo'],
-            'medium' => ['Citroën C3', 'Opel Corsa', 'Renault Clio'],
+            'medium' => ['Citroën C3', 'Renault Clio'],
             'large' => ['Fiat Tipo'],
             'luxury-convertible' => ['Fiat 500 Cabrio'],
         ];
@@ -57,13 +57,13 @@ class CategoryPagesTest extends TestCase
         preg_match('#<script type="application/ld\+json">(.*?)</script>#s', $html, $m);
         $graph = json_decode($m[1], true)['@graph'];
         $this->assertSame(['Αρχική', 'Αυτοκίνητα', 'Cabrio'], array_column($graph[0]['itemListElement'], 'name'));
-        $this->assertSame(2, $graph[1]['numberOfItems']);   // Fiat 500 Cabrio, manual and automatic
+        $this->assertSame(1, $graph[1]['numberOfItems']);   // Fiat 500 Cabrio, automatic
     }
 
     public function test_inactive_vehicles_are_hidden_and_links_reach_the_pages(): void
     {
         Vehicle::where('slug', 'clio')->update(['is_active' => false]);
-        $this->get('/c/medium')->assertDontSee('Renault Clio</h3>', false)->assertSee('Opel Corsa</h3>', false);
+        $this->get('/c/medium')->assertDontSee('Renault Clio</h3>', false)->assertSee('Citroën C3</h3>', false);
 
         $home = $this->get('/')->getContent();
         foreach (['small', 'medium', 'large', 'luxury-convertible'] as $slug) {

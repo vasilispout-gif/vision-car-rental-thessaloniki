@@ -47,7 +47,7 @@ class FaqTest extends TestCase
         $this->assertStringContainsString('με απαλλαγή (800 €) ανά συμβάν', $html);
         $this->assertStringContainsString('Γιατί ζητάτε λογαριασμό ρεύματος, νερού ή τηλεφώνου;', $html);
         $this->assertStringNotContainsString('πιστωτική κάρτα στο όνομα', $html);
-        $this->assertStringContainsString('Fiat 500 Cabrio, Opel Corsa', $html);   // [ΑΥΤΟΜΑΤΑ]: active automatic cars only
+        $this->assertStringContainsString('Fiat 500 Cabrio', $html);   // [ΑΥΤΟΜΑΤΑ]: active automatic cars only
         $this->assertStringNotContainsString('[ΤΗΛΕΦΩΝΟ]', $html);
         $this->assertStringContainsString('<a href="'.url('/c/medium').'">μεσαίο</a>', $html);
         $this->assertStringNotContainsString('crossover-suv', $html);

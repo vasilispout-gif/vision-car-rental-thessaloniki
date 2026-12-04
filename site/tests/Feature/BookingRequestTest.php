@@ -32,7 +32,7 @@ class BookingRequestTest extends TestCase
         $from = now()->addDays(10)->setTime(10, 0);
 
         return array_merge([
-            'vehicle' => 'corsa',
+            'vehicle' => 'clio',
             'pickup_location' => 'airport', 'return_location' => 'airport',
             'pickup_at' => $from->format('Y-m-d H:i'), 'return_at' => $from->copy()->addDays(3)->format('Y-m-d H:i'),
             'extras' => ['driver' => 1, 'seat' => 2],
@@ -44,12 +44,12 @@ class BookingRequestTest extends TestCase
 
     public function test_home_page_shows_fleet_from_database(): void
     {
-        $this->get('/')->assertOk()->assertSee('window.VISION', false)->assertSee('Opel Corsa');
+        $this->get('/')->assertOk()->assertSee('window.VISION', false)->assertSee('Renault Clio');
     }
 
     public function test_booking_is_stored_with_customer_extras_and_estimate(): void
     {
-        $car = Vehicle::where('slug', 'corsa')->first();
+        $car = Vehicle::where('slug', 'clio')->first();
         $car->update(['daily_rate' => 90]);
 
         $res = $this->postJson('/booking', $this->payload())->assertCreated();
@@ -97,7 +97,7 @@ class BookingRequestTest extends TestCase
 
     public function test_seasonal_rate_applies_including_its_last_day(): void
     {
-        $car = Vehicle::where('slug', 'corsa')->first();
+        $car = Vehicle::where('slug', 'clio')->first();
         $car->update(['daily_rate' => 90]);
         $from = now()->addDays(10)->setTime(10, 0);
         SeasonalRate::create(['vehicle_id' => $car->id, 'name' => 'High', 'starts_on' => $from->copy()->subDays(5)->toDateString(), 'ends_on' => $from->toDateString(), 'daily_rate' => 150]);
@@ -118,7 +118,7 @@ class BookingRequestTest extends TestCase
         $this->assertSame(1, Booking::count());
 
         $this->getJson('/availability?from='.urlencode($this->payload()['pickup_at']).'&to='.urlencode($this->payload()['return_at']))
-            ->assertOk()->assertJsonPath('unavailable', ['corsa']);
+            ->assertOk()->assertJsonPath('unavailable', ['clio']);
     }
 
     public function test_cancelled_booking_frees_the_vehicle(): void
@@ -144,7 +144,7 @@ class BookingRequestTest extends TestCase
         // An extra that belongs to another vehicle type (none in the fleet today) is ignored; over the max is capped.
         \App\Models\Extra::create(['slug' => 'roofbox', 'name_el' => 'Μπαγκαζιέρα', 'name_en' => 'Roof box', 'pricing' => 'per_day', 'price' => 5,
             'max_quantity' => 1, 'vehicle_types' => ['van'], 'is_active' => true, 'sort_order' => 9]);
-        $this->postJson('/booking', $this->payload(['vehicle' => 'fiat500', 'extras' => ['seat' => 5, 'roofbox' => 1]]))->assertCreated();
+        $this->postJson('/booking', $this->payload(['vehicle' => 'fiat500a', 'extras' => ['seat' => 5, 'roofbox' => 1]]))->assertCreated();
         $extras = Booking::first()->extras()->with('extra')->get();
         $this->assertSame(['seat' => 3], $extras->mapWithKeys(fn ($e) => [$e->extra->slug => $e->quantity])->all());
     }
@@ -158,7 +158,7 @@ class BookingRequestTest extends TestCase
         $this->postJson('/booking', $this->payload(['pickup_at' => $past->format('Y-m-d H:i'), 'return_at' => $past->copy()->addDays(2)->format('Y-m-d H:i')]))->assertStatus(422);
         $this->postJson('/booking', $this->payload(['return_at' => now()->addDays(10)->setTime(12, 0)->format('Y-m-d H:i')]))->assertStatus(422);
         $this->postJson('/booking', $this->payload(['vehicle' => 'does-not-exist']))->assertStatus(422);
-        Vehicle::where('slug', 'corsa')->update(['is_active' => false]);
+        Vehicle::where('slug', 'clio')->update(['is_active' => false]);
         $this->postJson('/booking', $this->payload())->assertStatus(422);
         $this->assertSame(0, Booking::count());
     }
@@ -188,7 +188,7 @@ class BookingRequestTest extends TestCase
 
     public function test_blocked_days_make_vehicle_unavailable(): void
     {
-        $car = Vehicle::where('slug', 'corsa')->first();
+        $car = Vehicle::where('slug', 'clio')->first();
         $car->blocks()->create(['starts_at' => now()->addDays(11), 'ends_at' => now()->addDays(12), 'reason' => 'Service']);
         $this->postJson('/booking', $this->payload())->assertStatus(409);
     }

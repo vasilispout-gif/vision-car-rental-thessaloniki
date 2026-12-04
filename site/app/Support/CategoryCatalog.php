@@ -17,17 +17,17 @@ class CategoryCatalog
                 'Ενοικίαση Αυτοκινήτου Θεσσαλονίκη | Αεροδρόμιο, 24/7 | Vision',
                 'Ενοικίαση αυτοκινήτου στη Θεσσαλονίκη: μικρά, μεσαία, οικογενειακά και cabrio. Παράδοση στο αεροδρόμιο Μακεδονία και όπου βρίσκεστε, 24/7.',
                 "Ο στόλος της Vision στη Θεσσαλονίκη καλύπτει κάθε ανάγκη: μικρά αυτοκίνητα για το κέντρο και την Άνω Πόλη, μεσαία και οικογενειακά για άνεση στις διαδρομές και για εκδρομές στη Χαλκιδική και στον Όλυμπο, και cabrio για βόλτες στη Νέα Παραλία.\n\nΣας παραδίδουμε το αυτοκίνητο στο αεροδρόμιο της Θεσσαλονίκης «Μακεδονία», στον σιδηροδρομικό σταθμό, στο ΚΤΕΛ, στο λιμάνι, στο ξενοδοχείο ή στο σπίτι σας, και το παραλαμβάνουμε από όπου σας βολεύει. Η κράτηση γίνεται online χωρίς πιστωτική κάρτα και είμαστε διαθέσιμοι 24 ώρες το 24ωρο.",
-                ['panda', 'picanto', 'aygo', 'fiat500', 'fiat500a', 'c3', 'corsa', 'clio', 'tipo']],
+                ['panda', 'picanto', 'aygo', 'fiat500a', 'c3', 'clio', 'tipo']],
             'small' => ['cars', 'Μικρά', 'Small', 'Ενοικίαση μικρού αυτοκινήτου στη Θεσσαλονίκη',
                 'Μικρό Αυτοκίνητο Θεσσαλονίκη | Panda, Picanto, Aygo | Vision',
                 'Μικρά αυτοκίνητα για ενοικίαση στη Θεσσαλονίκη: Fiat Panda, Kia Picanto, Toyota Aygo και Fiat 500. Εύκολο παρκάρισμα στο κέντρο της πόλης.',
                 "Στο κέντρο της Θεσσαλονίκης η κίνηση είναι πυκνή και το παρκάρισμα δύσκολο, ειδικά γύρω από την Τσιμισκή, την Αριστοτέλους και την Άνω Πόλη. Ένα μικρό αυτοκίνητο είναι η πιο πρακτική επιλογή για ζευγάρια και μικρές παρέες: χωράει παντού, καταναλώνει λίγο και σας πηγαίνει άνετα από τον Λευκό Πύργο μέχρι την Καλαμαριά και το Πανόραμα.\n\nΔιαλέξτε ανάμεσα σε Fiat Panda, Kia Picanto, Toyota Aygo και Fiat 500, με χειροκίνητο ή αυτόματο κιβώτιο. Σας φέρνουμε το αυτοκίνητο στο αεροδρόμιο, στον σταθμό ή στο ξενοδοχείο σας.",
-                ['panda', 'picanto', 'aygo', 'fiat500', 'fiat500a']],
+                ['panda', 'picanto', 'aygo', 'fiat500a']],
             'medium' => ['cars', 'Μεσαία', 'Medium', 'Ενοικίαση μεσαίου αυτοκινήτου στη Θεσσαλονίκη',
-                'Μεσαίο Αυτοκίνητο Θεσσαλονίκη | C3, Corsa, Clio | Vision',
-                'Μεσαία αυτοκίνητα για ενοικίαση στη Θεσσαλονίκη: Citroën C3, Opel Corsa και Renault Clio, με 5 θέσεις και χειροκίνητο ή αυτόματο κιβώτιο.',
-                "Τα μεσαία αυτοκίνητα συνδυάζουν μικρές διαστάσεις για την πόλη με περισσότερο χώρο για επιβάτες και αποσκευές. Με 5 θέσεις και 5 πόρτες είναι ιδανικά για τέσσερα άτομα που θέλουν να κινηθούν άνετα στη Θεσσαλονίκη και να κάνουν μια εκδρομή στη Χαλκιδική ή στη Βεργίνα.\n\nΣτον στόλο μας θα βρείτε Citroën C3, Opel Corsa με αυτόματο κιβώτιο και Renault Clio. Παράδοση στο αεροδρόμιο, στον σταθμό ή στο ξενοδοχείο σας, κράτηση online χωρίς κάρτα.",
-                ['c3', 'corsa', 'clio']],
+                'Μεσαίο Αυτοκίνητο Θεσσαλονίκη | Citroën C3, Renault Clio | Vision',
+                'Μεσαία αυτοκίνητα για ενοικίαση στη Θεσσαλονίκη: Citroën C3 και Renault Clio, με 5 θέσεις και 5 πόρτες. Παράδοση στο αεροδρόμιο και όπου βρίσκεστε.',
+                "Τα μεσαία αυτοκίνητα συνδυάζουν μικρές διαστάσεις για την πόλη με περισσότερο χώρο για επιβάτες και αποσκευές. Με 5 θέσεις και 5 πόρτες είναι ιδανικά για τέσσερα άτομα που θέλουν να κινηθούν άνετα στη Θεσσαλονίκη και να κάνουν μια εκδρομή στη Χαλκιδική ή στη Βεργίνα.\n\nΣτον στόλο μας θα βρείτε Citroën C3 και Renault Clio. Παράδοση στο αεροδρόμιο, στον σταθμό ή στο ξενοδοχείο σας, κράτηση online χωρίς κάρτα.",
+                ['c3', 'clio']],
             'large' => ['cars', 'Μεγάλα', 'Large', 'Ενοικίαση οικογενειακού αυτοκινήτου στη Θεσσαλονίκη',
                 'Οικογενειακό Αυτοκίνητο Θεσσαλονίκη | Fiat Tipo | Vision',
                 'Οικογενειακό αυτοκίνητο για ενοικίαση στη Θεσσαλονίκη: Fiat Tipo με 5 θέσεις και μεγάλο πορτμπαγκάζ. Παιδικά καθίσματα κατόπιν αιτήματος.',
@@ -42,9 +42,9 @@ class CategoryCatalog
             // The address stays /c/luxury-convertible; only the name changed (no luxury cars in the fleet now).
             'luxury-convertible' => ['cars', 'Cabrio', 'Convertible', 'Ενοικίαση cabrio αυτοκινήτου στη Θεσσαλονίκη',
                 'Ενοικίαση Cabrio Θεσσαλονίκη | Fiat 500 Cabrio | Vision',
-                'Ενοικίαση cabrio στη Θεσσαλονίκη: Fiat 500 Cabrio με χειροκίνητο ή αυτόματο κιβώτιο, για βόλτες στη Νέα Παραλία και στη Χαλκιδική.',
-                "Η Θεσσαλονίκη απολαμβάνεται καλύτερα με ανοιχτή οροφή. Με το Fiat 500 Cabrio κάνετε βόλτα στη Νέα Παραλία, ανεβαίνετε στα Κάστρα για θέα στον Θερμαϊκό και φτάνετε στις παραλίες της Χαλκιδικής για το ηλιοβασίλεμα.\n\nΤο Fiat 500 Cabrio έχει 4 θέσεις, παρκάρει εύκολα στο κέντρο και το διαλέγετε με χειροκίνητο ή αυτόματο κιβώτιο. Σας το παραδίδουμε στο αεροδρόμιο, στον σταθμό, στο ξενοδοχείο ή στο σπίτι σας, όποια ώρα σας βολεύει.",
-                ['fiat500', 'fiat500a']],
+                'Ενοικίαση cabrio στη Θεσσαλονίκη: Fiat 500 Cabrio με αυτόματο κιβώτιο, για βόλτες στη Νέα Παραλία και στη Χαλκιδική.',
+                "Η Θεσσαλονίκη απολαμβάνεται καλύτερα με ανοιχτή οροφή. Με το Fiat 500 Cabrio κάνετε βόλτα στη Νέα Παραλία, ανεβαίνετε στα Κάστρα για θέα στον Θερμαϊκό και φτάνετε στις παραλίες της Χαλκιδικής για το ηλιοβασίλεμα.\n\nΤο Fiat 500 Cabrio έχει 4 θέσεις, παρκάρει εύκολα στο κέντρο και έχει αυτόματο κιβώτιο, για άνετη οδήγηση στην κίνηση της πόλης. Σας το παραδίδουμε στο αεροδρόμιο, στον σταθμό, στο ξενοδοχείο ή στο σπίτι σας, όποια ώρα σας βολεύει.",
+                ['fiat500a']],
             // Hidden for now (see HIDDEN), like crossover-suv.
             'vip-van' => ['cars', 'VIP Van', 'VIP Van', 'Ενοικίαση VIP Van στη Θεσσαλονίκη',
                 'VIP Van Θεσσαλονίκη | Mercedes V-Class, Vito | Με ή χωρίς οδηγό',
@@ -67,9 +67,9 @@ class CategoryCatalog
                 'Small cars for rent in Thessaloniki: Fiat Panda, Kia Picanto, Toyota Aygo and Fiat 500. Easy parking in the city centre, delivered where you are.',
                 "Traffic in central Thessaloniki is busy and parking is hard, especially around Tsimiski, Aristotelous Square and Ano Poli. A small car is the most practical choice for couples and small groups: it fits everywhere, uses little fuel and takes you easily from the White Tower to Kalamaria and Panorama.\n\nChoose from the Fiat Panda, Kia Picanto, Toyota Aygo and Fiat 500, with manual or automatic gearbox. We bring the car to the airport, the station or your hotel."],
             'medium' => ['Medium car rental in Thessaloniki',
-                'Medium Car Rental Thessaloniki | C3, Corsa, Clio | Vision',
-                'Medium cars for rent in Thessaloniki: Citroën C3, Opel Corsa and Renault Clio, with 5 seats and manual or automatic gearbox.',
-                "Medium cars combine a compact size for the city with more room for passengers and luggage. With 5 seats and 5 doors they are ideal for four people who want to get around Thessaloniki in comfort and take a day trip to Halkidiki or Vergina.\n\nOur fleet includes the Citroën C3, the Opel Corsa with automatic gearbox and the Renault Clio. Delivery to the airport, the station or your hotel, and online booking with no credit card."],
+                'Medium Car Rental Thessaloniki | Citroën C3, Renault Clio | Vision',
+                'Medium cars for rent in Thessaloniki: Citroën C3 and Renault Clio, with 5 seats and 5 doors. Delivered at the airport or wherever you are.',
+                "Medium cars combine a compact size for the city with more room for passengers and luggage. With 5 seats and 5 doors they are ideal for four people who want to get around Thessaloniki in comfort and take a day trip to Halkidiki or Vergina.\n\nOur fleet includes the Citroën C3 and the Renault Clio. Delivery to the airport, the station or your hotel, and online booking with no credit card."],
             'large' => ['Family car rental in Thessaloniki',
                 'Family Car Rental Thessaloniki | Fiat Tipo | Vision',
                 'Family car for rent in Thessaloniki: the Fiat Tipo with 5 seats and a big boot. Child seats on request.',
@@ -80,8 +80,8 @@ class CategoryCatalog
                 "SUVs give you a high driving position, good visibility and more room for your group and luggage. They are the ideal choice for trips out of the city: to the beaches of Halkidiki, Mount Olympus and Litochoro, Vergina and Pella.\n\nChoose the Kia Stonic or the Peugeot 2008 for economy and comfort, or the open-top Jeep Wrangler Unlimited with 4x4 for mountain roads. To travel in style, the Range Rover Sport combines 4x4 ability with luxury."],
             'luxury-convertible' => ['Convertible car rental in Thessaloniki',
                 'Convertible Car Rental Thessaloniki | Fiat 500 Cabrio | Vision',
-                'Rent a convertible in Thessaloniki: the Fiat 500 Cabrio with manual or automatic gearbox, for drives along the seafront and to Halkidiki.',
-                "Thessaloniki is best enjoyed with the roof down. In the Fiat 500 Cabrio you cruise along the Nea Paralia seafront, drive up to the Castles (Eptapyrgio) for views over the Thermaic Gulf and reach the beaches of Halkidiki for the sunset.\n\nThe Fiat 500 Cabrio has 4 seats, parks easily in the city centre and comes with a manual or automatic gearbox. We deliver it to the airport, the station, your hotel or your home, at any time that suits you."],
+                'Rent a convertible in Thessaloniki: the Fiat 500 Cabrio with automatic gearbox, for drives along the seafront and to Halkidiki.',
+                "Thessaloniki is best enjoyed with the roof down. In the Fiat 500 Cabrio you cruise along the Nea Paralia seafront, drive up to the Castles (Eptapyrgio) for views over the Thermaic Gulf and reach the beaches of Halkidiki for the sunset.\n\nThe Fiat 500 Cabrio has 4 seats, parks easily in the city centre and has an automatic gearbox, for easy driving in city traffic. We deliver it to the airport, the station, your hotel or your home, at any time that suits you."],
             'vip-van' => ['VIP van rental in Thessaloniki',
                 'VIP Van Rental Thessaloniki | Mercedes V-Class, Vito | Vision',
                 'Mercedes V-Class and Vito for rent in Thessaloniki, with or without a driver. For large groups, families and VIP transfers from the airport.',
@@ -90,7 +90,7 @@ class CategoryCatalog
     }
 
     /** Vehicle slugs whose card label changes with the new categories. */
-    public const LABELS = ['c3' => ['Μεσαίο', 'Medium'], 'corsa' => ['Μεσαίο', 'Medium'], 'clio' => ['Μεσαίο', 'Medium']];
+    public const LABELS = ['c3' => ['Μεσαίο', 'Medium'], 'clio' => ['Μεσαίο', 'Medium']];
 
     /** Old category slug => new one (for databases installed before this change). */
     public const RENAMED = ['car' => 'cars', 'suv' => 'crossover-suv', 'cabrio' => 'luxury-convertible', 'van' => 'vip-van'];
@@ -108,7 +108,7 @@ class CategoryCatalog
     public const HIDDEN = ['crossover-suv', 'vip-van'];
 
     /** Vehicles that left the fleet: kept inactive (old bookings point to them) and taken out of the visible categories. */
-    public const REMOVED_VEHICLES = ['mini', 'p308', 'stonic', 'p2008', 'wrangler', 'rrsport', 'vito', 'vclass'];
+    public const REMOVED_VEHICLES = ['mini', 'p308', 'stonic', 'p2008', 'wrangler', 'rrsport', 'vito', 'vclass', 'corsa', 'fiat500'];
 
     public static function isHidden(?string $slug): bool
     {

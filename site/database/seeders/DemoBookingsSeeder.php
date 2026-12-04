@@ -22,10 +22,10 @@ class DemoBookingsSeeder extends Seeder
             ['Sophie', 'Martin', 'sophie.m@example.com', '+33', '600000001', 'Γαλλία', true, 'tipo', 'airport', null, 'airport', 0, '10:30', 5, 'paid', 450, 'AF 1832'],
             ['Jake', 'Turner', 'jake.t@example.com', '+44', '7700000002', 'Ηνωμένο Βασίλειο', false, 'panda', 'custom', 'Ξενοδοχείο στην Καλαμαριά', 'custom', 0, '11:00', 3, 'payment_sent', 240, null],
             ['Giulia', 'Romano', 'giulia.r@example.com', '+39', '3200000003', 'Ιταλία', true, 'clio', 'station', null, 'station', 2, '09:00', 4, 'new', null, 'IC 51'],
-            ['Νίκος', 'Παπαδάκης', 'nikos.p@example.com', '+30', '6900000004', 'Ελλάδα', false, 'corsa', 'ktel', null, 'ktel', -3, '09:00', 3, 'active', 180, null],
+            ['Νίκος', 'Παπαδάκης', 'nikos.p@example.com', '+30', '6900000004', 'Ελλάδα', false, 'clio', 'ktel', null, 'ktel', -3, '09:00', 3, 'active', 180, null],
             ['Emma', 'Wilson', 'emma.w@example.com', '+1', '2120000005', 'ΗΠΑ', true, 'fiat500a', 'airport', null, 'airport', 9, '14:20', 1, 'new', null, 'DL 1997'],
             ['Lukas', 'Hofmann', 'lukas.h@example.com', '+41', '790000006', 'Ελβετία', true, 'aygo', 'port', null, 'port', -10, '11:00', 6, 'completed', 150, null],
-            ['Anna', 'Schmidt', 'anna.s@example.com', '+49', '15100000007', 'Γερμανία', false, 'fiat500', 'custom', 'Πλατεία Αριστοτέλους', 'airport', 5, '12:00', 7, 'new', null, null],
+            ['Anna', 'Schmidt', 'anna.s@example.com', '+49', '15100000007', 'Γερμανία', false, 'fiat500a', 'custom', 'Πλατεία Αριστοτέλους', 'airport', 5, '12:00', 7, 'new', null, null],
         ];
 
         foreach ($rows as [$fn, $ln, $email, $pre, $phone, $country, $mkt, $car, $pl, $paddr, $rl, $dayOffset, $time, $days, $status, $amount, $travel]) {

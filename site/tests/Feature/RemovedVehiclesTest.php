@@ -12,12 +12,12 @@ use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-/** December 2026: the SUVs, the Jeep, the Range Rover, the vans, the Mini and the Peugeot 308 left the fleet. */
+/** December 2026: the SUVs, the Jeep, the Range Rover, the vans, the Mini, the Peugeot 308, the Opel Corsa and the manual Fiat 500 left the fleet. */
 class RemovedVehiclesTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const NAMES = ['Mini Cooper', 'Peugeot 308', 'Kia Stonic', 'Peugeot 2008', 'Wrangler', 'Range Rover', 'Mercedes Vito', 'V-Class'];
+    private const NAMES = ['Mini Cooper', 'Peugeot 308', 'Kia Stonic', 'Peugeot 2008', 'Wrangler', 'Range Rover', 'Mercedes Vito', 'V-Class', 'Opel Corsa'];
 
     private const MIGRATION = '2026_12_04_000001_fleet_without_suvs_and_vans.php';
 
@@ -39,8 +39,8 @@ class RemovedVehiclesTest extends TestCase
 
     public function test_removed_cars_are_kept_inactive_and_listed_nowhere(): void
     {
-        $this->assertSame(8, Vehicle::whereIn('slug', CategoryCatalog::REMOVED_VEHICLES)->where('is_active', false)->count());
-        $this->assertSame(['panda', 'picanto', 'aygo', 'fiat500', 'fiat500a', 'c3', 'corsa', 'clio', 'tipo'],
+        $this->assertSame(10, Vehicle::whereIn('slug', CategoryCatalog::REMOVED_VEHICLES)->where('is_active', false)->count());
+        $this->assertSame(['panda', 'picanto', 'aygo', 'fiat500a', 'c3', 'clio', 'tipo'],
             Vehicle::active()->orderBy('sort_order')->pluck('slug')->all());
 
         foreach (['/', '/en', '/c/cars', '/en/c/cars', '/c/large', '/c/luxury-convertible', '/faqs', '/en/faqs'] as $url) {
@@ -117,7 +117,7 @@ class RemovedVehiclesTest extends TestCase
     public function test_migration_updates_a_live_database(): void
     {
         // The live site before the change: all cars active, old names and texts, old FAQ.
-        Vehicle::whereIn('slug', CategoryCatalog::REMOVED_VEHICLES)->update(['is_active' => true]);
+        Vehicle::whereIn('slug', array_diff(CategoryCatalog::REMOVED_VEHICLES, ['corsa', 'fiat500']))->update(['is_active' => true]);   // the first migration's cars
         $lux = Category::where('slug', 'luxury-convertible')->first();
         $lux->update([
             'name_el' => 'Πολυτελή & Cabrio', 'name_en' => 'Luxury / Convertible',
@@ -141,12 +141,12 @@ class RemovedVehiclesTest extends TestCase
         $migration->up();
         $migration->up();   // safe to run again
 
-        $this->assertSame(0, Vehicle::whereIn('slug', CategoryCatalog::REMOVED_VEHICLES)->where('is_active', true)->count());
+        $this->assertSame(0, Vehicle::whereIn('slug', array_diff(CategoryCatalog::REMOVED_VEHICLES, ['corsa', 'fiat500']))->where('is_active', true)->count());
         $lux->refresh();
         $this->assertSame(['Cabrio', 'Convertible'], [$lux->name_el, $lux->name_en]);
         $this->assertSame(CategoryCatalog::all()['luxury-convertible'][4], $lux->meta_title_el);
         $this->assertSame(CategoryCatalog::english()['luxury-convertible'][3], $lux->intro_en);
-        $this->assertSame(['fiat500', 'fiat500a'], $lux->vehicles()->orderBy('sort_order')->pluck('slug')->all());
+        $this->assertSame(['fiat500a'], $lux->vehicles()->orderBy('sort_order')->pluck('slug')->all());
         $this->assertSame('Οικογενειακό Αυτοκίνητο Θεσσαλονίκη | Fiat Tipo | Vision', Category::where('slug', 'large')->value('meta_title_el'));
         $this->assertSame('Δικό μας κείμενο για τα μεσαία.', Category::where('slug', 'medium')->value('intro_el'));
         $this->assertSame(['tipo'], Category::where('slug', 'large')->first()->vehicles->pluck('slug')->all());
@@ -165,5 +165,40 @@ class RemovedVehiclesTest extends TestCase
                 }
             }
         }
+    }
+
+    public function test_second_migration_removes_the_corsa_and_the_manual_fiat500(): void
+    {
+        // The live site before: both cars active and in their categories, old texts.
+        Vehicle::whereIn('slug', ['corsa', 'fiat500'])->update(['is_active' => true]);
+        $medium = Category::where('slug', 'medium')->first();
+        $medium->vehicles()->attach(Vehicle::where('slug', 'corsa')->pluck('id'));
+        $medium->update([
+            'meta_title_el' => 'Μεσαίο Αυτοκίνητο Θεσσαλονίκη | C3, Corsa, Clio | Vision',
+            'intro_en' => 'Our fleet includes the Citroën C3, the Opel Corsa with automatic gearbox and the Renault Clio.',
+            'h1_el' => 'Δικός μας τίτλος',   // admin edit, nothing outdated
+        ]);
+        $lux = Category::where('slug', 'luxury-convertible')->first();
+        $lux->vehicles()->attach(Vehicle::where('slug', 'fiat500')->pluck('id'));
+        $lux->update(['meta_description_el' => 'Fiat 500 Cabrio με χειροκίνητο ή αυτόματο κιβώτιο.']);
+
+        $migration = require database_path('migrations/2026_12_04_000003_fleet_without_corsa_and_manual_fiat500.php');
+        $migration->up();
+        $migration->up();   // safe to run again
+
+        $this->assertSame(0, Vehicle::whereIn('slug', ['corsa', 'fiat500'])->where('is_active', true)->count());
+        $this->assertTrue(Vehicle::where('slug', 'fiat500a')->value('is_active'));
+        $medium->refresh();
+        $lux->refresh();
+        $this->assertSame(['c3', 'clio'], $medium->vehicles()->orderBy('sort_order')->pluck('slug')->all());
+        $this->assertSame(['fiat500a'], $lux->vehicles()->pluck('slug')->all());
+        $this->assertSame(CategoryCatalog::all()['medium'][4], $medium->meta_title_el);
+        $this->assertSame(CategoryCatalog::english()['medium'][3], $medium->intro_en);
+        $this->assertSame('Δικός μας τίτλος', $medium->h1_el);
+        $this->assertSame(CategoryCatalog::all()['luxury-convertible'][5], $lux->meta_description_el);
+
+        $html = $this->get('/c/cars')->assertOk()->getContent();
+        $this->assertStringNotContainsString('Corsa', $html);
+        $this->assertStringNotContainsString('χειροκίνητο ή αυτόματο κιβώτιο', $this->get('/c/luxury-convertible')->getContent());
     }
 }

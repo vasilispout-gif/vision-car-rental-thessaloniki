@@ -80,7 +80,7 @@ class EnglishSiteTest extends TestCase
         Mail::fake();
         $from = now()->addDays(10)->setTime(10, 0);
         $payload = [
-            'vehicle' => 'corsa', 'pickup_location' => 'airport', 'return_location' => 'airport',
+            'vehicle' => 'clio', 'pickup_location' => 'airport', 'return_location' => 'airport',
             'pickup_at' => $from->format('Y-m-d H:i'), 'return_at' => $from->copy()->addDays(3)->format('Y-m-d H:i'),
             'first_name' => 'John', 'last_name' => 'Smith', 'email' => 'john@example.com',
             'phone_prefix' => '+44', 'phone' => '7700 900123', 'country' => 'United Kingdom',

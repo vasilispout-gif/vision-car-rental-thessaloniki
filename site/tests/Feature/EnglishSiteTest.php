@@ -100,6 +100,6 @@ class EnglishSiteTest extends TestCase
     {
         Setting::put('address_en', 'Kalamaria, 55132 Thessaloniki, Greece');
         $this->get('/en/contact')->assertSee('Kalamaria, 55132 Thessaloniki, Greece');
-        $this->get('/contact')->assertSee('<b>Θεσσαλονίκη</b>', false)->assertDontSee('Kalamaria');
+        $this->get('/contact')->assertSee('<b>Κασσάνδρου 91, 546 33 Θεσσαλονίκη</b>', false)->assertDontSee('Kalamaria');
     }
 }

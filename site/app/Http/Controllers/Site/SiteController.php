@@ -247,14 +247,17 @@ class SiteController extends Controller
     {
         $s = array_merge([
             'business_name' => 'Vision Car Rentals Thessaloniki',
-            'phone' => '+30 698 089 8150',      // main, 24/7
-            'phone2' => '+30 698 297 2504',
-            'whatsapp' => '306982972504',
+            'phone' => '+30 698 680 9371',      // the only number: calls and WhatsApp, 24/7
+            'whatsapp' => '306986809371',
             'email' => 'visionmykonos@gmail.com',
-            'address' => 'Θεσσαλονίκη',
-            'address_en' => 'Thessaloniki, Greece',
-            'map_lat' => '40.6401',
-            'map_lng' => '22.9444',
+            'address' => 'Κασσάνδρου 91, 546 33 Θεσσαλονίκη',
+            'address_en' => 'Kassandrou 91, 546 33 Thessaloniki, Greece',
+            'address_note' => 'Δίπλα στην εκκλησία του «Αγίου Δημητρίου»',
+            'address_note_en' => 'Next to the church of «Agios Dimitrios»',
+            'contact_person' => 'Γιώργος',
+            'contact_person_en' => 'Giorgos',
+            'map_lat' => '40.6406',
+            'map_lng' => '22.9479',
             'instagram' => 'https://www.instagram.com/vision_car_rental/',
             'facebook' => 'https://web.facebook.com/visionrentacars/',
         ], array_filter(Setting::pluck('value', 'key')->all(), fn ($v) => $v !== null && $v !== ''));

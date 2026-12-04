@@ -9,7 +9,8 @@
       <li><a href="tel:{{ preg_replace('/[^\d+]/', '', $s['phone']) }}">{{ $s['phone'] }}</a> <span class="muted">(24/7)</span></li>
       @if(! empty($s['phone2']))<li><a href="tel:{{ preg_replace('/[^\d+]/', '', $s['phone2']) }}">{{ $s['phone2'] }}</a></li>@endif
       <li><a href="mailto:{{ $s['email'] }}">{{ $s['email'] }}</a></li>
-      <li>{{ $s['address'] }}</li>
+      <li>{{ $s['address'] }}@if(! empty($s['address_note']))<br><span class="muted">{{ $s['address_note'] }}</span>@endif</li>
+      @if(! empty($s['contact_person']))<li>{{ __('Υπεύθυνος επικοινωνίας') }}: {{ $s['contact_person'] }}</li>@endif
       <li>{{ __('Ανοιχτά 24 ώρες, 7 ημέρες') }}</li>
       <li><a href="{{ lroute('contact') }}">{{ __('Χάρτης και επικοινωνία →') }}</a></li></ul></div>
     <div><h4>{{ __('Ενοικίαση στη Θεσσαλονίκη') }}</h4><ul class="foot-cats">

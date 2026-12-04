@@ -22,37 +22,65 @@ class ContactTest extends TestCase
         $this->seed(DatabaseSeeder::class);
     }
 
-    public function test_contact_page_has_both_phones_map_and_details(): void
+    public function test_contact_page_has_the_one_phone_address_map_and_contact_person(): void
     {
         $html = $this->get('/contact')->assertOk()
             ->assertSee('<h1 class="disp section-title">Επικοινωνία</h1>', false)
             ->getContent();
 
-        // Main number first and everywhere as the main phone; the second number after it.
-        $this->assertStringContainsString('href="tel:+306980898150"', $html);
-        $this->assertStringContainsString('href="tel:+306982972504"', $html);
-        $this->assertLessThan(strpos($html, '+30 698 297 2504'), strpos($html, '+30 698 089 8150'));
-        $this->assertStringContainsString('Τηλέφωνο · 24/7', $html);
+        // One number for calls and WhatsApp; the old Mykonos numbers are nowhere.
+        $this->assertStringContainsString('href="tel:+306986809371"', $html);
+        $this->assertStringContainsString('https://api.whatsapp.com/send?phone=306986809371', $html);
+        $this->assertStringNotContainsString('698 089 8150', $html);
+        $this->assertStringNotContainsString('698 297 2504', $html);
+        $this->assertStringContainsString('Τηλέφωνο και WhatsApp · 24/7', $html);
+        $this->assertStringContainsString('<b>Κασσάνδρου 91, 546 33 Θεσσαλονίκη</b>', $html);
+        $this->assertStringContainsString('Δίπλα στην εκκλησία του «Αγίου Δημητρίου»', $html);
+        $this->assertStringContainsString('Υπεύθυνος επικοινωνίας: Γιώργος', $html);
         $this->assertStringContainsString('openstreetmap.org/export/embed.html', $html);
-        $this->assertStringContainsString('marker=40.6401,22.9444', $html);
-        $this->assertStringContainsString('google.com/maps/search/?api=1&amp;query=40.6401,22.9444', $html);
-        $this->assertStringContainsString('<b>Θεσσαλονίκη</b>', $html);
+        $this->assertStringContainsString('marker=40.6406,22.9479', $html);
+        $this->assertStringContainsString('google.com/maps/search/?api=1&amp;query='.rawurlencode('Κασσάνδρου 91, 546 33 Θεσσαλονίκη'), $html);
 
         preg_match('#<script type="application/ld\+json">(.*?)</script>#s', $html, $m);
         $graph = json_decode($m[1], true)['@graph'];
         $this->assertSame('ContactPage', $graph[0]['@type']);
-        $this->assertSame(['+30 698 089 8150', '+30 698 297 2504'], array_column($graph[1]['contactPoint'], 'telephone'));
+        $this->assertSame(['+30 698 680 9371'], array_column($graph[1]['contactPoint'], 'telephone'));
+        $this->assertSame(['Κασσάνδρου 91', '546 33'], [$graph[1]['address']['streetAddress'], $graph[1]['address']['postalCode']]);
 
-        // Menu and footer everywhere; the home page header shows the main number.
+        // Header and footer everywhere.
         $home = $this->get('/')->getContent();
         $this->assertStringContainsString('<a href="'.route('contact').'">Επικοινωνία</a>', $home);
-        $this->assertStringContainsString('<b>+30 698 089 8150</b>', $home);
-        $this->assertStringContainsString('+30 698 297 2504', $home);   // footer, second phone
+        $this->assertStringContainsString('<b>+30 698 680 9371</b>', $home);
+        $this->assertStringContainsString('Υπεύθυνος επικοινωνίας: Γιώργος', $home);
+        $this->assertStringNotContainsString('698 297 2504', $home);
+
+        // English site.
+        $en = $this->get('/en/contact')->getContent();
+        $this->assertStringContainsString('Kassandrou 91, 546 33 Thessaloniki, Greece', $en);
+        $this->assertStringContainsString('Contact person: Giorgos', $en);
+        $this->assertStringContainsString('Next to the church of «Agios Dimitrios»', $en);
 
         // Map position comes from Ρυθμίσεις.
         Setting::put('map_lat', '40.6500');
         Setting::put('google_maps_url', 'https://maps.app.goo.gl/abc');
-        $this->get('/contact')->assertSee('marker=40.65,22.9444', false)->assertSee('href="https://maps.app.goo.gl/abc"', false);
+        $this->get('/contact')->assertSee('marker=40.65,22.9479', false)->assertSee('href="https://maps.app.goo.gl/abc"', false);
+    }
+
+    public function test_contact_migration_replaces_the_old_numbers(): void
+    {
+        Setting::put('phone', '+30 698 089 8150');
+        Setting::put('phone2', '+30 698 297 2504');
+        Setting::put('whatsapp', '306982972504');
+        Setting::put('address', 'Θεσσαλονίκη');
+        $migration = require database_path('migrations/2026_12_04_000004_contact_details_thessaloniki.php');
+        $migration->up();
+        $migration->up();
+
+        $html = $this->get('/contact')->getContent();
+        $this->assertStringNotContainsString('698 297 2504', $html);
+        $this->assertStringNotContainsString('698 089 8150', $html);
+        $this->assertStringNotContainsString('Δεύτερο τηλέφωνο', $html);
+        $this->assertStringContainsString('<b>Κασσάνδρου 91, 546 33 Θεσσαλονίκη</b>', $html);
     }
 
     public function test_contact_form_emails_the_office_and_blocks_bots(): void

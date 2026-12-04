@@ -14,7 +14,7 @@
         'url' => lroute('home'), 'telephone' => $s['phone'], 'email' => $s['email'],
         'logo' => asset('images/logo.png'),
         'image' => [asset('images/site/og.jpg')],
-        'address' => ['@type' => 'PostalAddress', 'addressLocality' => __('Θεσσαλονίκη'), 'addressRegion' => __('Κεντρική Μακεδονία'), 'addressCountry' => 'GR'],
+        'address' => ['@type' => 'PostalAddress', 'streetAddress' => __('Κασσάνδρου 91'), 'postalCode' => '546 33', 'addressLocality' => __('Θεσσαλονίκη'), 'addressRegion' => __('Κεντρική Μακεδονία'), 'addressCountry' => 'GR'],
         'geo' => ['@type' => 'GeoCoordinates', 'latitude' => (float) ($s['map_lat'] ?? 40.6401), 'longitude' => (float) ($s['map_lng'] ?? 22.9444)],
         'openingHoursSpecification' => [['@type' => 'OpeningHoursSpecification',
           'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], 'opens' => '00:00', 'closes' => '23:59']],

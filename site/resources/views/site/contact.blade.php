@@ -5,14 +5,14 @@
   $tel = fn ($p) => preg_replace('/[^\d+]/', '', (string) $p);
   $lat = (float) ($s['map_lat'] ?? 40.6401);
   $lng = (float) ($s['map_lng'] ?? 22.9444);
-  // No store yet: the map shows the city we deliver in (wider view than a single address).
-  $mapEmbed = 'https://www.openstreetmap.org/export/embed.html?bbox='.($lng - 0.09).','.($lat - 0.06).','.($lng + 0.09).','.($lat + 0.04).'&layer=mapnik&marker='.$lat.','.$lng;
-  $google = ($s['google_maps_url'] ?? null) ?: 'https://www.google.com/maps/search/?api=1&query='.$lat.','.$lng;
+  // The office (Kassandrou 91), with the streets around it.
+  $mapEmbed = 'https://www.openstreetmap.org/export/embed.html?bbox='.($lng - 0.012).','.($lat - 0.007).','.($lng + 0.012).','.($lat + 0.007).'&layer=mapnik&marker='.$lat.','.$lng;
+  $google = ($s['google_maps_url'] ?? null) ?: 'https://www.google.com/maps/search/?api=1&query='.rawurlencode(\App\Models\Setting::get('address') ?: $lat.','.$lng);
   $wa = 'https://api.whatsapp.com/send?phone='.$s['whatsapp'];
   $schema = ['@context' => 'https://schema.org', '@graph' => [
     ['@type' => 'ContactPage', 'url' => lroute('contact'), 'name' => __('Επικοινωνία'), 'about' => ['@id' => url('/').'#business']],
     ['@type' => 'AutoRental', '@id' => url('/').'#business', 'name' => 'Vision Car Rentals Thessaloniki', 'telephone' => $s['phone'], 'email' => $s['email'],
-      'address' => ['@type' => 'PostalAddress', 'addressLocality' => __('Θεσσαλονίκη'), 'addressRegion' => __('Κεντρική Μακεδονία'), 'addressCountry' => 'GR'],
+      'address' => ['@type' => 'PostalAddress', 'streetAddress' => __('Κασσάνδρου 91'), 'postalCode' => '546 33', 'addressLocality' => __('Θεσσαλονίκη'), 'addressRegion' => __('Κεντρική Μακεδονία'), 'addressCountry' => 'GR'],
       'areaServed' => ['@type' => 'City', 'name' => __('Θεσσαλονίκη')],
       'geo' => ['@type' => 'GeoCoordinates', 'latitude' => $lat, 'longitude' => $lng], 'hasMap' => $google,
       'openingHoursSpecification' => [['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], 'opens' => '00:00', 'closes' => '23:59']],
@@ -45,17 +45,18 @@
         <div class="contact-grid">
           <div class="contact-cards">
             <a class="ccard ccard-main" href="tel:{{ $tel($s['phone']) }}">
-              <span class="ccard-k">{{ __('Τηλέφωνο · 24/7') }}</span><b class="num">{{ $s['phone'] }}</b><span class="ccard-a">{{ __('Καλέστε μας →') }}</span></a>
+              <span class="ccard-k">{{ __('Τηλέφωνο και WhatsApp · 24/7') }}</span><b class="num">{{ $s['phone'] }}</b>@if(! empty($s['contact_person']))<span class="ccard-who">{{ __('Υπεύθυνος επικοινωνίας') }}: {{ $s['contact_person'] }}</span>@endif<span class="ccard-a">{{ __('Καλέστε μας →') }}</span></a>
             @if(! empty($s['phone2']))
             <a class="ccard" href="tel:{{ $tel($s['phone2']) }}">
               <span class="ccard-k">{{ __('Δεύτερο τηλέφωνο') }}</span><b class="num">{{ $s['phone2'] }}</b><span class="ccard-a">{{ __('Καλέστε μας →') }}</span></a>
             @endif
             <a class="ccard" href="{{ $wa }}" target="_blank" rel="noopener">
-              <span class="ccard-k">WhatsApp</span><b>{{ __('Στείλτε μήνυμα') }}</b><span class="ccard-a">{{ __('Απάντηση σε λίγα λεπτά →') }}</span></a>
+              <span class="ccard-k">WhatsApp</span><b class="num">{{ $s['phone'] }}</b><span class="ccard-a">{{ __('Απάντηση σε λίγα λεπτά →') }}</span></a>
             <a class="ccard" href="mailto:{{ $s['email'] }}">
               <span class="ccard-k">Email</span><b class="ccard-mail">{{ $s['email'] }}</b><span class="ccard-a">{{ __('Γράψτε μας →') }}</span></a>
             <div class="ccard ccard-wide">
-              <span class="ccard-k">{{ __('Περιοχή εξυπηρέτησης') }}</span><b>{{ $s['address'] }}</b>
+              <span class="ccard-k">{{ __('Διεύθυνση') }}</span><b>{{ $s['address'] }}</b>
+              @if(! empty($s['address_note']))<span>{{ $s['address_note'] }}</span>@endif
               <span class="muted">{{ __('Παράδοση σε όλη την πόλη και στο αεροδρόμιο, 24 ώρες, 7 ημέρες την εβδομάδα') }}</span>
             </div>
             <div class="ccard ccard-wide ccard-social">
@@ -68,7 +69,7 @@
           </div>
 
           <div class="contact-map">
-            <iframe title="{{ __('Χάρτης: η Θεσσαλονίκη, όπου παραδίδουμε τα αυτοκίνητα της Vision') }}" src="{{ $mapEmbed }}" loading="lazy" referrerpolicy="no-referrer"></iframe>
+            <iframe title="{{ __('Χάρτης: το γραφείο της Vision στην Κασσάνδρου 91, Θεσσαλονίκη') }}" src="{{ $mapEmbed }}" loading="lazy" referrerpolicy="no-referrer"></iframe>
             <p class="hint">{{ __('Παραδίδουμε σε όλη τη Θεσσαλονίκη και στο αεροδρόμιο Μακεδονία.') }} <a href="{{ $google }}" target="_blank" rel="noopener">{{ __('Μεγαλύτερος χάρτης ↗') }}</a></p>
           </div>
         </div>

@@ -5,6 +5,6 @@
   <div class="tile-body"><h3 class="tile-name">{{ $v['name'] }}</h3>
     <div class="specs">@if($v['type'] === 'car')<span>{{ __(':n θέσεις', ['n' => $v['seats']]) }}</span>@if($v['doors'])<span>{{ __(':n πόρτες', ['n' => $v['doors']]) }}</span>@endif @if($v['bags'])<span>{{ $v['bags'] == 1 ? __('1 βαλίτσα') : __(':n βαλίτσες', ['n' => $v['bags']]) }}</span>@endif<span>{{ $v['trans'] === 'A' ? __('Αυτόματο') : __('Χειροκίνητο') }}</span>@else<span>{{ __('έως :n άτομα', ['n' => $v['seats']]) }}</span>@endif</div>
     @if($book && $v['desc'])<p class="tile-desc">{{ $v['desc'] }}</p>@endif
-    <div class="tile-foot">@if($v['from'] !== null)<div class="from">{{ __('από') }}<b class="num">{{ number_format($v['from'], 0, ',', '.') }} €</b>{{ __('την ημέρα') }}</div>@else<div class="from">{{ __('Τιμή') }}<b class="req">{{ __('κατόπιν αιτήματος') }}</b></div>@endif
+    <div class="tile-foot">@if($v['from'] !== null)<div class="from">{{ __('από') }}<b class="num">{{ number_format($v['from'], 0, ',', '.') }} €</b>{{ __('την ημέρα') }}@if(($s['prices_plus_vat'] ?? '') === '1') <span class="vat">/ + {{ __('ΦΠΑ') }}</span>@endif</div>@else<div class="from">{{ __('Τιμή') }}<b class="req">{{ __('κατόπιν αιτήματος') }}</b></div>@endif
       @if($book)<a class="btn btn-light btn-sm" href="{{ lroute('home') }}/?v={{ $v['id'] }}">{{ __('Κράτηση') }}</a>@endif</div></div>
 </article>

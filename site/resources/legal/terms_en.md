@@ -22,7 +22,7 @@ In these terms, "the rental company" or "we" means Vision Car Rentals, and "the 
 - A booking made on the website is a request (pre-booking). It becomes final only when we confirm availability and the final price in writing and the customer pays the deposit.
 - The deposit is [ΠΡΟΚΑΤΑΒΟΛΗ] of the total, unless stated otherwise in the confirmation email, and must be paid within the deadline given in that email. If it is not paid in time, the pre-booking is cancelled without further notice.
 - The balance is paid when the vehicle is picked up.
-- Prices are in euros and include VAT. The price in the confirmation email applies. Extras (additional driver, child seats, chauffeur etc.) are charged as shown in the booking.
+- Prices are in euros and do not include VAT, which is added to the total (+ VAT). The price in the confirmation email applies. Extras (additional driver, child seats, chauffeur etc.) are charged as shown in the booking.
 - One rental day is 24 hours from the pickup time. Returning up to 1 hour late is free of charge. After that, an extra day is charged at the current rate.
 - The rental can be extended only by arrangement and if the vehicle is available.
 
@@ -39,7 +39,7 @@ In these terms, "the rental company" or "we" means Vision Car Rentals, and "the 
 ## 5. Delivery, condition and return of the vehicle
 - The vehicle is delivered and collected at the place and time of the booking (airport, railway station, KTEL bus station, port or the customer's location in Thessaloniki).
 - At delivery we check the vehicle together and record any existing damage on the rental agreement, with photos. Damage not recorded at delivery and found on return is considered to have happened during the rental. We recommend that the customer also takes photos of the vehicle.
-- Mileage is unlimited.
+- The daily rental price includes up to 150 km a day. If you need more, tell us before booking and we will give you the price.
 - Fuel: the vehicle is returned with the same fuel level as at delivery. If fuel is missing, the missing amount is charged at the pump price, plus the refuelling fee stated on the rental agreement. Fuel above the delivery level is not refunded.
 - The vehicle is returned in a normally clean condition. A special cleaning fee is charged for an interior with a lot of sand, stains, smoke smell or rubbish.
 - Smoking is not allowed in any vehicle. Pets are carried only by prior arrangement and in a suitable carrier.

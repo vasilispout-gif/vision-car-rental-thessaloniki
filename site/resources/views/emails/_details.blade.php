@@ -16,6 +16,6 @@
   @endif
   @if($b->customer_notes)<tr><td style="{{ $lbl }}">Σχόλια</td><td style="{{ $row }}">{!! nl2br(e($b->customer_notes)) !!}</td></tr>@endif
   <tr><td style="{{ $lbl }};border-bottom:0">{{ $b->estimated_total === null ? 'Τιμή' : 'Εκτίμηση' }}</td><td style="{{ $row }};border-bottom:0">
-    @if($b->estimated_total === null)<b>Κατόπιν αιτήματος</b>@else<b style="font-size:18px">{{ number_format($b->estimated_total, 2, ',', '.') }} €</b> <span style="color:#6b6f73;font-size:13px">με ΦΠΑ</span>@endif
+    @if($b->estimated_total === null)<b>Κατόπιν αιτήματος</b>@else<b style="font-size:18px">{{ number_format($b->estimated_total, 2, ',', '.') }} €</b> <span style="color:#6b6f73;font-size:13px">{{ (\App\Models\Setting::get('prices_plus_vat') === '1') ? '+ ΦΠΑ' : 'με ΦΠΑ' }}</span>@endif
   </td></tr>
 </table>

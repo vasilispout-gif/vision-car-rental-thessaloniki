@@ -61,7 +61,8 @@ class FleetSeeder extends Seeder
                 'transmission' => $trans,
                 'licence' => 'B',
                 'description_el' => $desc,
-                'daily_rate' => null, // price on request until set in the admin
+                // Small cars 30 € + VAT a day (see the migration); the rest on request until set in the admin.
+                'daily_rate' => (require database_path('migrations/2026_12_04_000007_small_car_prices_plus_vat.php'))::RATES[$slug] ?? null,
                 'units' => 1,
                 'is_active' => ! in_array($slug, \App\Support\CategoryCatalog::REMOVED_VEHICLES, true),
                 'sort_order' => ($i + 1) * 10,

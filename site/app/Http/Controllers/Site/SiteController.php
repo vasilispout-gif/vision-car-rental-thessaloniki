@@ -55,6 +55,8 @@ class SiteController extends Controller
                 'csrf' => csrf_token(),
                 'phone' => $s['phone'],
                 'phoneTel' => preg_replace('/[^\d+]/', '', $s['phone']),
+                'plusVat' => ($s['prices_plus_vat'] ?? '') === '1',
+                'kmPerDay' => (int) ($s['km_per_day'] ?? 0) ?: null,
             ],
         ]);
     }

@@ -32,6 +32,8 @@ class DatabaseSeeder extends Seeder
             'instagram' => 'https://www.instagram.com/vision_car_rental/',
             'facebook' => 'https://web.facebook.com/visionrentacars/',
             'booking_prefix' => 'VTH',
+            'prices_plus_vat' => '1',          // prices shown "+ ΦΠΑ"
+            'km_per_day' => '150',             // the daily price includes up to 150 km a day
         ];
         foreach ($settings as $key => $value) {
             Setting::put($key, $value);

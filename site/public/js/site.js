@@ -130,7 +130,10 @@ function chips(el, current, onPick){
     + (open ? `<div class="chips-sub">${chip(open.id, __('Όλα τα ')+open.name.toLowerCase(), current===open.id)}${CATS.filter(c=>c.parent===open.id).map(c=>chip(c.id, c.name, current===c.id)).join('')}</div>` : '');
   el.onclick = e => { const b=e.target.closest('.chip'); if(b) onPick(b.dataset.cat); };
 }
-const priceFoot = c => c.from!=null ? `<div class="from">${__('από')}<b class="num">${eur(c.from)}</b>${__('την ημέρα')}</div>` : `<div class="from">${__('Τιμή')}<b class="req">${__('κατόπιν αιτήματος')}</b></div>`;
+/* Prices without VAT (setting "prices_plus_vat"): every price says "+ ΦΠΑ". */
+const VATX = V.plusVat ? ` <span class="vat">+ ${__('ΦΠΑ')}</span>` : '';
+const KM = V.kmPerDay ? __('Έως :km χλμ. την ημέρα').replace(':km', V.kmPerDay) : null;
+const priceFoot = c => c.from!=null ? `<div class="from">${__('από')}<b class="num">${eur(c.from)}</b>${__('την ημέρα')}${V.plusVat?` <span class="vat">/ + ${__('ΦΠΑ')}</span>`:''}</div>` : `<div class="from">${__('Τιμή')}<b class="req">${__('κατόπιν αιτήματος')}</b></div>`;
 
 /* ---------- Search ---------- */
 function timeOptions(sel){ let h=''; for(let i=0;i<48;i++){ const t=String(Math.floor(i/2)).padStart(2,'0')+':'+(i%2?'30':'00'); h+=`<option${t===sel?' selected':''}>${t}</option>`; } return h; }
@@ -302,7 +305,7 @@ function openQV(id){
       <div class="calc">
         <div class="calc-row"><label class="flabel" for="qv-days">${__('Πόσες ημέρες;')}</label><output class="calc-days num" id="qv-days-out" for="qv-days"></output></div>
         <input type="range" id="qv-days" min="1" max="21" value="${qv.days}">
-        ${curRate(c)!=null?`<div class="calc-row"><span class="muted">${__('Τιμή ανά ημέρα')}</span><span class="num">${eur(curRate(c))}</span></div>`:''}
+        ${curRate(c)!=null?`<div class="calc-row"><span class="muted">${__('Τιμή ανά ημέρα')}</span><span class="num">${eur(curRate(c))}${VATX}</span></div>`:''}
         <div class="calc-row" style="align-items:end"><span>${__('Σύνολο')}</span><span id="qv-total"></span></div>
       </div>
       <button type="button" class="btn btn-primary" id="qv-book"></button>
@@ -318,7 +321,7 @@ function openQV(id){
 function updateQV(){
   const c=qv.car;
   $('#qv-days-out').textContent = qv.days+' '+dw(qv.days);
-  $('#qv-total').innerHTML = curRate(c)!=null ? `<span class="calc-total num">${eur(curRate(c)*qv.days)}</span>` : `<span class="calc-req">${__('Κατόπιν αιτήματος')}<br><span class="hint" style="font-weight:500">${__('Θα σας στείλουμε την τιμή με το link πληρωμής')}</span></span>`;
+  $('#qv-total').innerHTML = curRate(c)!=null ? `<span class="calc-total num">${eur(curRate(c)*qv.days)}</span>${VATX}${KM?`<br><span class="hint">${KM}</span>`:''}` : `<span class="calc-req">${__('Κατόπιν αιτήματος')}<br><span class="hint" style="font-weight:500">${__('Θα σας στείλουμε την τιμή με το link πληρωμής')}</span></span>`;
   $('#qv-book').innerHTML = `${curRate(c)!=null?__('Κράτηση'):__('Αίτημα κράτησης')} ${__('για')} ${qv.days} ${dw(qv.days)}${icon('arrow')}`;
 }
 function closeModal(id, silent){ const m=$('#'+id); if(m.hidden) return; m.hidden=true; document.body.style.overflow=''; m.querySelectorAll('video').forEach(v=>v.pause()); if(!silent && modalBack && modalBack.focus) modalBack.focus(); }
@@ -372,7 +375,7 @@ function renderFinder(){
     <article class="match ${i===0?'best':''}" style="animation-delay:${i*.07}s">
       <div class="ph" data-qv="${c.id}">${photo(c)}</div>
       <div style="min-width:0">${i===0?__('<span class="tag">Καλύτερη επιλογή</span>'):''}<h3>${esc(c.name)}</h3>${specs(c)}</div>
-      <div class="match-price"><div>${curRate(c)!=null?`<b class="num">${eur(curRate(c)*finder.days)}</b><span class="hint">${finder.days} ${dw(finder.days)} · ${eur(curRate(c))} ${__('/ ημέρα')}</span>`:`<b class="req">${__('Κατόπιν αιτήματος')}</b><span class="hint">${finder.days} ${dw(finder.days)}</span>`}</div>
+      <div class="match-price"><div>${curRate(c)!=null?`<b class="num">${eur(curRate(c)*finder.days)}${VATX}</b><span class="hint">${finder.days} ${dw(finder.days)} · ${eur(curRate(c))} ${__('/ ημέρα')}</span>`:`<b class="req">${__('Κατόπιν αιτήματος')}</b><span class="hint">${finder.days} ${dw(finder.days)}</span>`}</div>
         <button type="button" class="btn btn-primary btn-sm" data-book="${c.id}">${__('Κράτηση')}</button></div>
     </article>`).join('')
     : `<p class="empty">${__('Δεν βρέθηκε όχημα με αυτούς τους συνδυασμούς. Δοκιμάστε άλλη επιλογή ή στείλτε μας μήνυμα στο WhatsApp.')}</p>`;
@@ -395,7 +398,7 @@ function renderStepper(cur){
 function totalBlock(q){
   return q.req
     ? `<div class="sum-total"><span>${__('Σύνολο')}</span><b class="req">${__('Θα σας σταλεί')}<br><span class="hint" style="font-weight:500">${__('μαζί με την προκαταβολή')}</span></b></div>${q.known?`<p class="hint">${__('Γνωστές χρεώσεις μέχρι τώρα:')} ${eur(q.known)}</p>`:''}`
-    : `<div class="sum-total"><span>${__('Σύνολο')}</span><b class="num">${eur(q.total)}</b></div><p class="hint">${__('Περιλαμβάνεται ΦΠΑ')}</p>`;
+    : `<div class="sum-total"><span>${__('Σύνολο')}</span><b class="num">${eur(q.total)}${VATX}</b></div><p class="hint">${V.plusVat ? __('Οι τιμές δεν περιλαμβάνουν ΦΠΑ') : __('Περιλαμβάνεται ΦΠΑ')}${KM ? ' · '+KM : ''}</p>`;
 }
 function renderSummary(step){
   const car = carById(state.carId); const side = $('#flow-side'); const bar = $('#mobile-bar');
@@ -411,7 +414,7 @@ function renderSummary(step){
       <div class="sum-note">${icon('lock')}<span>${__('Δεν πληρώνετε τώρα. Θα σας στείλουμε email για μια μικρή προκαταβολή· το υπόλοιπο στην παραλαβή.')}</span></div>
       ${next ? `<div class="sum-actions">${next.form ? `<button class="btn btn-primary" type="submit" form="details-form">${next.t}</button>` : `<a class="btn btn-primary" href="${next.href}">${next.t}${icon('arrow')}</a>`}</div>` : ''}
     </div></div>`;
-  if(next){ bar.hidden=false; bar.innerHTML = `<div><small>${q.days} ${dw(q.days)} · ${esc(car.name)}</small><b class="num">${q.req?__('Κατόπιν αιτήματος'):eur(q.total)}</b></div>${next.form ? `<button class="btn btn-primary" type="submit" form="details-form">${__('Αποστολή')}</button>` : `<a class="btn btn-primary" href="${next.href}">${__('Συνέχεια')}</a>`}`; }
+  if(next){ bar.hidden=false; bar.innerHTML = `<div><small>${q.days} ${dw(q.days)} · ${esc(car.name)}</small><b class="num">${q.req?__('Κατόπιν αιτήματος'):eur(q.total)+VATX}</b></div>${next.form ? `<button class="btn btn-primary" type="submit" form="details-form">${__('Αποστολή')}</button>` : `<a class="btn btn-primary" href="${next.href}">${__('Συνέχεια')}</a>`}`; }
   else bar.hidden = true;
 }
 function renderCars(){
@@ -428,7 +431,7 @@ function renderCars(){
           <div class="perks"><span class="perk">${__('Οδική βοήθεια 24/7')}</span><span class="perk">${__('Παράδοση όπου βρίσκεστε')}</span></div>
           <button type="button" class="linkish" data-qv="${c.id}">${__('Φωτογραφίες &amp; λεπτομέρειες')}</button></div>
         <div class="car-price">
-          ${curRate(c)!=null ? `<div><span class="per num">${eur(curRate(c))} ${__('/ ημέρα')}</span><div class="total num" style="margin-top:.35rem">${eur(curRate(c)*t.days)}<small>${__('σύνολο για')} ${t.days} ${dw(t.days)}</small></div></div>`
+          ${curRate(c)!=null ? `<div><span class="per num">${eur(curRate(c))} ${__('/ ημέρα')}${VATX}</span><div class="total num" style="margin-top:.35rem">${eur(curRate(c)*t.days)}${VATX}<small>${__('σύνολο για')} ${t.days} ${dw(t.days)}</small></div></div>`
             : `<div class="req">${__('Τιμή κατόπιν αιτήματος')}<small>${__('Θα σας στείλουμε την τιμή με το link πληρωμής')}</small></div>`}
           ${state.unavail.has(c.id) ? `<span class="off-note">${__('Μη διαθέσιμο για αυτές τις ημερομηνίες')}</span>` : `<button class="btn btn-primary" type="button" data-car="${c.id}">${__('Επιλογή')}</button>`}
         </div>

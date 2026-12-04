@@ -16,7 +16,7 @@ Q: How can I pay?
 The deposit by card, Apple Pay or Google Pay via Viva Wallet. The balance at pickup, by card or in cash.
 
 Q: What does the price include?
-VAT, unlimited mileage, compulsory third-party liability insurance, damage insurance with an excess and 24/7 roadside assistance. It does not include fuel or the extras you choose, such as an additional driver or a child seat.
+Up to 150 km a day, compulsory third-party liability insurance, damage insurance with an excess and 24/7 roadside assistance. It does not include VAT (prices are shown + VAT), fuel or the extras you choose, such as an additional driver or a child seat.
 
 Q: Are there any hidden charges?
 No. The final price is shown in the confirmation email. Extra charges apply only if they arise during the rental, for example missing fuel, a late return, damage or fines.
@@ -107,7 +107,7 @@ They are paid by the driver, even if we receive them after the return. For illeg
 ## Fuel, mileage and use
 
 Q: Is there a mileage limit?
-No. All rentals have unlimited mileage.
+Yes. The daily price includes up to 150 km a day. If you plan to drive more, for example on trips far from Thessaloniki, tell us before booking and we will give you a price.
 
 Q: How much fuel should I return the vehicle with?
 The same level as when you picked it up. If fuel is missing, the missing amount is charged at the pump price, plus a refuelling fee.

@@ -77,7 +77,7 @@
           <form class="panel contact-form" method="post" action="{{ lroute('contact.send') }}" novalidate>
             @csrf
             <h2 class="panel-title">{{ __('Στείλτε μας μήνυμα') }}</h2>
-            <p class="muted" style="margin:.3rem 0 1rem">{{ __('Για ερωτήσεις, προσφορές για μεγάλες ενοικιάσεις, transfers ή εκδηλώσεις. Για κράτηση χρησιμοποιήστε τη') }} <a href="{{ lroute('home') }}/#book">{{ __('φόρμα κράτησης') }}</a>.</p>
+            <p class="muted" style="margin:.3rem 0 1rem">{{ __('Για ερωτήσεις ή προσφορές για μεγάλες ενοικιάσεις. Για κράτηση χρησιμοποιήστε τη') }} <a href="{{ lroute('home') }}/#book">{{ __('φόρμα κράτησης') }}</a>.</p>
             @if($errors->any())<div class="contact-err" role="alert">@foreach($errors->all() as $e)<div>{{ $e }}</div>@endforeach</div>@endif
             <div class="form-2">
               <label class="field"><span class="lbl">{{ __('Ονοματεπώνυμο') }}</span><input class="control" name="name" value="{{ old('name') }}" required maxlength="120" autocomplete="name"></label>

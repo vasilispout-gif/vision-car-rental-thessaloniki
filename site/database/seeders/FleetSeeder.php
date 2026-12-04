@@ -14,6 +14,7 @@ class FleetSeeder extends Seeder
         // Ordered smallest to largest.
         // [slug, type, name, label_el, label_en, seats, doors, bags, transmission, photos, (unused), description_el]
         // Categories come from App\Support\CategoryCatalog (same addresses as the old site).
+        // Cars in CategoryCatalog::REMOVED_VEHICLES left the fleet (December 2026): kept, but inactive.
         $fleet = [
             ['panda', 'car', 'Fiat Panda', 'Μικρό', 'Small', 4, 5, 1, 'M', 3, ['car', 'small'], null],
             ['picanto', 'car', 'Kia Picanto', 'Μικρό', 'Small', 4, 5, 1, 'M', 3, ['car', 'small'], null],
@@ -61,7 +62,7 @@ class FleetSeeder extends Seeder
                 'description_el' => $desc,
                 'daily_rate' => null, // price on request until set in the admin
                 'units' => 1,
-                'is_active' => true,
+                'is_active' => ! in_array($slug, \App\Support\CategoryCatalog::REMOVED_VEHICLES, true),
                 'sort_order' => ($i + 1) * 10,
                 'photo_position' => $crop[$slug] ?? '50% 60%',
             ]);

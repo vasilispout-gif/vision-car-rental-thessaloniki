@@ -27,7 +27,7 @@ class SiteController extends Controller
             'phoneTel' => preg_replace('/[^\d+]/', '', $s['phone']),
             'data' => [
                 'vehicles' => $vehicles,
-                'categories' => Category::with('parent')->orderBy('sort_order')->get()->map(fn ($c) => ['id' => $c->slug, 'name' => Locale::field($c, 'name'), 'parent' => $c->parent?->slug, 'url' => $c->url()])->values(),
+                'categories' => Category::visible()->with('parent')->orderBy('sort_order')->get()->map(fn ($c) => ['id' => $c->slug, 'name' => Locale::field($c, 'name'), 'parent' => $c->parent?->slug, 'url' => $c->url()])->values(),
                 'locations' => Location::where('is_active', true)->orderBy('sort_order')->get()->map(fn ($l) => [
                     'id' => $l->slug, 'name' => Locale::field($l, 'name'), 'short' => Locale::field($l, 'short') ?: Locale::field($l, 'name'), 'note' => (string) Locale::field($l, 'note'),
                     'icon' => self::LOCATION_ICONS[$l->slug] ?? 'pin', 'fee' => (float) $l->fee,
@@ -118,6 +118,10 @@ class SiteController extends Controller
     /** Category pages: /c/cars, /c/small, ... the same addresses as the old site. */
     public function category(string $slug)
     {
+        // Hidden categories (no vehicles right now): their old addresses lead to the cars page.
+        if (\App\Support\CategoryCatalog::isHidden($slug)) {
+            return redirect()->to(lroute('category', 'cars'), 301);
+        }
         $category = Category::where('slug', $slug)->with(['parent', 'children'])->firstOrFail();
         $ids = $category->children->pluck('id')->push($category->id);
         $vehicles = $this->vehicleData(Vehicle::active()
@@ -128,8 +132,8 @@ class SiteController extends Controller
             's' => $this->settings(),
             'category' => $category,
             'vehicles' => $vehicles,
-            'siblings' => Category::where('parent_id', $category->parent_id ?? $category->id)->orderBy('sort_order')->get(),
-            'top' => Category::whereNull('parent_id')->orderBy('sort_order')->get(),
+            'siblings' => Category::visible()->where('parent_id', $category->parent_id ?? $category->id)->orderBy('sort_order')->get(),
+            'top' => Category::visible()->whereNull('parent_id')->orderBy('sort_order')->get(),
         ]);
     }
 
@@ -205,7 +209,7 @@ class SiteController extends Controller
             ['contact', [], Setting::where('key', 'phone')->value('updated_at'), '0.6'],
             ['faq', [], Setting::where('key', 'faq_el')->value('updated_at'), '0.6'],
         ];
-        foreach (Category::orderBy('sort_order')->get() as $c) {
+        foreach (Category::visible()->orderBy('sort_order')->get() as $c) {
             $pages[] = ['category', ['slug' => $c->slug], max($c->updated_at, $vehicles), $c->parent_id ? '0.7' : '0.8'];
         }
         foreach (['terms' => 'terms_el', 'privacy' => 'privacy_el'] as $name => $key) {

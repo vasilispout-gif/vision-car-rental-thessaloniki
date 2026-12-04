@@ -28,7 +28,7 @@ class SeoTest extends TestCase
         $this->assertStringContainsString('<meta property="og:image" content="'.asset('images/site/og.jpg').'">', $html);
         $this->assertStringContainsString('<meta name="robots" content="index,follow,max-image-preview:large">', $html);
         // Fleet and locations are in the HTML, not only built by the script.
-        $this->assertStringContainsString('<h3 class="tile-name">Jeep Wrangler Unlimited</h3>', $html);
+        $this->assertStringContainsString('<h3 class="tile-name">Opel Corsa</h3>', $html);
         $this->assertStringContainsString('<h3>Αεροδρόμιο Θεσσαλονίκης «Μακεδονία»</h3>', $html);
 
         // Blade must not treat "@context" as one of its own commands (it did in an earlier version).

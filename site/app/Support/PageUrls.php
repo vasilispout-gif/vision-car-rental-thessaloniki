@@ -107,10 +107,20 @@ class PageUrls
         return str_starts_with($page, 'category:') ? 'c/'.substr($page, 9) : self::FIXED[$page][$locale];
     }
 
-    /** Address used now (without /en). */
+    /** Address used now (without /en). A hidden category (CategoryCatalog::HIDDEN) uses the cars page's address. */
     public static function path(string $page, string $locale): string
     {
+        if (self::isHidden($page)) {
+            $page = 'category:cars';
+        }
+
         return self::custom($page, $locale) ?? self::builtIn($page, $locale);
+    }
+
+    /** Is this the page of a hidden category? Its addresses lead to the cars page. */
+    public static function isHidden(string $page): bool
+    {
+        return str_starts_with($page, 'category:') && CategoryCatalog::isHidden(substr($page, 9));
     }
 
     /** Full URL of a page in a language. */
@@ -182,7 +192,7 @@ class PageUrls
         foreach (self::FIXED as $key => $p) {
             $pages[$key] = $p['label'];
         }
-        foreach (Category::orderByRaw('COALESCE(parent_id, id), parent_id IS NOT NULL, sort_order')->get() as $c) {
+        foreach (Category::visible()->orderByRaw('COALESCE(parent_id, id), parent_id IS NOT NULL, sort_order')->get() as $c) {
             $pages['category:'.$c->slug] = ($c->parent_id ? '↳ ' : '').$c->name_el;
         }
 
@@ -208,6 +218,10 @@ class PageUrls
         }
         if (isset($taken[$path]) && $taken[$path] !== $page) {
             return 'την έχει ήδη άλλη σελίδα';
+        }
+        // A hidden category keeps its address (it leads to the cars page) until the category comes back.
+        if (($owner = self::find($locale, $path)) && $owner !== $page && self::isHidden($owner)) {
+            return 'την κρατά η κρυφή κατηγορία «'.substr($owner, 9).'» (οδηγεί στα αυτοκίνητα)';
         }
 
         return null;

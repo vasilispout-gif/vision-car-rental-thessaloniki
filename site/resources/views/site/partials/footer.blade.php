@@ -1,9 +1,9 @@
-@php($footCats = \App\Models\Category::orderBy('sort_order')->get(['slug', 'name_el', 'name_en', 'parent_id']))
+@php($footCats = \App\Models\Category::visible()->orderBy('sort_order')->get(['slug', 'name_el', 'name_en', 'parent_id']))
 <footer class="site-footer" id="contact">
   <div class="wrap cols">
     <div>
       <img class="logo" src="{{ asset(\App\Support\Locale::current() === 'en' ? 'images/logo-en.webp' : 'images/logo.webp') }}" alt="{{ __('Vision Ενοικιάσεις Αυτοκινήτων') }}" style="height:44px" width="134" height="44" loading="lazy">
-      <p style="margin-top:1rem;max-width:22rem">{{ __('Ενοικίαση αυτοκινήτου και transfers στη Θεσσαλονίκη. Παράδοση στο αεροδρόμιο, στον σταθμό, στο ξενοδοχείο ή στο σπίτι σας, 24/7.') }}</p>
+      <p style="margin-top:1rem;max-width:22rem">{{ __('Ενοικίαση αυτοκινήτου στη Θεσσαλονίκη. Παράδοση στο αεροδρόμιο, στον σταθμό, στο ξενοδοχείο ή στο σπίτι σας, 24/7.') }}</p>
     </div>
     <div><h4>{{ __('Επικοινωνία') }}</h4><ul>
       <li><a href="tel:{{ preg_replace('/[^\d+]/', '', $s['phone']) }}">{{ $s['phone'] }}</a> <span class="muted">(24/7)</span></li>

@@ -25,7 +25,7 @@ Q: Can I book for the same day?
 Yes, if a vehicle is available. For last-minute bookings, call us on [ΤΗΛΕΦΩΝΟ] or send us a WhatsApp message for faster service.
 
 Q: How early should I book?
-As early as possible, especially for July and August, the Thessaloniki International Fair (HELEXPO) in September and the holidays. At those times automatic cars, convertibles, SUVs and VIP vans are usually booked up weeks ahead.
+As early as possible, especially for July and August, the Thessaloniki International Fair (HELEXPO) in September and the holidays. At those times automatic cars and convertibles are usually booked up weeks ahead.
 
 ## Cancellation and changes
 
@@ -47,7 +47,7 @@ No. Unused days are not refunded.
 ## Driver and documents
 
 Q+: What is the minimum driver age?
-For most cars: 23, with a licence held for at least 2 years. For luxury cars, 4x4s and VIP vans: 25, with a licence held for at least 3 years.
+23, with a licence held for at least 2 years, for every car in our fleet.
 
 Q: Do I need an International Driving Permit?
 If your licence was issued in a country of the European Union or the European Economic Area, no. Licences from other countries must be accompanied by an International Driving Permit, where Greek law requires it. Bring both documents.
@@ -116,7 +116,7 @@ Q: Can I drive to Halkidiki or another city?
 Yes. You can drive anywhere on the Greek mainland, for example to Halkidiki, Mount Olympus, Vergina or Pella. Taking the car on a ferry or out of Greece needs our prior written permission; otherwise damage is not covered by the insurance.
 
 Q: Can I drive on dirt roads?
-With a 4x4, yes, on passable dirt roads. The other cars may only be driven on paved roads. No vehicle is allowed on sand, beaches or off-road.
+No. Our cars may only be driven on paved roads. No vehicle is allowed on dirt roads, sand, beaches or off-road.
 
 Q: Is smoking or carrying pets allowed?
 Smoking is not allowed in any vehicle. Pets are carried only by prior arrangement and in a suitable carrier.
@@ -127,16 +127,13 @@ Q: Do you have automatic cars?
 Yes: [ΑΥΤΟΜΑΤΑ]. As they are in high demand in summer, we recommend booking them early.
 
 Q: Which car should I choose for Thessaloniki?
-For couples and the city centre, a [small car](/c/small). For families with luggage, a [family car](/c/large). For day trips to Halkidiki and Mount Olympus, an [SUV or 4x4](/c/crossover-suv). For drives along the seafront, a [convertible](/c/luxury-convertible). For groups of up to 9, a [VIP van](/c/vip-van).
+For couples and the city centre, a [small car](/c/small). For four people, a [medium car](/c/medium). For families with luggage and day trips to Halkidiki and Mount Olympus, a [family car](/c/large). For drives along the seafront, a [convertible](/c/luxury-convertible).
 
 Q: Do you have child seats?
 Yes. A child seat for children aged 0–4 and a booster for children aged 4–12. Add them to your booking and you'll find them fitted in the car.
 
 Q: Can I rent a car with a driver?
-Yes. Choose "Chauffeur" in the extras of your booking or send us a message. We have professional drivers with Mercedes V-Class, Mercedes Vito and Range Rover for transfers, nights out and events.
-
-Q+: Do you do airport transfers?
-Yes. With a Mercedes V-Class or Range Rover and a professional driver, from Thessaloniki Airport, the railway station and the port to anywhere in Thessaloniki. Choose "Chauffeur" in the extras or send us a WhatsApp message.
+On request. Choose "Chauffeur" in the extras of your booking or send us a message, and we will confirm whether a driver is available for your dates.
 
 ## Airport and arrival
 

@@ -11,7 +11,7 @@
       <input class="control" id="name_el" name="name_el" value="{{ old('name_el', $category->name_el) }}" maxlength="80" required></div>
     <div class="field"><label class="lbl" for="h1_el">Κύριος τίτλος της σελίδας (H1)</label>
       <input class="control" id="h1_el" name="h1_el" value="{{ old('h1_el', $category->h1_el) }}" maxlength="120">
-      <span class="hint">Βάλτε τη φράση που ψάχνουν οι πελάτες, π.χ. «Ενοικίαση SUV στη Θεσσαλονίκη».</span></div>
+      <span class="hint">Βάλτε τη φράση που ψάχνουν οι πελάτες, π.χ. «Ενοικίαση οικογενειακού αυτοκινήτου στη Θεσσαλονίκη».</span></div>
     <div class="field"><label class="lbl" for="meta_title_el">Τίτλος στα αποτελέσματα του Google</label>
       <input class="control" id="meta_title_el" name="meta_title_el" value="{{ old('meta_title_el', $category->meta_title_el) }}" maxlength="120" data-count="60">
       <span class="hint" data-counter-for="meta_title_el"></span></div>

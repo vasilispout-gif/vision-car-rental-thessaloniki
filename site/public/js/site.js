@@ -19,24 +19,20 @@ function rateFor(c, d){
   return s ? s.rate : c.rate;
 }
 const curRate = c => rateFor(c, trip().pick);
-/* Slide photos: a name = images/site/NAME.webp, a path = images/PATH.webp (e.g. fleet/vito-1). */
+/* Slide photos: a name = images/site/NAME.webp, a path = images/PATH.webp (e.g. fleet/tipo-1). */
 const SLIDES = [
   {id:'thessaloniki', tab:__('Θεσσαλονίκη'), desk:'h-sunset', mob:'h-sunset', eyebrow:'Vision · Car rental Thessaloniki',
    title:__('Ενοικίαση αυτοκινήτου <span class="mark">στη Θεσσαλονίκη.</span>'),
    text:__('Παράδοση στο αεροδρόμιο Μακεδονία, στον σταθμό, στο ξενοδοχείο ή στο σπίτι σας, 24/7. Κράτηση online χωρίς κάρτα.'),
    cta:[{t:__('Κάντε κράτηση'), go:'book', primary:true},{t:__('Δείτε τον στόλο'), go:'fleet'}]},
-  {id:'suv', tab:'SUV & 4x4', desk:'fleet/wrangler-1', mob:'fleet/wrangler-6', eyebrow:'Jeep Wrangler Unlimited',
+  {id:'family', tab:__('Οικογενειακά'), desk:'fleet/tipo-1', mob:'fleet/tipo-2', eyebrow:'Fiat Tipo',
    title:__('Από την πόλη <span class="mark">ως τη Χαλκιδική.</span>'),
-   text:__('SUV και 4x4 για εκδρομές στην Κασσάνδρα, στη Σιθωνία και στον Όλυμπο, με χώρο για όλη την παρέα.'),
-   cta:[{t:__('Δείτε το Jeep'), qv:'wrangler', primary:true},{t:__('Όλα τα SUV & 4x4'), go:'fleet', cat:'crossover-suv'}]},
-  {id:'transfers', tab:'Transfers', desk:'fleet/vito-1', mob:'fleet/vito-4', eyebrow:'Transfers',
-   title:__('Σας περιμένουμε <span class="mark">στις αφίξεις.</span>'),
-   text:__('Mercedes V-Class και Range Rover με επαγγελματία οδηγό από το αεροδρόμιο Μακεδονία, τον σταθμό και το λιμάνι.'),
-   cta:[{t:__('Κλείστε transfer'), go:'book', pick:'airport', chauffeur:true, primary:true},{t:__('Υπηρεσίες'), go:'services'}]},
-  {id:'luxury', tab:__('Πολυτελή'), desk:'g-300', mob:'fleet/rrsport-6', eyebrow:'Range Rover Sport',
-   title:__('Βράδυ στην πόλη, <span class="mark">με στυλ.</span>'),
-   text:__('Range Rover Sport, Mini Cooper Cabrio και Fiat 500 Cabrio για βόλτες στη Νέα Παραλία, επαγγελματικές συναντήσεις και βραδινές εξόδους.'),
-   cta:[{t:__('Δείτε το Range Rover'), qv:'rrsport', primary:true},{t:__('Πολυτελή & cabrio'), go:'fleet', cat:'luxury-convertible'}]}
+   text:__('Οικογενειακό αυτοκίνητο με 5 θέσεις και χώρο για τρεις βαλίτσες, για εκδρομές στην Κασσάνδρα, στη Σιθωνία και στον Όλυμπο.'),
+   cta:[{t:__('Δείτε το Fiat Tipo'), qv:'tipo', primary:true},{t:__('Όλα τα αυτοκίνητα'), go:'fleet', cat:'cars'}]},
+  {id:'cabrio', tab:'Cabrio', desk:'fleet/fiat500-1', mob:'fleet/fiat500-2', eyebrow:'Fiat 500 Cabrio',
+   title:__('Βόλτα στη Νέα Παραλία, <span class="mark">με ανοιχτή οροφή.</span>'),
+   text:__('Fiat 500 Cabrio με χειροκίνητο ή αυτόματο κιβώτιο, για βόλτες στη Νέα Παραλία, στα Κάστρα και στις παραλίες της Χαλκιδικής.'),
+   cta:[{t:__('Δείτε το Fiat 500'), qv:'fiat500', primary:true},{t:'Cabrio', go:'fleet', cat:'luxury-convertible'}]}
 ];
 const slideImg = n => (n.includes('/') ? V.images : M)+n+'.webp';
 /* Instagram reels and photo gallery (lightbox). Empty: the videos and photos of the island site are not used here.
@@ -611,6 +607,6 @@ document.addEventListener('click', e=>{
 initSearch(); initStatic(); initSlider(); initModals(); initFinder();
 window.addEventListener('hashchange', route);
 route();
-// Links from the category pages: /?v=wrangler opens that vehicle.
+// Links from the category pages: /?v=tipo opens that vehicle.
 (()=>{ const v=new URLSearchParams(location.search).get('v'); if(v && CARS.some(c=>c.id===v && c.on)) openQV(v); })();
 })();

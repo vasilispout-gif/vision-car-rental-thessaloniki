@@ -10,7 +10,7 @@
     <tbody>
     @foreach($categories as $c)
       <tr class="link" onclick="location.href='{{ route('admin.categories.edit', $c) }}'">
-        <td>@if($c->parent_id)<span class="muted">↳ </span>@endif<a class="code" href="{{ route('admin.categories.edit', $c) }}">{{ $c->name_el }}</a></td>
+        <td>@if($c->parent_id)<span class="muted">↳ </span>@endif<a class="code" href="{{ route('admin.categories.edit', $c) }}">{{ $c->name_el }}</a>@if($c->isHidden()) <span class="muted">(κρυφή στο site· οδηγεί στα αυτοκίνητα)</span>@endif</td>
         <td class="num"><a href="{{ $c->url() }}" target="_blank" rel="noopener" onclick="event.stopPropagation()">{{ parse_url($c->url(), PHP_URL_PATH) }} ↗</a></td>
         <td class="muted">{{ \Illuminate\Support\Str::limit($c->meta_title_el, 60) }}</td>
         <td class="r num">{{ $c->vehicles_count }}</td>

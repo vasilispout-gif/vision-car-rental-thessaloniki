@@ -10,7 +10,7 @@
       [
         '@type' => 'AutoRental', '@id' => url('/').'#business',
         'name' => 'Vision Car Rentals Thessaloniki', 'alternateName' => array_values(array_unique([$s['business_name'], 'Vision Rent a Car Thessaloniki'])),
-        'description' => __('Ενοικίαση αυτοκινήτου και transfers στη Θεσσαλονίκη, με παράδοση στο αεροδρόμιο Μακεδονία, στον σταθμό, στο λιμάνι, στο ξενοδοχείο ή στο σπίτι σας.'),
+        'description' => __('Ενοικίαση αυτοκινήτου στη Θεσσαλονίκη, με παράδοση στο αεροδρόμιο Μακεδονία, στον σταθμό, στο λιμάνι, στο ξενοδοχείο ή στο σπίτι σας.'),
         'url' => lroute('home'), 'telephone' => $s['phone'], 'email' => $s['email'],
         'logo' => asset('images/logo.png'),
         'image' => [asset('images/site/og.jpg')],
@@ -79,11 +79,11 @@
     <section class="section" id="types" style="padding-bottom:0">
       <div class="wrap">
         <div class="section-head"><div><p class="eyebrow">Vision Thessaloniki</p><h2 class="disp section-title">{{ __('Τι θα οδηγήσετε;') }}</h2></div>
-          <p class="section-lead">{{ __('Από μικρά αυτοκίνητα για το κέντρο μέχρι SUV για τη Χαλκιδική και VIP Van για μεγάλες παρέες. Διαλέξτε αυτό που σας ταιριάζει.') }}</p></div>
+          <p class="section-lead">{{ __('Από μικρά αυτοκίνητα για το κέντρο μέχρι οικογενειακά για τη Χαλκιδική και cabrio για τη Νέα Παραλία. Διαλέξτε αυτό που σας ταιριάζει.') }}</p></div>
         <div class="types">
           <button type="button" class="type" data-go="fleet" data-cat="small"><img src="{{ asset('images/fleet/c3-1.webp') }}" alt="{{ __('Μικρό αυτοκίνητο για ενοικίαση στη Θεσσαλονίκη') }}" loading="lazy"><div class="type-body"><div><h3>{{ __('Αυτοκίνητα πόλης') }}</h3><p>{{ __('Μικρά και οικονομικά, για εύκολο παρκάρισμα στο κέντρο') }}</p></div><span class="arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
-          <button type="button" class="type" data-go="fleet" data-cat="crossover-suv"><img src="{{ asset('images/fleet/wrangler-1.webp') }}" alt="{{ __('Jeep Wrangler για ενοικίαση στη Θεσσαλονίκη') }}" loading="lazy"><div class="type-body"><div><h3>SUV &amp; 4x4</h3><p>{{ __('Για εκδρομές στη Χαλκιδική και στον Όλυμπο') }}</p></div><span class="arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
-          <button type="button" class="type" data-go="fleet" data-cat="vip-van"><img src="{{ asset('images/fleet/vito-1.webp') }}" alt="{{ __('Mercedes Vito για ενοικίαση στη Θεσσαλονίκη') }}" loading="lazy"><div class="type-body"><div><h3>VIP Van</h3><p>{{ __('Mercedes V-Class και Vito, με ή χωρίς οδηγό') }}</p></div><span class="arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
+          <button type="button" class="type" data-go="fleet" data-cat="large"><img src="{{ asset('images/fleet/tipo-1.webp') }}" alt="{{ __('Fiat Tipo για ενοικίαση στη Θεσσαλονίκη') }}" loading="lazy"><div class="type-body"><div><h3>{{ __('Οικογενειακά') }}</h3><p>{{ __('Για εκδρομές στη Χαλκιδική και στον Όλυμπο') }}</p></div><span class="arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
+          <button type="button" class="type" data-go="fleet" data-cat="luxury-convertible"><img src="{{ asset('images/fleet/fiat500-1.webp') }}" alt="{{ __('Fiat 500 Cabrio για ενοικίαση στη Θεσσαλονίκη') }}" loading="lazy"><div class="type-body"><div><h3>Cabrio</h3><p>{{ __('Fiat 500 Cabrio, χειροκίνητο ή αυτόματο') }}</p></div><span class="arrow"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></button>
         </div>
       </div>
     </section>
@@ -111,13 +111,11 @@
               <label><input type="radio" name="ppl" value="2" checked><span>1–2</span></label>
               <label><input type="radio" name="ppl" value="4"><span>3–4</span></label>
               <label><input type="radio" name="ppl" value="5"><span>5</span></label>
-              <label><input type="radio" name="ppl" value="7"><span>6–7</span></label>
             </div></fieldset>
             <fieldset id="fs-bags"><legend>{{ __('Βαλίτσες') }}</legend><div class="seg">
               <label><input type="radio" name="bags" value="1" checked><span>0–1</span></label>
               <label><input type="radio" name="bags" value="2"><span>2</span></label>
-              <label><input type="radio" name="bags" value="3"><span>3–4</span></label>
-              <label><input type="radio" name="bags" value="5"><span>5+</span></label>
+              <label><input type="radio" name="bags" value="3"><span>3</span></label>
             </div></fieldset>
             <div class="field">
               <div class="days-line"><label class="flabel" for="fd">{{ __('Ημέρες') }}</label><output class="days-out num" id="fd-out" for="fd">3</output></div>
@@ -131,11 +129,11 @@
 
     <section class="section band" id="services">
       <div class="wrap">
-        <div class="section-head"><div><p class="eyebrow">{{ __('Υπηρεσίες') }}</p><h2 class="disp section-title">Car rentals · Transfers</h2></div>
+        <div class="section-head"><div><p class="eyebrow">{{ __('Υπηρεσίες') }}</p><h2 class="disp section-title">Car rentals · Airport delivery</h2></div>
           <p class="section-lead">{{ __('Ό,τι χρειάζεστε για να κινηθείτε στη Θεσσαλονίκη, από την άφιξη μέχρι την αναχώρηση.') }}</p></div>
         <div class="svc-grid svc-grid-2">
-          <article class="svc"><img src="{{ asset('images/site') }}/s-cars.webp" alt="{{ __('Range Rover Sport και Jeep Wrangler της Vision') }}" loading="lazy"><div class="svc-body"><h3>{{ __('Ενοικίαση αυτοκινήτων') }}</h3><p>{{ __('Από μικρά αυτοκίνητα για το κέντρο της πόλης μέχρι Range Rover, Jeep και cabrio για εκδρομές στη Χαλκιδική και στον Όλυμπο.') }}</p><button type="button" class="btn btn-primary btn-sm" data-type="car">{{ __('Δείτε τα αυτοκίνητα') }}</button></div></article>
-          <article class="svc"><img src="{{ asset('images/site') }}/s-transfer.webp" alt="{{ __('Οδηγός της Vision δίπλα σε Mercedes V-Class') }}" loading="lazy" style="object-position:50% 30%"><div class="svc-body"><h3>Transfers</h3><p>{{ __('Μεταφορές με Mercedes V-Class και Range Rover από το αεροδρόμιο Μακεδονία, τον σταθμό και το λιμάνι, με επαγγελματία οδηγό.') }}</p><button type="button" class="btn btn-line btn-sm" data-go="book" data-pick-loc="airport" data-chauffeur="1">{{ __('Κλείστε transfer') }}</button></div></article>
+          <article class="svc"><img src="{{ asset('images/fleet/clio-1.webp') }}" alt="{{ __('Renault Clio της Vision') }}" loading="lazy"><div class="svc-body"><h3>{{ __('Ενοικίαση αυτοκινήτων') }}</h3><p>{{ __('Από μικρά αυτοκίνητα για το κέντρο της πόλης μέχρι οικογενειακά και cabrio για εκδρομές στη Χαλκιδική και στον Όλυμπο.') }}</p><button type="button" class="btn btn-primary btn-sm" data-type="car">{{ __('Δείτε τα αυτοκίνητα') }}</button></div></article>
+          <article class="svc"><img src="{{ asset('images/fleet/tipo-1.webp') }}" alt="{{ __('Fiat Tipo της Vision, έτοιμο για παράδοση') }}" loading="lazy"><div class="svc-body"><h3>{{ __('Παράδοση στο αεροδρόμιο') }}</h3><p>{{ __('Σας περιμένουμε με το αυτοκίνητο στις αφίξεις του αεροδρομίου Μακεδονία, στον σταθμό ή στο λιμάνι, όποια ώρα φτάνετε.') }}</p><button type="button" class="btn btn-line btn-sm" data-go="book" data-pick-loc="airport">{{ __('Παραλαβή στο αεροδρόμιο') }}</button></div></article>
         </div>
       </div>
     </section>
@@ -164,7 +162,7 @@
 
     <section class="section">
       <div class="wrap shop">
-        <div class="ph"><img src="{{ asset('images/fleet/rrsport-1.webp') }}" alt="{{ __('Range Rover Sport της Vision, έτοιμο για παράδοση') }}" loading="lazy"></div>
+        <div class="ph"><img src="{{ asset('images/fleet/corsa-1.webp') }}" alt="{{ __('Opel Corsa της Vision, έτοιμο για παράδοση') }}" loading="lazy"></div>
         <div>
           <p class="eyebrow">{{ __('Παράδοση 24/7') }}</p>
           <h2 class="disp section-title">{{ __('Παράδοση όπου βρίσκεστε στη Θεσσαλονίκη') }}</h2>

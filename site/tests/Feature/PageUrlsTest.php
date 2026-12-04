@@ -47,7 +47,7 @@ class PageUrlsTest extends TestCase
 
         // Built-in addresses: one 301 to the new one, query string kept.
         $this->get('/c/small?x=1')->assertStatus(301)->assertRedirect(url('/mikra-autokinita-thessaloniki?x=1'));
-        $this->get('/en/c/crossover-suv')->assertStatus(301)->assertRedirect(url('/en/suv-rental-thessaloniki'));
+        $this->get('/en/c/large')->assertStatus(301)->assertRedirect(url('/en/family-car-rental-thessaloniki'));
         $this->get('/faqs')->assertStatus(301)->assertRedirect(url('/syxnes-erotiseis'));
         $this->get('/oroi')->assertStatus(301)->assertRedirect(url('/oroi-enoikiasis'));
         $this->get('/c/cars')->assertStatus(301)->assertRedirect(url('/enoikiasi-autokinitou-thessaloniki'));
@@ -66,8 +66,8 @@ class PageUrlsTest extends TestCase
     {
         $home = $this->get('/')->assertOk()->getContent();
         $this->assertStringContainsString('href="'.url('/syxnes-erotiseis').'"', $home);
-        $this->assertStringContainsString('href="'.url('/enoikiasi-suv-thessaloniki').'"', $home);
-        $this->assertStringNotContainsString('href="'.url('/c/crossover-suv').'"', $home);
+        $this->assertStringContainsString('href="'.url('/oikogeneiaka-autokinita-thessaloniki').'"', $home);
+        $this->assertStringNotContainsString('href="'.url('/c/large').'"', $home);
         $this->assertStringNotContainsString('href="'.url('/faqs').'"', $home);
 
         $xml = $this->get('/sitemap.xml')->getContent();
@@ -75,8 +75,8 @@ class PageUrlsTest extends TestCase
         $this->assertStringContainsString('<loc>'.url('/en/small-car-rental-thessaloniki').'</loc>', $xml);
         $this->assertStringNotContainsString('/c/', $xml);
 
-        // FAQ answers written with "/c/crossover-suv" follow the page.
-        $this->assertStringContainsString('href="'.url('/enoikiasi-suv-thessaloniki').'"', $this->get('/syxnes-erotiseis')->getContent());
+        // FAQ answers written with "/c/medium" follow the page.
+        $this->assertStringContainsString('href="'.url('/mesaia-autokinita-thessaloniki').'"', $this->get('/syxnes-erotiseis')->getContent());
         $faq = $this->get('/syxnes-erotiseis')->getContent();
         $this->assertDoesNotMatchRegularExpression('#href="[^"]*/c/[a-z0-9-]+"#', $faq);
     }
@@ -91,14 +91,14 @@ class PageUrlsTest extends TestCase
             $urls[$page] = ['el' => PageUrls::custom($page, 'el') ?? '', 'en' => PageUrls::custom($page, 'en') ?? ''];
         }
         $urls['category:small']['el'] = '/Mikra-Autokinita/ ';   // cleaned to "mikra-autokinita"
-        $urls['category:vip-van']['en'] = 'minibus-rental-thessaloniki';
+        $urls['category:luxury-convertible']['en'] = 'cabrio-rental-thessaloniki';
         $this->admin()->put('/admin/urls', ['urls' => $urls])->assertSessionHasNoErrors()->assertSessionHas('status');
 
         $this->get('/mikra-autokinita')->assertOk();
         $this->get('/mikra-autokinita-thessaloniki')->assertStatus(301)->assertRedirect(url('/mikra-autokinita'));
         $this->get('/c/small')->assertStatus(301)->assertRedirect(url('/mikra-autokinita'));
-        $this->get('/en/minibus-rental-thessaloniki')->assertOk();
-        $this->get('/en/vip-van-rental-thessaloniki')->assertStatus(301)->assertRedirect(url('/en/minibus-rental-thessaloniki'));
+        $this->get('/en/cabrio-rental-thessaloniki')->assertOk();
+        $this->get('/en/luxury-convertible-car-rental-thessaloniki')->assertStatus(301)->assertRedirect(url('/en/cabrio-rental-thessaloniki'));
 
         // Change again: the first old address now goes straight to the newest (one hop).
         $urls['category:small']['el'] = 'mikra-amaxia-thessaloniki';
@@ -114,9 +114,9 @@ class PageUrlsTest extends TestCase
         $this->get('/mikra-amaxia-thessaloniki')->assertRedirect(url('/mikra-autokinita-thessaloniki'));
 
         // Two pages swap addresses in one save.
-        [$urls['category:vip-van']['el'], $urls['category:luxury-convertible']['el']] = [$urls['category:luxury-convertible']['el'], $urls['category:vip-van']['el']];
+        [$urls['category:large']['el'], $urls['category:luxury-convertible']['el']] = [$urls['category:luxury-convertible']['el'], $urls['category:large']['el']];
         $this->admin()->put('/admin/urls', ['urls' => $urls])->assertSessionHasNoErrors();
-        $this->get('/vip-van-thessaloniki')->assertOk()->assertSee('Mini Cooper Cabrio</h3>', false)->assertDontSee('Mercedes Vito</h3>', false);
+        $this->get('/oikogeneiaka-autokinita-thessaloniki')->assertOk()->assertSee('Fiat 500 Cabrio</h3>', false)->assertDontSee('Fiat Tipo</h3>', false);
 
         // Empty = built-in address again.
         $urls['faq']['el'] = '';
@@ -136,7 +136,8 @@ class PageUrlsTest extends TestCase
             ['category:small', 'el', 'images'],
             ['category:small', 'el', 'μικρά'],
             ['category:small', 'el', 'two words'],
-            ['category:small', 'el', 'enoikiasi-suv-thessaloniki'],      // another page has it
+            ['category:small', 'el', 'oikogeneiaka-autokinita-thessaloniki'], // another page has it
+            ['category:small', 'el', 'enoikiasi-suv-thessaloniki'],      // a hidden category keeps it
             ['category:small', 'el', 'faqs'],                             // built-in address of the FAQ
             ['contact', 'en', 'terms'],
         ];
@@ -150,10 +151,10 @@ class PageUrlsTest extends TestCase
 
     public function test_admin_adds_and_removes_a_redirect(): void
     {
-        $this->admin()->post('/admin/urls/redirects', ['from_path' => 'https://visionrentacar.gr/Palia-Selida/', 'to_path' => '/c/crossover-suv', 'code' => '301'])
+        $this->admin()->post('/admin/urls/redirects', ['from_path' => 'https://visionrentacar.gr/Palia-Selida/', 'to_path' => '/c/large', 'code' => '301'])
             ->assertSessionHasNoErrors();
         // Stored against the page's current address.
-        $this->get('/palia-selida')->assertStatus(301)->assertRedirect(url('/enoikiasi-suv-thessaloniki'));
+        $this->get('/palia-selida')->assertStatus(301)->assertRedirect(url('/oikogeneiaka-autokinita-thessaloniki'));
 
         $this->admin()->post('/admin/urls/redirects', ['from_path' => '/syxnes-erotiseis', 'to_path' => '/', 'code' => '301'])->assertSessionHasErrors('from_path');
         $this->admin()->post('/admin/urls/redirects', ['from_path' => '/loop', 'to_path' => '/loop', 'code' => '301'])->assertSessionHasErrors('to_path');

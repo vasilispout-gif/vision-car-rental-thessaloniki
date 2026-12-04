@@ -24,13 +24,11 @@ class CategoryPagesTest extends TestCase
     public function test_every_old_category_address_has_a_page_with_its_vehicles(): void
     {
         $expect = [
-            'cars' => ['Fiat Panda', 'Jeep Wrangler Unlimited', 'Mercedes V-Class'],
+            'cars' => ['Fiat Panda', 'Fiat 500 Cabrio', 'Renault Clio', 'Fiat Tipo'],
             'small' => ['Fiat Panda', 'Kia Picanto', 'Toyota Aygo'],
             'medium' => ['Citroën C3', 'Opel Corsa', 'Renault Clio'],
-            'large' => ['Fiat Tipo', 'Peugeot 308'],
-            'crossover-suv' => ['Kia Stonic', 'Peugeot 2008', 'Jeep Wrangler Unlimited', 'Range Rover Sport'],
-            'luxury-convertible' => ['Mini Cooper Cabrio', 'Range Rover Sport'],
-            'vip-van' => ['Mercedes Vito', 'Mercedes V-Class'],
+            'large' => ['Fiat Tipo'],
+            'luxury-convertible' => ['Fiat 500 Cabrio'],
         ];
         foreach ($expect as $slug => $names) {
             $html = $this->get("/c/{$slug}")->assertOk()->getContent();
@@ -43,9 +41,10 @@ class CategoryPagesTest extends TestCase
                 $this->assertStringContainsString('<h3 class="tile-name">'.e($n).'</h3>', $html, "{$slug}: {$n}");
             }
         }
-        // Small is not medium; the SUV page has no van.
+        // Small is not medium; cars that left the fleet are on no page.
         $this->get('/c/small')->assertDontSee('<h3 class="tile-name">Citroën C3</h3>', false);
-        $this->get('/c/crossover-suv')->assertDontSee('<h3 class="tile-name">Mercedes Vito</h3>', false);
+        $this->get('/c/large')->assertDontSee('Peugeot 308', false);
+        $this->get('/c/luxury-convertible')->assertDontSee('Mini Cooper', false)->assertDontSee('Range Rover', false);
         $this->get('/c/unknown')->assertNotFound();
         // The island categories are gone.
         foreach (['4x4', 'atv', 'buggies', 'scooters'] as $slug) {
@@ -53,30 +52,32 @@ class CategoryPagesTest extends TestCase
         }
 
         // Breadcrumbs and schema on a sub-category.
-        $html = $this->get('/c/crossover-suv')->getContent();
+        $html = $this->get('/c/luxury-convertible')->getContent();
         $this->assertStringContainsString('<a href="'.url('/c/cars').'">Αυτοκίνητα</a>', $html);
         preg_match('#<script type="application/ld\+json">(.*?)</script>#s', $html, $m);
         $graph = json_decode($m[1], true)['@graph'];
-        $this->assertSame(['Αρχική', 'Αυτοκίνητα', 'SUV & 4x4'], array_column($graph[0]['itemListElement'], 'name'));
-        $this->assertSame(4, $graph[1]['numberOfItems']);
+        $this->assertSame(['Αρχική', 'Αυτοκίνητα', 'Cabrio'], array_column($graph[0]['itemListElement'], 'name'));
+        $this->assertSame(2, $graph[1]['numberOfItems']);   // Fiat 500 Cabrio, manual and automatic
     }
 
     public function test_inactive_vehicles_are_hidden_and_links_reach_the_pages(): void
     {
-        Vehicle::where('slug', 'wrangler')->update(['is_active' => false]);
-        $this->get('/c/crossover-suv')->assertDontSee('Jeep Wrangler Unlimited</h3>', false)->assertSee('Range Rover Sport</h3>', false);
+        Vehicle::where('slug', 'clio')->update(['is_active' => false]);
+        $this->get('/c/medium')->assertDontSee('Renault Clio</h3>', false)->assertSee('Opel Corsa</h3>', false);
 
         $home = $this->get('/')->getContent();
-        foreach (['small', 'medium', 'large', 'crossover-suv', 'luxury-convertible', 'vip-van'] as $slug) {
+        foreach (['small', 'medium', 'large', 'luxury-convertible'] as $slug) {
             $this->assertStringContainsString('href="'.url("/c/{$slug}").'"', $home);   // footer and text links
         }
-        foreach (['4x4', 'atv', 'buggies', 'scooters'] as $slug) {
+        foreach (['crossover-suv', 'vip-van', '4x4', 'atv', 'buggies', 'scooters'] as $slug) {
             $this->assertStringNotContainsString('href="'.url("/c/{$slug}").'"', $home);
         }
 
         $this->app['env'] = 'production';
         $xml = $this->get('/sitemap.xml')->getContent();
-        $this->assertSame(22, substr_count($xml, '<url>'));   // (home + contact + FAQ + 7 categories + terms) × 2 languages; privacy has no text yet
+        $this->assertSame(18, substr_count($xml, '<url>'));   // (home + contact + FAQ + 5 categories + terms) × 2 languages; privacy has no text yet; SUV & VIP Van hidden
+        $this->assertStringNotContainsString('crossover-suv', $xml);
+        $this->assertStringNotContainsString('vip-van', $xml);
         $this->assertStringContainsString('<loc>'.url('/c/luxury-convertible').'</loc>', $xml);
     }
 
@@ -119,12 +120,12 @@ class CategoryPagesTest extends TestCase
     public function test_admin_edits_category_texts(): void
     {
         $admin = User::where('role', 'admin')->first();
-        $cat = Category::where('slug', 'crossover-suv')->first();
-        $this->actingAs($admin)->get('/admin/categories')->assertOk()->assertSee('/c/crossover-suv');
+        $cat = Category::where('slug', 'large')->first();
+        $this->actingAs($admin)->get('/admin/categories')->assertOk()->assertSee('/c/large')->assertSee('κρυφή στο site');
         $this->actingAs($admin)->put("/admin/categories/{$cat->id}", [
-            'name_el' => 'SUV & Τζιπ', 'h1_el' => 'Τζιπ για τη Θεσσαλονίκη', 'meta_title_el' => 'Τζιπ Θεσσαλονίκη', 'meta_description_el' => 'Περιγραφή', 'intro_el' => "Πρώτη.\n\nΔεύτερη.",
+            'name_el' => 'Οικογενειακά', 'h1_el' => 'Οικογενειακό για τη Θεσσαλονίκη', 'meta_title_el' => 'Οικογενειακό Θεσσαλονίκη', 'meta_description_el' => 'Περιγραφή', 'intro_el' => "Πρώτη.\n\nΔεύτερη.",
         ])->assertRedirect('/admin/categories');
-        $this->get('/c/crossover-suv')->assertSee('Τζιπ για τη Θεσσαλονίκη</h1>', false)->assertSee('<title>Τζιπ Θεσσαλονίκη</title>', false)
+        $this->get('/c/large')->assertSee('Οικογενειακό για τη Θεσσαλονίκη</h1>', false)->assertSee('<title>Οικογενειακό Θεσσαλονίκη</title>', false)
             ->assertSee('<p class="intro-lead">Πρώτη.</p>', false)->assertSee('<p>Δεύτερη.</p>', false);
 
         $staff = User::create(['name' => 'S', 'email' => 's@v.local', 'password' => 'x', 'role' => 'staff', 'is_active' => true]);

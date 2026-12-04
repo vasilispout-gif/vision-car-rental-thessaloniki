@@ -11,7 +11,7 @@
     <div class="field"><label class="lbl" for="name">Μοντέλο</label><input class="control" id="name" name="name" value="{{ old('name', $vehicle->name) }}" required></div>
     <div class="field"><label class="lbl" for="type">Τύπος</label><select class="control" id="type" name="type">
       @foreach(\App\Models\Vehicle::TYPES as $k => $l)<option value="{{ $k }}" @selected(old('type', $vehicle->type) === $k)>{{ $l }}</option>@endforeach</select></div>
-    <div class="field"><label class="lbl" for="label_el">Ετικέτα (ελληνικά)</label><input class="control" id="label_el" name="label_el" value="{{ old('label_el', $vehicle->label_el) }}" placeholder="π.χ. Compact SUV"></div>
+    <div class="field"><label class="lbl" for="label_el">Ετικέτα (ελληνικά)</label><input class="control" id="label_el" name="label_el" value="{{ old('label_el', $vehicle->label_el) }}" placeholder="π.χ. Οικογενειακό"></div>
     <div class="field"><label class="lbl" for="label_en">Ετικέτα (αγγλικά)</label><input class="control" id="label_en" name="label_en" value="{{ old('label_en', $vehicle->label_en) }}"></div>
     <div class="field"><label class="lbl" for="daily_rate">Τιμή / ημέρα (€)</label><input class="control num" id="daily_rate" name="daily_rate" type="number" step="0.01" min="1" value="{{ old('daily_rate', $vehicle->daily_rate) }}" placeholder="κενό = κατόπιν αιτήματος"></div>
     <div class="field"><label class="lbl" for="units">Τεμάχια στον στόλο</label><input class="control num" id="units" name="units" type="number" min="1" value="{{ old('units', $vehicle->units ?? 1) }}" required @if($vehicle->exists && $vehicle->unitsList->isNotEmpty()) readonly title="Μετράει αυτόματα τα ενεργά αυτοκίνητα παρακάτω" @endif></div>
@@ -25,7 +25,7 @@
     <div class="field"><label class="lbl" for="sort_order">Σειρά εμφάνισης</label><input class="control num" id="sort_order" name="sort_order" type="number" min="0" value="{{ old('sort_order', $vehicle->sort_order) }}"><span class="hint">Μικρότερος αριθμός = πιο ψηλά</span></div>
     <div class="field full"><span class="lbl">Κατηγορίες</span><div class="chips">
       @php($selected = old('categories', $vehicle->exists ? $vehicle->categories->pluck('id')->all() : []))
-      @foreach($categories as $c)<label class="check" style="margin-right:1rem">@if($c->parent_id)<span class="muted">↳</span>@endif<input type="checkbox" name="categories[]" value="{{ $c->id }}" @checked(in_array($c->id, $selected))> {{ $c->name_el }}</label>@endforeach
+      @foreach($categories as $c)<label class="check" style="margin-right:1rem">@if($c->parent_id)<span class="muted">↳</span>@endif<input type="checkbox" name="categories[]" value="{{ $c->id }}" @checked(in_array($c->id, $selected))> {{ $c->name_el }}@if($c->isHidden()) <span class="muted">(κρυφή)</span>@endif</label>@endforeach
       <p class="hint" style="width:100%;margin-top:.4rem">Ένα αυτοκίνητο μπαίνει στα «Αυτοκίνητα» και σε όσες υποκατηγορίες ταιριάζουν (↳). Κάθε κατηγορία έχει δική της σελίδα στο site: <a class="btn-link" href="{{ route('admin.categories.index') }}">Κατηγορίες</a>.</p>
     </div></div>
     <div class="field full"><label class="lbl" for="description_el">Περιγραφή (ελληνικά)</label><textarea class="control" id="description_el" name="description_el">{{ old('description_el', $vehicle->description_el) }}</textarea></div>

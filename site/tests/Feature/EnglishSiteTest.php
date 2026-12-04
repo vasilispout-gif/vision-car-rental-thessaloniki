@@ -34,7 +34,7 @@ class EnglishSiteTest extends TestCase
 
     public function test_english_pages_have_no_greek_text(): void
     {
-        foreach (['/en', '/en/faqs', '/en/contact', '/en/terms', '/en/privacy', '/en/c/cars', '/en/c/crossover-suv', '/en/c/vip-van'] as $url) {
+        foreach (['/en', '/en/faqs', '/en/contact', '/en/terms', '/en/privacy', '/en/c/cars', '/en/c/large', '/en/c/luxury-convertible'] as $url) {
             $html = $this->get($url)->assertOk()->assertSee('<html lang="en">', false)->getContent();
             $this->assertSame([], $this->greekWords($html), $url);
         }
@@ -80,7 +80,7 @@ class EnglishSiteTest extends TestCase
         Mail::fake();
         $from = now()->addDays(10)->setTime(10, 0);
         $payload = [
-            'vehicle' => 'wrangler', 'pickup_location' => 'airport', 'return_location' => 'airport',
+            'vehicle' => 'corsa', 'pickup_location' => 'airport', 'return_location' => 'airport',
             'pickup_at' => $from->format('Y-m-d H:i'), 'return_at' => $from->copy()->addDays(3)->format('Y-m-d H:i'),
             'first_name' => 'John', 'last_name' => 'Smith', 'email' => 'john@example.com',
             'phone_prefix' => '+44', 'phone' => '7700 900123', 'country' => 'United Kingdom',

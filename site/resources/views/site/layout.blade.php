@@ -3,6 +3,10 @@
   $pageDesc = html_entity_decode(trim($__env->yieldContent('description', __('Ενοικίαση αυτοκινήτου στη Θεσσαλονίκη με παράδοση στο αεροδρόμιο Μακεδονία, στον σταθμό, στο ξενοδοχείο ή στο σπίτι σας, 24/7. Κράτηση online χωρίς κάρτα.'))), ENT_QUOTES, 'UTF-8');
   $gtm = preg_match('/^GTM-[A-Z0-9]{4,12}$/', (string) ($s['gtm_id'] ?? '')) ? $s['gtm_id'] : null;
   $loadGtm = $gtm && app()->environment('production');
+  // Search Console: accept the whole <meta …content="…"> tag or just the code.
+  $gsv = (string) ($s['google_site_verification'] ?? '');
+  if (preg_match('/content=["\']([^"\']+)["\']/i', $gsv, $m)) { $gsv = $m[1]; }
+  $gsv = preg_match('/^[A-Za-z0-9_\-]{10,100}$/', trim($gsv)) ? trim($gsv) : null;
   $alternates = \App\Support\Locale::alternates();
   $en = \App\Support\Locale::isEn();
 @endphp
@@ -11,6 +15,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+@if($gsv)<meta name="google-site-verification" content="{{ $gsv }}">
+@endif
 {{-- Consent Mode v2: nothing is stored for ads/analytics until the visitor accepts. Must run before Tag Manager. --}}
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});

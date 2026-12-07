@@ -70,6 +70,20 @@ class SeoTest extends TestCase
         $this->assertStringNotContainsString('googletagmanager.com', $this->get('/')->getContent());
     }
 
+    public function test_search_console_verification_tag(): void
+    {
+        $this->assertStringNotContainsString('google-site-verification', $this->get('/')->getContent());
+
+        // The whole tag pasted from Search Console works, as does just the code.
+        Setting::put('google_site_verification', '<meta name="google-site-verification" content="AbC_123-xyzVerifyCode" />');
+        $this->get('/')->assertSee('<meta name="google-site-verification" content="AbC_123-xyzVerifyCode">', false);
+        Setting::put('google_site_verification', 'AbC_123-xyzVerifyCode');
+        $this->get('/en')->assertSee('content="AbC_123-xyzVerifyCode"', false);
+
+        Setting::put('google_site_verification', '"><script>alert(1)</script>');
+        $this->assertStringNotContainsString('google-site-verification', $this->get('/')->getContent());
+    }
+
     public function test_robots_and_sitemap(): void
     {
         $this->get('/robots.txt')->assertOk()->assertSee("Disallow: /\n", false);   // test copies stay out of Google

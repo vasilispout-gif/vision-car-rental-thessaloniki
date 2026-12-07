@@ -84,6 +84,15 @@ class SeoTest extends TestCase
         $this->assertStringNotContainsString('google-site-verification', $this->get('/')->getContent());
     }
 
+    public function test_search_console_verification_file(): void
+    {
+        $this->get('/google1a2b3c4d5e6f7a8b.html')->assertNotFound();
+        Setting::put('google_site_verification', 'google1a2b3c4d5e6f7a8b.html');
+        $this->get('/google1a2b3c4d5e6f7a8b.html')->assertOk()->assertSeeText('google-site-verification: google1a2b3c4d5e6f7a8b.html');
+        $this->get('/google0000000000000000.html')->assertNotFound();
+        $this->assertStringNotContainsString('<meta name="google-site-verification"', $this->get('/')->getContent());
+    }
+
     public function test_robots_and_sitemap(): void
     {
         $this->get('/robots.txt')->assertOk()->assertSee("Disallow: /\n", false);   // test copies stay out of Google

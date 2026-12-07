@@ -32,7 +32,7 @@ class SettingsController extends Controller
         'instagram' => 'Instagram (link)',
         'facebook' => 'Facebook (link)',
         'gtm_id' => 'Google Tag Manager (κωδικός GTM-…)',
-        'google_site_verification' => 'Google Search Console: κωδικός επαλήθευσης (επικολλήστε ολόκληρη την ετικέτα <meta> ή μόνο τον κωδικό)',
+        'google_site_verification' => 'Google Search Console: κωδικός επαλήθευσης (ολόκληρη η ετικέτα <meta>, ή το όνομα του αρχείου google….html)',
         'company_legal_name' => 'Επωνυμία εταιρείας (όπως στην εφορία)',
         'company_vat' => 'ΑΦΜ',
         'company_gemi' => 'Αρ. ΓΕΜΗ',

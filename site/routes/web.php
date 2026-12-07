@@ -44,6 +44,13 @@ Route::post('booking', [BookingRequestController::class, 'store'])->middleware('
 // Redirects (e.g. from an older site) are added in admin → Links σελίδων.
 Route::get('sitemap.xml', [SiteController::class, 'sitemap'])->name('sitemap');
 Route::get('robots.txt', [SiteController::class, 'robots'])->name('robots');
+// Search Console "HTML file" verification: the file name saved in Settings is served here, no upload needed.
+Route::get('{gfile}', function (string $gfile) {
+    preg_match_all('/google[a-f0-9]{8,32}\.html/i', (string) \App\Models\Setting::get('google_site_verification'), $m);
+    abort_unless(in_array($gfile, $m[0], true), 404);
+
+    return response("google-site-verification: {$gfile}", 200, ['Content-Type' => 'text/html; charset=UTF-8']);
+})->where('gfile', 'google[a-fA-F0-9]{8,32}\.html');
 
 /*
 |--------------------------------------------------------------------------

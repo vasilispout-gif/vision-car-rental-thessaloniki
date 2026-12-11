@@ -68,4 +68,15 @@ class SeoLandingTest extends TestCase
     {
         $this->assertMatchesRegularExpression('/"priceRange":"\d+–\d+ € \+ ΦΠΑ \/ ημέρα"/u', $this->get('/')->getContent());
     }
+
+    public function test_google_business_profile_link(): void
+    {
+        \App\Models\Setting::put('google_maps_url', '');
+        $this->assertStringNotContainsString('"hasMap"', $this->get('/')->getContent());
+        (require database_path('migrations/2026_12_11_000002_google_business_profile_link.php'))->up();
+        $html = $this->get('/')->getContent();
+        $this->assertStringContainsString('"hasMap":"https://share.google/3weYuYsowPLOy4ACf"', $html);
+        $this->assertStringContainsString('"https://share.google/3weYuYsowPLOy4ACf"]', $html);   // last in sameAs
+        $this->assertStringContainsString('href="https://share.google/3weYuYsowPLOy4ACf"', $html); // footer
+    }
 }

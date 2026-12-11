@@ -24,6 +24,7 @@ class ContactTest extends TestCase
 
     public function test_contact_page_has_the_one_phone_address_map_and_contact_person(): void
     {
+        Setting::put('google_maps_url', '');   // without a Google profile link: directions by address
         $html = $this->get('/contact')->assertOk()
             ->assertSee('<h1 class="disp section-title">Επικοινωνία</h1>', false)
             ->getContent();

@@ -22,7 +22,8 @@
     <div><h4>{{ __('Ακολουθήστε μας') }}</h4><ul>
       <li><a href="{{ $s['instagram'] }}" target="_blank" rel="noopener">Instagram</a></li>
       <li><a href="{{ $s['facebook'] }}" target="_blank" rel="noopener">Facebook</a></li>
-      <li><a href="https://api.whatsapp.com/send?phone={{ $s['whatsapp'] }}" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
+      <li><a href="https://api.whatsapp.com/send?phone={{ $s['whatsapp'] }}" target="_blank" rel="noopener">WhatsApp</a></li>
+      @if(! empty($s['google_maps_url']))<li><a href="{{ $s['google_maps_url'] }}" target="_blank" rel="noopener">{{ __('Google (κριτικές)') }}</a></li>@endif</ul></div>
   </div>
   <div class="foot-bottom"><div class="wrap"><span>© {{ date('Y') }} {{ ($s['company_legal_name'] ?? null) ?: 'Vision Car Rentals' }} · {{ __('Θεσσαλονίκη') }}{{ ! empty($s['company_vat']) ? ' · '.__('ΑΦΜ').' '.$s['company_vat'] : '' }}{{ ! empty($s['company_gemi']) ? ' · '.__('ΓΕΜΗ').' '.$s['company_gemi'] : '' }}{{ ! empty($s['company_mhte']) ? ' · '.__('ΜΗΤΕ').' '.$s['company_mhte'] : '' }}</span><span><a href="{{ lroute('faq') }}">{{ __('Συχνές ερωτήσεις') }}</a> · <a href="{{ lroute('terms') }}">{{ __('Όροι και προϋποθέσεις') }}</a> · <a href="{{ lroute('privacy') }}">{{ __('Απόρρητο') }}</a> · <a href="#" data-cookie-settings>Cookies</a> · {{ __('Ασφαλείς πληρωμές μέσω Viva Wallet') }}</span></div></div>
 </footer>

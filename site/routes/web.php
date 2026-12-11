@@ -25,9 +25,11 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 // The pages of the site, in Greek at "/" and in English at "/en/..." (route names "home" and "en.home", ...).
-$pages = function (string $terms, string $privacy, string $airport) {
+$pages = function (string $terms, string $privacy, string $airport, string $nocard, string $chalkidiki) {
     Route::get('/', [SiteController::class, 'home'])->name('home');
     Route::get($airport, [SiteController::class, 'airport'])->name('airport')->middleware('canonical');
+    Route::get($nocard, fn () => app(SiteController::class)->landing('nocard'))->name('nocard')->middleware('canonical');
+    Route::get($chalkidiki, fn () => app(SiteController::class)->landing('chalkidiki'))->name('chalkidiki')->middleware('canonical');
     Route::get($terms, fn () => app(SiteController::class)->page('terms'))->name('terms')->middleware('canonical');
     Route::get($privacy, fn () => app(SiteController::class)->page('privacy'))->name('privacy')->middleware('canonical');
     Route::get('c/{slug}', [SiteController::class, 'category'])->where('slug', '[a-z0-9-]+')->name('category')->middleware('canonical');
@@ -35,8 +37,8 @@ $pages = function (string $terms, string $privacy, string $airport) {
     Route::get('contact', [SiteController::class, 'contact'])->name('contact')->middleware('canonical');
     Route::post('contact', [SiteController::class, 'sendContact'])->middleware('throttle:5,10')->name('contact.send');
 };
-$pages('oroi', 'aporrito', 'aerodromio');
-Route::prefix('en')->name('en.')->middleware('locale:en')->group(fn () => $pages('terms', 'privacy', 'airport'));
+$pages('oroi', 'aporrito', 'aerodromio', 'xoris-karta', 'chalkidiki');
+Route::prefix('en')->name('en.')->middleware('locale:en')->group(fn () => $pages('terms', 'privacy', 'airport', 'no-credit-card', 'halkidiki'));
 
 Route::get('availability', [SiteController::class, 'availability'])->middleware('throttle:60,1')->name('availability');
 Route::post('booking', [BookingRequestController::class, 'store'])->middleware('throttle:booking')->name('booking.store');

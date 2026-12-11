@@ -19,6 +19,7 @@
         'openingHoursSpecification' => [['@type' => 'OpeningHoursSpecification',
           'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], 'opens' => '00:00', 'closes' => '23:59']],
         'areaServed' => [['@type' => 'City', 'name' => __('Θεσσαλονίκη')], ['@type' => 'Airport', 'name' => __('Αεροδρόμιο Θεσσαλονίκης «Μακεδονία»'), 'iataCode' => 'SKG']],
+        'priceRange' => (function () { $r = \App\Models\Vehicle::active()->whereNotNull('daily_rate')->pluck('daily_rate'); return $r->isEmpty() ? '€€' : (int) $r->min().'–'.(int) $r->max().' € '.__('+ ΦΠΑ / ημέρα'); })(),
         'currenciesAccepted' => 'EUR',
         'sameAs' => array_values(array_filter([$s['instagram'] ?? null, $s['facebook'] ?? null])),
       ],

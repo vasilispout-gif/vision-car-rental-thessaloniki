@@ -31,6 +31,7 @@ class PageController extends Controller
 
             return match ($name) {
                 'airport' => $site->airport(),
+                'nocard', 'chalkidiki' => $site->landing($name),
                 'faq' => $site->faq(),
                 'contact' => $site->contact(),
                 'terms', 'privacy' => $site->page($name),

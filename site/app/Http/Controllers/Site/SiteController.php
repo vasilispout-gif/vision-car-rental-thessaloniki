@@ -148,6 +148,17 @@ class SiteController extends Controller
         ]);
     }
 
+    /** Landing pages for searches the category pages do not answer (see App\Support\Landing). */
+    public function landing(string $key)
+    {
+        return view('site.landing', [
+            's' => $this->settings(),
+            'key' => $key,
+            'page' => \App\Support\Landing::get($key, Locale::isEn()),
+            'vehicles' => $this->vehicleData(Vehicle::active()->orderBy('sort_order')),
+        ]);
+    }
+
     /** Contact page (same address as the old site: /contact). */
     public function contact()
     {
@@ -218,6 +229,8 @@ class SiteController extends Controller
         $pages = [
             ['home', [], $vehicles, '1.0'],
             ['airport', [], $vehicles, '0.9'],
+            ['nocard', [], $vehicles, '0.8'],
+            ['chalkidiki', [], $vehicles, '0.8'],
             ['contact', [], Setting::where('key', 'phone')->value('updated_at'), '0.6'],
             ['faq', [], Setting::where('key', 'faq_el')->value('updated_at'), '0.6'],
         ];

@@ -75,7 +75,7 @@ class CategoryPagesTest extends TestCase
 
         $this->app['env'] = 'production';
         $xml = $this->get('/sitemap.xml')->getContent();
-        $this->assertSame(20, substr_count($xml, '<url>'));   // (home + airport + contact + FAQ + 5 categories + terms) × 2 languages; privacy has no text yet; SUV & VIP Van hidden
+        $this->assertSame(24, substr_count($xml, '<url>'));   // (home + airport + no-card + Halkidiki + contact + FAQ + 5 categories + terms) × 2 languages; privacy has no text yet; SUV & VIP Van hidden
         $this->assertStringNotContainsString('crossover-suv', $xml);
         $this->assertStringNotContainsString('vip-van', $xml);
         $this->assertStringContainsString('<loc>'.url('/c/luxury-convertible').'</loc>', $xml);

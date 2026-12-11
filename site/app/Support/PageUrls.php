@@ -20,6 +20,8 @@ class PageUrls
     /** Fixed pages: route name => built-in path per language and the admin label. */
     public const FIXED = [
         'airport' => ['el' => 'aerodromio', 'en' => 'airport', 'label' => 'Αεροδρόμιο Θεσσαλονίκης', 'title_el' => 'Ενοικίαση αυτοκινήτου στο αεροδρόμιο Θεσσαλονίκης', 'title_en' => 'Car rental at Thessaloniki Airport'],
+        'nocard' => ['el' => 'xoris-karta', 'en' => 'no-credit-card', 'label' => 'Χωρίς πιστωτική κάρτα', 'title_el' => 'Ενοικίαση αυτοκινήτου χωρίς πιστωτική κάρτα στη Θεσσαλονίκη', 'title_en' => 'Car rental in Thessaloniki with no credit card'],
+        'chalkidiki' => ['el' => 'chalkidiki', 'en' => 'halkidiki', 'label' => 'Χαλκιδική', 'title_el' => 'Ενοικίαση αυτοκινήτου για Χαλκιδική', 'title_en' => 'Car rental for Halkidiki'],
         'faq' => ['el' => 'faqs', 'en' => 'faqs', 'label' => 'Συχνές ερωτήσεις', 'title_el' => 'Συχνές ερωτήσεις ενοικίαση αυτοκινήτου Θεσσαλονίκη', 'title_en' => 'Car rental Thessaloniki FAQ'],
         'contact' => ['el' => 'contact', 'en' => 'contact', 'label' => 'Επικοινωνία', 'title_el' => 'Επικοινωνία', 'title_en' => 'Contact'],
         'terms' => ['el' => 'oroi', 'en' => 'terms', 'label' => 'Όροι ενοικίασης', 'title_el' => 'Όροι ενοικίασης', 'title_en' => 'Rental terms'],
@@ -33,6 +35,8 @@ class PageUrls
     /** Recommended addresses (short, Greeklish, with the search words people use). */
     public const RECOMMENDED = [
         'airport' => ['enoikiasi-autokinitou-aerodromio-thessalonikis', 'thessaloniki-airport-car-rental'],
+        'nocard' => ['enoikiasi-autokinitou-xoris-pistotiki-karta-thessaloniki', 'car-rental-thessaloniki-no-credit-card'],
+        'chalkidiki' => ['enoikiasi-autokinitou-chalkidiki', 'halkidiki-car-rental'],
         'faq' => ['syxnes-erotiseis', 'faq'],
         'contact' => ['epikoinonia', 'contact'],
         'terms' => ['oroi-enoikiasis', 'rental-terms'],

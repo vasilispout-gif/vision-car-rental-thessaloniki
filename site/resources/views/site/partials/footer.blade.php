@@ -15,6 +15,8 @@
       <li><a href="{{ lroute('contact') }}">{{ __('Χάρτης και επικοινωνία →') }}</a></li></ul></div>
     <div><h4>{{ __('Ενοικίαση στη Θεσσαλονίκη') }}</h4><ul class="foot-cats">
       <li><a href="{{ lroute('airport') }}">{{ __('Αεροδρόμιο Θεσσαλονίκης') }}</a></li>
+      <li><a href="{{ lroute('nocard') }}">{{ __('Χωρίς πιστωτική κάρτα') }}</a></li>
+      <li><a href="{{ lroute('chalkidiki') }}">{{ __('Ταξίδι στη Χαλκιδική') }}</a></li>
       @foreach($footCats as $c)<li><a href="{{ lroute('category', $c->slug) }}">{{ \App\Support\Locale::field($c, 'name') }}</a></li>@endforeach
     </ul></div>
     <div><h4>{{ __('Ακολουθήστε μας') }}</h4><ul>

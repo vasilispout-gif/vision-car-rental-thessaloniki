@@ -70,6 +70,30 @@ class SeoTest extends TestCase
         $this->assertStringNotContainsString('googletagmanager.com', $this->get('/')->getContent());
     }
 
+    public function test_meta_pixel_loads_only_on_the_live_site_and_after_consent(): void
+    {
+        // The migration sets the shared Vision pixel.
+        $this->assertSame('843105239848423', Setting::get('meta_pixel_id'));
+
+        // Local / preview: no pixel.
+        $this->assertStringNotContainsString('fbevents.js', $this->get('/')->getContent());
+
+        $this->app['env'] = 'production';
+        $html = $this->get('/')->getContent();
+        $this->assertStringContainsString("var id='843105239848423'", $html);
+        $this->assertStringContainsString('fbevents.js', $html);
+        // The pixel is switched on only by the stored choice "all" or by the "Accept" button.
+        $this->assertStringContainsString("localStorage.getItem('vision-consent')==='all')load()", $html);
+        $this->assertStringContainsString("t.dataset.consent==='all')load()", $html);
+        $this->assertLessThan(strpos($html, 'fbevents.js'), strpos($html, "gtag('consent','default'"));
+
+        // Empty or invalid id: nothing loads.
+        Setting::put('meta_pixel_id', '');
+        $this->assertStringNotContainsString('fbevents.js', $this->get('/')->getContent());
+        Setting::put('meta_pixel_id', "1';alert(1);//");
+        $this->assertStringNotContainsString('fbevents.js', $this->get('/')->getContent());
+    }
+
     public function test_search_console_verification_tag(): void
     {
         $this->assertStringNotContainsString('google-site-verification', $this->get('/')->getContent());

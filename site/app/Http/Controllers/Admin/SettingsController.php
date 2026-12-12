@@ -32,6 +32,7 @@ class SettingsController extends Controller
         'instagram' => 'Instagram (link)',
         'facebook' => 'Facebook (link)',
         'gtm_id' => 'Google Tag Manager (κωδικός GTM-…)',
+        'meta_pixel_id' => 'Meta Pixel / Facebook (αριθμός ID, κενό = ανενεργό)',
         'google_site_verification' => 'Google Search Console: κωδικός επαλήθευσης (ολόκληρη η ετικέτα <meta>, ή το όνομα του αρχείου google….html)',
         'company_legal_name' => 'Επωνυμία εταιρείας (όπως στην εφορία)',
         'company_vat' => 'ΑΦΜ',
@@ -66,6 +67,7 @@ class SettingsController extends Controller
         $rules['email'] = ['nullable', 'email', 'max:190'];
         $rules['notify_email'] = ['nullable', 'email', 'max:190'];
         $rules['deposit_percent'] = ['nullable', 'integer', 'min:0', 'max:100'];
+        $rules['meta_pixel_id'] = ['nullable', 'regex:/^\d{10,20}$/'];
         foreach ($request->validate($rules) as $key => $value) {
             Setting::put($key, $value);
         }

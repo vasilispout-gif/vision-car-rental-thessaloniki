@@ -40,7 +40,9 @@
         <h1 class="disp section-title">{{ __('Επικοινωνία') }}</h1>
         <p class="intro-lead">{{ __('Απαντάμε 24 ώρες το 24ωρο. Καλέστε μας, στείλτε μας στο WhatsApp ή συμπληρώστε τη φόρμα. Το αυτοκίνητο σας το φέρνουμε όπου βρίσκεστε στη Θεσσαλονίκη.') }}</p>
 
-        @if(session('status'))<div class="contact-ok" role="status">{{ session('status') }}</div>@endif
+        @if(session('status'))<div class="contact-ok" role="status">{{ session('status') }}</div>
+          @push('scripts')<script>window.visionTrack&&window.visionTrack('Contact',{content_name:'contact_form'});</script>@endpush
+        @endif
 
         <div class="contact-grid">
           <div class="contact-cards">

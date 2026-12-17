@@ -36,7 +36,7 @@
             <p class="eyebrow">Vision Thessaloniki · {{ $category->parent ? \App\Support\Locale::field($category->parent, 'name').' · ' : '' }}{{ \App\Support\Locale::field($category, 'name') }}</p>
             <h1 class="disp section-title">{{ \App\Support\Locale::field($category, 'h1') ?: __('Ενοικίαση :name στη Θεσσαλονίκη', ['name' => \App\Support\Locale::field($category, 'name')]) }}</h1>
             @if($paras)<p class="intro-lead">{{ $paras[0] }}</p>@endif
-            <div class="actions" style="margin-top:1.4rem"><a class="btn btn-primary" href="{{ lroute('home') }}/#book">{{ __('Ελέγξτε διαθεσιμότητα') }}</a>
+            <div class="actions" style="margin-top:1.4rem"><a class="btn btn-primary" href="{{ lroute('home') }}#book">{{ __('Ελέγξτε διαθεσιμότητα') }}</a>
               <a class="btn btn-ghost" href="https://api.whatsapp.com/send?phone={{ $s['whatsapp'] }}" target="_blank" rel="noopener">{{ __('Ρωτήστε μας στο WhatsApp') }}</a></div>
           </div>
           @if(count($paras) > 1)<div class="intro-text">@foreach(array_slice($paras, 1) as $p)<p>{{ $p }}</p>@endforeach</div>@endif
@@ -77,7 +77,7 @@
 
     <section class="cta-band">
       <img src="{{ asset('images/fleet/clio-wt1.webp') }}" alt="" loading="lazy">
-      <div class="wrap"><h2 class="disp">{{ __('Παράδοση όπου βρίσκεστε στη Θεσσαλονίκη.') }}</h2><a class="btn btn-primary" href="{{ lroute('home') }}/#book">{{ __('Κάντε κράτηση') }}</a></div>
+      <div class="wrap"><h2 class="disp">{{ __('Παράδοση όπου βρίσκεστε στη Θεσσαλονίκη.') }}</h2><a class="btn btn-primary" href="{{ lroute('home') }}#book">{{ __('Κάντε κράτηση') }}</a></div>
     </section>
   </main>
 

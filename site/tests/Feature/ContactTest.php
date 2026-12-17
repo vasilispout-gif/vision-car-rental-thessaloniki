@@ -75,6 +75,8 @@ class ContactTest extends TestCase
         $migration = require database_path('migrations/2026_12_04_000004_contact_details_thessaloniki.php');
         $migration->up();
         $migration->up();
+        // Later migration (as on the server): the office moved from Kassandrou 91 to 60.
+        (require database_path('migrations/2026_12_17_000001_address_kassandrou_60.php'))->up();
 
         $html = $this->get('/contact')->getContent();
         $this->assertStringNotContainsString('698 297 2504', $html);

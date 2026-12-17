@@ -6,7 +6,8 @@
   $lat = (float) ($s['map_lat'] ?? 40.6401);
   $lng = (float) ($s['map_lng'] ?? 22.9444);
   // The office (Kassandrou 60), with the streets around it.
-  $mapEmbed = 'https://www.openstreetmap.org/export/embed.html?bbox='.($lng - 0.012).','.($lat - 0.007).','.($lng + 0.012).','.($lat + 0.007).'&layer=mapnik&marker='.$lat.','.$lng;
+  // Google map of the office address (the same place as the Google Business Profile), so the pin follows the address in the settings.
+  $mapEmbed = 'https://maps.google.com/maps?q='.rawurlencode((\App\Models\Setting::get('address') ?: 'Κασσάνδρου 60, 546 33 Θεσσαλονίκη').', Vision Car Rentals').'&z=17&output=embed';
   $google = ($s['google_maps_url'] ?? null) ?: 'https://www.google.com/maps/search/?api=1&query='.rawurlencode(\App\Models\Setting::get('address') ?: $lat.','.$lng);
   $wa = 'https://api.whatsapp.com/send?phone='.$s['whatsapp'];
   $schema = ['@context' => 'https://schema.org', '@graph' => [

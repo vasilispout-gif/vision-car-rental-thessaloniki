@@ -38,8 +38,7 @@ class ContactTest extends TestCase
         $this->assertStringContainsString('<b>Κασσάνδρου 60, 546 33 Θεσσαλονίκη</b>', $html);
         $this->assertStringContainsString('Δίπλα στην εκκλησία του «Αγίου Δημητρίου»', $html);
         $this->assertStringContainsString('Υπεύθυνος επικοινωνίας: Γιώργος', $html);
-        $this->assertStringContainsString('openstreetmap.org/export/embed.html', $html);
-        $this->assertStringContainsString('marker=40.6406,22.9479', $html);
+        $this->assertStringContainsString('maps.google.com/maps?q='.rawurlencode('Κασσάνδρου 60, 546 33 Θεσσαλονίκη'), $html);
         $this->assertStringContainsString('google.com/maps/search/?api=1&amp;query='.rawurlencode('Κασσάνδρου 60, 546 33 Θεσσαλονίκη'), $html);
 
         preg_match('#<script type="application/ld\+json">(.*?)</script>#s', $html, $m);

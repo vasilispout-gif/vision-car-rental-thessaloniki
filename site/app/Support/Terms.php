@@ -23,6 +23,16 @@ class Terms
         return (string) (Setting::get("terms_{$locale}") ?: (is_file($file) ? file_get_contents($file) : self::template('el')));
     }
 
+    /** Privacy policy: the admin text, or the default file, with the placeholders filled in ('' if neither exists). */
+    public static function privacy(?string $locale = null): string
+    {
+        $locale ??= Locale::current();
+        $file = resource_path("legal/privacy_{$locale}.md");
+        $text = (string) (Setting::get("privacy_{$locale}") ?: (is_file($file) ? file_get_contents($file) : ''));
+
+        return $text === '' ? '' : self::fill($text, $locale);
+    }
+
     /** The text with the placeholders filled in, as the customer reads it today. */
     public static function current(?string $locale = null): string
     {

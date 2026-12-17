@@ -127,11 +127,12 @@ class SeoTest extends TestCase
         $xml = $this->get('/sitemap.xml')->assertOk()->assertHeader('Content-Type', 'application/xml; charset=UTF-8')->getContent();
         $this->assertStringContainsString('<loc>'.route('home').'</loc>', $xml);
         $this->assertStringContainsString('<loc>'.route('terms').'</loc>', $xml);
-        $this->assertStringNotContainsString('/aporrito', $xml);   // no text yet → not listed
-        $this->get('/aporrito')->assertSee('<meta name="robots" content="noindex,follow">', false);
+        // The privacy policy has a default text (resources/legal/privacy_*.md): listed and indexable.
+        $this->assertStringContainsString('<loc>'.route('privacy').'</loc>', $xml);
+        $this->get('/aporrito')->assertSee('<meta name="robots" content="index,follow,max-image-preview:large">', false)
+            ->assertSee('Υπεύθυνος επεξεργασίας')->assertDontSee('[EMAIL]', false);
 
-        Setting::put('privacy_el', 'Απόρρητο…');
-        $this->assertStringContainsString('<loc>'.route('privacy').'</loc>', $this->get('/sitemap.xml')->getContent());
-        $this->get('/aporrito')->assertSee('<meta name="robots" content="index,follow,max-image-preview:large">', false);
+        Setting::put('privacy_el', 'Απόρρητο…');   // text from the admin replaces the default
+        $this->get('/aporrito')->assertSee('Απόρρητο…')->assertDontSee('Υπεύθυνος επεξεργασίας');
     }
 }

@@ -40,11 +40,12 @@ if(m)window.visionTrack('Contact',{content_name:m});});})();</script>
 @endif
 <title>{{ $pageTitle }}</title>
 <meta name="description" content="{{ $pageDesc }}">
-<meta name="robots" content="@yield('robots', 'index,follow,max-image-preview:large')">
+<meta name="robots" content="@yield('robots', request()->has('v') ? 'noindex,follow' : 'index,follow,max-image-preview:large')">
 <link rel="canonical" href="@yield('canonical', url()->current())">
-@foreach($alternates as $hl => $href)<link rel="alternate" hreflang="{{ $hl }}" href="{{ $href }}">
+@if(! request()->has('v'))@foreach($alternates as $hl => $href)<link rel="alternate" hreflang="{{ $hl }}" href="{{ $href }}">
 @endforeach
 @if($alternates)<link rel="alternate" hreflang="x-default" href="{{ $alternates['el'] }}">
+@endif
 @endif
 <meta name="theme-color" content="#050506">
 <meta property="og:type" content="website">

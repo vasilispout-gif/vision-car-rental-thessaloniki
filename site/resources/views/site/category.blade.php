@@ -13,7 +13,7 @@
   $schema = ['@context' => 'https://schema.org', '@graph' => [
     ['@type' => 'BreadcrumbList', 'itemListElement' => array_map(fn ($c, $i) => ['@type' => 'ListItem', 'position' => $i + 1, 'name' => $c[0], 'item' => $c[1]], $crumbs, array_keys($crumbs))],
     ['@type' => 'ItemList', 'name' => \App\Support\Locale::field($category, 'h1') ?: \App\Support\Locale::field($category, 'name'), 'numberOfItems' => count($vehicles),
-      'itemListElement' => array_map(fn ($v, $i) => array_filter(['@type' => 'ListItem', 'position' => $i + 1, 'name' => $v['name'], 'url' => lroute('home').'/?v='.$v['id'], 'image' => $v['imgs'][0] ?? null]), $vehicles, array_keys($vehicles))],
+      'itemListElement' => array_map(fn ($v, $i) => array_filter(['@type' => 'ListItem', 'position' => $i + 1, 'name' => $v['name'], 'url' => lroute('home', ['v' => $v['id']]), 'image' => $v['imgs'][0] ?? null]), $vehicles, array_keys($vehicles))],
   ]];
 @endphp
 @push('head')

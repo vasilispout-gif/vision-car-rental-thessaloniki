@@ -38,7 +38,7 @@ class SeoTest extends TestCase
         $business = $graph[0];
         $this->assertSame('AutoRental', $business['@type']);
         // No store yet: the city and region, no street or postcode.
-        $this->assertSame(['streetAddress' => 'Κασσάνδρου 91', 'postalCode' => '546 33', 'addressLocality' => 'Θεσσαλονίκη', 'addressRegion' => 'Κεντρική Μακεδονία', 'addressCountry' => 'GR'], array_intersect_key($business['address'], array_flip(['streetAddress', 'addressLocality', 'addressRegion', 'addressCountry', 'postalCode'])));
+        $this->assertSame(['streetAddress' => 'Κασσάνδρου 60', 'postalCode' => '546 33', 'addressLocality' => 'Θεσσαλονίκη', 'addressRegion' => 'Κεντρική Μακεδονία', 'addressCountry' => 'GR'], array_intersect_key($business['address'], array_flip(['streetAddress', 'addressLocality', 'addressRegion', 'addressCountry', 'postalCode'])));
         $this->assertSame([40.6406, 22.9479], [(float) $business['geo']['latitude'], (float) $business['geo']['longitude']]);
         $this->assertSame(['00:00', '23:59'], [$business['openingHoursSpecification'][0]['opens'], $business['openingHoursSpecification'][0]['closes']]);
         $this->assertCount(7, $business['openingHoursSpecification'][0]['dayOfWeek']);
@@ -47,7 +47,7 @@ class SeoTest extends TestCase
             $this->assertStringContainsString('<summary>'.e($q['q']).'</summary>', $html);
         }
         $this->assertStringContainsString('href="'.route('faq').'">Όλες οι ερωτήσεις</a>', $html);
-        $this->assertStringContainsString('<li>Κασσάνδρου 91, 546 33 Θεσσαλονίκη<br>', $html);   // footer address
+        $this->assertStringContainsString('<li>Κασσάνδρου 60, 546 33 Θεσσαλονίκη<br>', $html);   // footer address
     }
 
     public function test_tag_manager_only_on_the_live_site_with_consent_defaults(): void

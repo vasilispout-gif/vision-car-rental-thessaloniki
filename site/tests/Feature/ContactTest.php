@@ -35,18 +35,18 @@ class ContactTest extends TestCase
         $this->assertStringNotContainsString('698 089 8150', $html);
         $this->assertStringNotContainsString('698 297 2504', $html);
         $this->assertStringContainsString('Τηλέφωνο και WhatsApp · 24/7', $html);
-        $this->assertStringContainsString('<b>Κασσάνδρου 91, 546 33 Θεσσαλονίκη</b>', $html);
+        $this->assertStringContainsString('<b>Κασσάνδρου 60, 546 33 Θεσσαλονίκη</b>', $html);
         $this->assertStringContainsString('Δίπλα στην εκκλησία του «Αγίου Δημητρίου»', $html);
         $this->assertStringContainsString('Υπεύθυνος επικοινωνίας: Γιώργος', $html);
         $this->assertStringContainsString('openstreetmap.org/export/embed.html', $html);
         $this->assertStringContainsString('marker=40.6406,22.9479', $html);
-        $this->assertStringContainsString('google.com/maps/search/?api=1&amp;query='.rawurlencode('Κασσάνδρου 91, 546 33 Θεσσαλονίκη'), $html);
+        $this->assertStringContainsString('google.com/maps/search/?api=1&amp;query='.rawurlencode('Κασσάνδρου 60, 546 33 Θεσσαλονίκη'), $html);
 
         preg_match('#<script type="application/ld\+json">(.*?)</script>#s', $html, $m);
         $graph = json_decode($m[1], true)['@graph'];
         $this->assertSame('ContactPage', $graph[0]['@type']);
         $this->assertSame(['+30 698 680 9371'], array_column($graph[1]['contactPoint'], 'telephone'));
-        $this->assertSame(['Κασσάνδρου 91', '546 33'], [$graph[1]['address']['streetAddress'], $graph[1]['address']['postalCode']]);
+        $this->assertSame(['Κασσάνδρου 60', '546 33'], [$graph[1]['address']['streetAddress'], $graph[1]['address']['postalCode']]);
 
         // Header and footer everywhere.
         $home = $this->get('/')->getContent();
@@ -57,7 +57,7 @@ class ContactTest extends TestCase
 
         // English site.
         $en = $this->get('/en/contact')->getContent();
-        $this->assertStringContainsString('Kassandrou 91, 546 33 Thessaloniki, Greece', $en);
+        $this->assertStringContainsString('Kassandrou 60, 546 33 Thessaloniki, Greece', $en);
         $this->assertStringContainsString('Contact person: Giorgos', $en);
         $this->assertStringContainsString('Next to the church of «Agios Dimitrios»', $en);
 
@@ -86,7 +86,7 @@ class ContactTest extends TestCase
         (require database_path('migrations/2026_12_04_000005_contact_email_thessaloniki.php'))->up();
         $this->get('/contact')->assertSee('mailto:visioncarsrental@gmail.com', false)->assertDontSee('visionmykonos');
         $this->assertSame('visioncarsrental@gmail.com', Setting::get('notify_email'));
-        $this->assertStringContainsString('<b>Κασσάνδρου 91, 546 33 Θεσσαλονίκη</b>', $html);
+        $this->assertStringContainsString('<b>Κασσάνδρου 60, 546 33 Θεσσαλονίκη</b>', $html);
     }
 
     public function test_contact_form_emails_the_office_and_blocks_bots(): void

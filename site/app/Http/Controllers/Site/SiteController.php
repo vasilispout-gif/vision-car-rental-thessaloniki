@@ -280,8 +280,8 @@ class SiteController extends Controller
             'phone' => '+30 698 680 9371',      // the only number: calls and WhatsApp, 24/7
             'whatsapp' => '306986809371',
             'email' => 'visioncarsrental@gmail.com',
-            'address' => 'Κασσάνδρου 91, 546 33 Θεσσαλονίκη',
-            'address_en' => 'Kassandrou 91, 546 33 Thessaloniki, Greece',
+            'address' => 'Κασσάνδρου 60, 546 33 Θεσσαλονίκη',
+            'address_en' => 'Kassandrou 60, 546 33 Thessaloniki, Greece',
             'address_note' => 'Δίπλα στην εκκλησία του «Αγίου Δημητρίου»',
             'address_note_en' => 'Next to the church of «Agios Dimitrios»',
             'contact_person' => 'Γιώργος',

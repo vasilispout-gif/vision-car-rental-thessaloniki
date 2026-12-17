@@ -1,18 +1,18 @@
 @extends('site.layout')
 @section('title', __('Επικοινωνία | Vision Car Rentals Θεσσαλονίκη · 24/7'))
-@section('description', __('Vision Car Rentals Θεσσαλονίκη, Κασσάνδρου 91: τηλέφωνο και WhatsApp :phone, 24/7. Παράδοση αυτοκινήτου στο αεροδρόμιο και όπου βρίσκεστε.', ['phone' => $s['phone']]))
+@section('description', __('Vision Car Rentals Θεσσαλονίκη, Κασσάνδρου 60: τηλέφωνο και WhatsApp :phone, 24/7. Παράδοση αυτοκινήτου στο αεροδρόμιο και όπου βρίσκεστε.', ['phone' => $s['phone']]))
 @php
   $tel = fn ($p) => preg_replace('/[^\d+]/', '', (string) $p);
   $lat = (float) ($s['map_lat'] ?? 40.6401);
   $lng = (float) ($s['map_lng'] ?? 22.9444);
-  // The office (Kassandrou 91), with the streets around it.
+  // The office (Kassandrou 60), with the streets around it.
   $mapEmbed = 'https://www.openstreetmap.org/export/embed.html?bbox='.($lng - 0.012).','.($lat - 0.007).','.($lng + 0.012).','.($lat + 0.007).'&layer=mapnik&marker='.$lat.','.$lng;
   $google = ($s['google_maps_url'] ?? null) ?: 'https://www.google.com/maps/search/?api=1&query='.rawurlencode(\App\Models\Setting::get('address') ?: $lat.','.$lng);
   $wa = 'https://api.whatsapp.com/send?phone='.$s['whatsapp'];
   $schema = ['@context' => 'https://schema.org', '@graph' => [
     ['@type' => 'ContactPage', 'url' => lroute('contact'), 'name' => __('Επικοινωνία'), 'about' => ['@id' => url('/').'#business']],
     ['@type' => 'AutoRental', '@id' => url('/').'#business', 'name' => 'Vision Car Rentals Thessaloniki', 'telephone' => $s['phone'], 'email' => $s['email'],
-      'address' => ['@type' => 'PostalAddress', 'streetAddress' => __('Κασσάνδρου 91'), 'postalCode' => '546 33', 'addressLocality' => __('Θεσσαλονίκη'), 'addressRegion' => __('Κεντρική Μακεδονία'), 'addressCountry' => 'GR'],
+      'address' => ['@type' => 'PostalAddress', 'streetAddress' => __('Κασσάνδρου 60'), 'postalCode' => '546 33', 'addressLocality' => __('Θεσσαλονίκη'), 'addressRegion' => __('Κεντρική Μακεδονία'), 'addressCountry' => 'GR'],
       'areaServed' => ['@type' => 'City', 'name' => __('Θεσσαλονίκη')],
       'geo' => ['@type' => 'GeoCoordinates', 'latitude' => $lat, 'longitude' => $lng], 'hasMap' => $google,
       'openingHoursSpecification' => [['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], 'opens' => '00:00', 'closes' => '23:59']],
@@ -71,7 +71,7 @@
           </div>
 
           <div class="contact-map">
-            <iframe title="{{ __('Χάρτης: το γραφείο της Vision στην Κασσάνδρου 91, Θεσσαλονίκη') }}" src="{{ $mapEmbed }}" loading="lazy" referrerpolicy="no-referrer"></iframe>
+            <iframe title="{{ __('Χάρτης: το γραφείο της Vision στην Κασσάνδρου 60, Θεσσαλονίκη') }}" src="{{ $mapEmbed }}" loading="lazy" referrerpolicy="no-referrer"></iframe>
             <p class="hint">{{ __('Παραδίδουμε σε όλη τη Θεσσαλονίκη και στο αεροδρόμιο Μακεδονία.') }} <a href="{{ $google }}" target="_blank" rel="noopener">{{ __('Μεγαλύτερος χάρτης ↗') }}</a></p>
           </div>
         </div>

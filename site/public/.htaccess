@@ -68,3 +68,8 @@
     </FilesMatch>
     Header always set X-Content-Type-Options "nosniff"
 </IfModule>
+
+# Security: HSTS (HTTPS only)
+<IfModule mod_headers.c>
+    Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>

@@ -216,7 +216,12 @@ class SiteController extends Controller
             $text = \App\Support\Terms::current();
             $view += ['html' => \App\Support\Terms::html($text), 'toc' => \App\Support\Terms::toc($text)];
             $view['body'] = $text;
+        } elseif ($page === 'privacy' && ($text = \App\Support\Terms::privacy())) {
+            // Text from the admin if there is one, otherwise the default privacy policy (resources/legal/privacy_*.md).
+            $view += ['html' => \App\Support\Terms::html($text), 'toc' => \App\Support\Terms::toc($text)];
+            $view['body'] = $text;
         }
+        $view['kind'] = $page;
 
         return view('site.page', $view);
     }
@@ -238,7 +243,7 @@ class SiteController extends Controller
             $pages[] = ['category', ['slug' => $c->slug], max($c->updated_at, $vehicles), $c->parent_id ? '0.7' : '0.8'];
         }
         foreach (['terms' => 'terms_el', 'privacy' => 'privacy_el'] as $name => $key) {
-            if (Setting::get($key)) {
+            if (Setting::get($key) || is_file(resource_path("legal/{$key}.md"))) {
                 $pages[] = [$name, [], Setting::where('key', $key)->value('updated_at'), '0.3'];
             }
         }

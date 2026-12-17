@@ -46,7 +46,7 @@
             <p class="intro-lead">{{ $en
               ? 'Land in Thessaloniki and drive away straight from arrivals. We bring your car to Thessaloniki Airport "Macedonia" at the time your flight lands, 24 hours a day, and collect it there when you fly home.'
               : 'Προσγειώνεστε στη Θεσσαλονίκη και φεύγετε κατευθείαν από τις αφίξεις. Φέρνουμε το αυτοκίνητό σας στο αεροδρόμιο «Μακεδονία» την ώρα που προσγειώνεται η πτήση σας, 24 ώρες το 24ωρο, και το παραλαμβάνουμε εκεί όταν φεύγετε.' }}</p>
-            <div class="actions" style="margin-top:1.4rem"><a class="btn btn-primary" href="{{ lroute('home') }}/#book">{{ __('Ελέγξτε διαθεσιμότητα') }}</a>
+            <div class="actions" style="margin-top:1.4rem"><a class="btn btn-primary" href="{{ lroute('home') }}#book">{{ __('Ελέγξτε διαθεσιμότητα') }}</a>
               <a class="btn btn-ghost" href="https://api.whatsapp.com/send?phone={{ $s['whatsapp'] }}" target="_blank" rel="noopener">{{ __('Ρωτήστε μας στο WhatsApp') }}</a></div>
           </div>
           <div class="intro-text">
@@ -78,7 +78,7 @@
 
     <section class="cta-band">
       <img src="{{ asset('images/fleet/tipo-wt2.webp') }}" alt="" loading="lazy">
-      <div class="wrap"><h2 class="disp">{{ $en ? 'We will meet you in arrivals.' : 'Σας περιμένουμε στις αφίξεις.' }}</h2><a class="btn btn-primary" href="{{ lroute('home') }}/#book">{{ __('Κάντε κράτηση') }}</a></div>
+      <div class="wrap"><h2 class="disp">{{ $en ? 'We will meet you in arrivals.' : 'Σας περιμένουμε στις αφίξεις.' }}</h2><a class="btn btn-primary" href="{{ lroute('home') }}#book">{{ __('Κάντε κράτηση') }}</a></div>
     </section>
   </main>
 

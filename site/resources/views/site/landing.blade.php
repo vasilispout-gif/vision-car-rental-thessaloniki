@@ -33,7 +33,7 @@
             <p class="eyebrow">{{ $page['eyebrow'] }}</p>
             <h1 class="disp section-title">{{ $h1 }}</h1>
             <p class="intro-lead">{{ $page['lead'] }}</p>
-            <div class="actions" style="margin-top:1.4rem"><a class="btn btn-primary" href="{{ lroute('home') }}/#book">{{ __('Ελέγξτε διαθεσιμότητα') }}</a>
+            <div class="actions" style="margin-top:1.4rem"><a class="btn btn-primary" href="{{ lroute('home') }}#book">{{ __('Ελέγξτε διαθεσιμότητα') }}</a>
               <a class="btn btn-ghost" href="https://api.whatsapp.com/send?phone={{ $s['whatsapp'] }}" target="_blank" rel="noopener">{{ __('Ρωτήστε μας στο WhatsApp') }}</a></div>
           </div>
           <div class="intro-text">
@@ -65,7 +65,7 @@
 
     <section class="cta-band">
       <img src="{{ asset($page['cta_img']) }}" alt="" loading="lazy">
-      <div class="wrap"><h2 class="disp">{{ $page['cta'] }}</h2><a class="btn btn-primary" href="{{ lroute('home') }}/#book">{{ __('Κάντε κράτηση') }}</a></div>
+      <div class="wrap"><h2 class="disp">{{ $page['cta'] }}</h2><a class="btn btn-primary" href="{{ lroute('home') }}#book">{{ __('Κάντε κράτηση') }}</a></div>
     </section>
   </main>
 

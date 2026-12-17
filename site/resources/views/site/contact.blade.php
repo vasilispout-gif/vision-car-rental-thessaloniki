@@ -80,7 +80,7 @@
           <form class="panel contact-form" method="post" action="{{ lroute('contact.send') }}" novalidate>
             @csrf
             <h2 class="panel-title">{{ __('Στείλτε μας μήνυμα') }}</h2>
-            <p class="muted" style="margin:.3rem 0 1rem">{{ __('Για ερωτήσεις ή προσφορές για μεγάλες ενοικιάσεις. Για κράτηση χρησιμοποιήστε τη') }} <a href="{{ lroute('home') }}/#book">{{ __('φόρμα κράτησης') }}</a>.</p>
+            <p class="muted" style="margin:.3rem 0 1rem">{{ __('Για ερωτήσεις ή προσφορές για μεγάλες ενοικιάσεις. Για κράτηση χρησιμοποιήστε τη') }} <a href="{{ lroute('home') }}#book">{{ __('φόρμα κράτησης') }}</a>.</p>
             @if($errors->any())<div class="contact-err" role="alert">@foreach($errors->all() as $e)<div>{{ $e }}</div>@endforeach</div>@endif
             <div class="form-2">
               <label class="field"><span class="lbl">{{ __('Ονοματεπώνυμο') }}</span><input class="control" name="name" value="{{ old('name') }}" required maxlength="120" autocomplete="name"></label>
@@ -97,7 +97,7 @@
             <div class="panel">
               <h2 class="panel-title">{{ __('Παράδοση όπου βρίσκεστε') }}</h2>
               <p class="muted" style="margin-top:.4rem">{{ __('Δεν χρειάζεται να πάτε σε κατάστημα. Σας φέρνουμε το αυτοκίνητο στο αεροδρόμιο, στον σταθμό, στο ΚΤΕΛ, στο λιμάνι, στο ξενοδοχείο ή στο σπίτι σας, και το παραλαμβάνουμε από εκεί που σας βολεύει.') }}</p>
-              <p style="margin-top:.8rem"><a class="btn btn-ghost btn-sm" href="{{ lroute('home') }}/#book">{{ __('Κάντε κράτηση') }}</a></p>
+              <p style="margin-top:.8rem"><a class="btn btn-ghost btn-sm" href="{{ lroute('home') }}#book">{{ __('Κάντε κράτηση') }}</a></p>
             </div>
             <div class="panel">
               <h2 class="panel-title">{{ __('Έχετε ερώτηση;') }}</h2>

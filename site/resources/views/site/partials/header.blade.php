@@ -1,5 +1,5 @@
 @php($home = $home ?? false)
-@php($to = fn ($anchor) => $home ? $anchor : lroute('home').'/'.$anchor)
+@php($to = fn ($anchor) => $home ? $anchor : lroute('home').$anchor)
 @php($alt = \App\Support\Locale::alternates())
 @php($lang = \App\Support\Locale::current())
 <header class="site-header">

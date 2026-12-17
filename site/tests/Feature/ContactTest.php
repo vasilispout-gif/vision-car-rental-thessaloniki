@@ -60,10 +60,10 @@ class ContactTest extends TestCase
         $this->assertStringContainsString('Contact person: Giorgos', $en);
         $this->assertStringContainsString('Next to the church of «Agios Dimitrios»', $en);
 
-        // Map position comes from Ρυθμίσεις.
+        // Map coordinates (schema) and Google Maps link come from Ρυθμίσεις; the embedded map follows the address.
         Setting::put('map_lat', '40.6500');
         Setting::put('google_maps_url', 'https://maps.app.goo.gl/abc');
-        $this->get('/contact')->assertSee('marker=40.65,22.9479', false)->assertSee('href="https://maps.app.goo.gl/abc"', false);
+        $this->get('/contact')->assertSee('"latitude":40.65', false)->assertSee('href="https://maps.app.goo.gl/abc"', false);
     }
 
     public function test_contact_migration_replaces_the_old_numbers(): void

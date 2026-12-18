@@ -20,7 +20,7 @@ class ContactMessage extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Μήνυμα από το site · '.$this->data['name'],
+            subject: \App\Support\Store::tag().'Μήνυμα επικοινωνίας · '.$this->data['name'],
             replyTo: ! empty($this->data['email']) ? [new Address($this->data['email'], $this->data['name'])] : [],
         );
     }

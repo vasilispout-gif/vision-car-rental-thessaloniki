@@ -74,7 +74,8 @@ class BookingRequestTest extends TestCase
         $this->postJson('/booking', $this->payload())->assertCreated();
 
         Mail::assertSent(BookingReceived::class, fn ($m) => $m->hasTo('anna@example.com'));
-        Mail::assertSent(NewBookingAlert::class, fn ($m) => $m->hasTo('office@example.com') && $m->hasReplyTo('anna@example.com'));
+        Mail::assertSent(NewBookingAlert::class, fn ($m) => $m->hasTo('office@example.com') && $m->hasReplyTo('anna@example.com')
+            && str_starts_with($m->envelope()->subject, '[ΘΕΣΣΑΛΟΝΙΚΗ] Νέα προκράτηση'));
         $this->assertTrue(Booking::first()->events->contains('type', 'email'));
     }
 
@@ -213,5 +214,10 @@ class BookingRequestTest extends TestCase
             'phone' => '152 1111 1111', 'pickup_at' => $later2->format('Y-m-d H:i'), 'return_at' => $later2->copy()->addDays(2)->format('Y-m-d H:i'),
         ]))->assertCreated();
         $this->assertSame(2, \App\Models\Customer::count());
+    }
+
+    public function test_all_stores_send_to_one_inbox(): void
+    {
+        $this->assertSame('visionmykonos@gmail.com', \App\Models\Setting::get('notify_email'));
     }
 }
